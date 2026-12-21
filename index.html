@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Kişisel gelişim takip uygulaması: çizgisel siyah bir ağaç çürük yapraklarla başlar; uyku, su, tartı, adım, antrenman pulları ve beslenme hedefleri tutturuldukça yapraklar yeşerir, alkol ya da fazla kalori gibi cezalar yaprak soldurur. Haftalık pul planlayıcı, öğün makro takibi, antrenman günü harcaması ve uyarlanabilir metabolizma hesabı, egzersiz alternatifleri, koşu verileri, mevsimlik yağ oranı hedefi, tablo ve yedekleme içerir.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="app-ver" content="11">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ağacım">
@@ -214,6 +215,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   <div class="meta mono"><span id="m-day">GÜN —</span><span id="m-save">SON KAYIT: —</span></div>
   <h1>Gelişim<br>ağacım</h1>
 </header>
+<div class="warnbar" id="updb" hidden><b>YENİ SÜRÜM HAZIR</b>Verilerin yerinde kalır. <button class="mini" id="updb-x" style="margin-top:8px">Şimdi güncelle</button></div>
 <div class="warnbar" id="sfw" hidden><b>TAM EKRAN İÇİN</b>Safari çubuğu, uygulama Safari sekmesinde açıldığı için görünüyor. Paylaş → Ana Ekrana Ekle ile simge oluştur ve hep o simgeden aç. <button class="mini" id="sfw-x" style="margin-top:8px">Tamam</button></div>
 <div class="warnbar" id="tmpw" hidden><b>GEÇİCİ AÇILIŞ · VERİLER KALICI DEĞİL</b>Bu kopya bir önizlemede açık. Kapatınca girdiklerin kaybolur. Uygulamayı her zaman aynı GitHub adresinden ya da ana ekran simgesinden aç.</div>
 <button class="rbtn" id="restore-top" hidden>Yedekten yükle</button>
@@ -1182,7 +1184,7 @@ const tokLabel=t=>t.k==='w'?t.l:RS[t.l];
 const tokHTML=t=>{const miss=t.day&&t.day<today()&&!t.done;return `<button class="tk ${t.k}${t.done?' d':''}${miss?' m':''}${pedit&&psel===t.id?' s':''}" data-tk="${t.id}" aria-label="${t.k==='w'?'Antrenman '+t.l:RN[t.l]}${t.done?' tamam':''}">${tokLabel(t)}</button>`};
 function drawPlan(){
   const T=plan(pmon),td=today(),days=week(pmon),dn=T.filter(t=>t.done).length,tray=T.filter(t=>!t.day);
-  $('p-l').textContent=`HAFTA ${wkNo(pmon)+1} · ${dn}/${T.length}`;
+  $('p-l').textContent=`HAFTA ${wIdx(pmon<startKey()?startKey():pmon)+1} · ${dn}/${T.length}`;
   $('p-w').textContent=`${dd(days[0])} – ${dd(days[6])}`;
   $('p-prev').disabled=pmon<=monOf(startKey());$('p-next').disabled=pmon>=add(monOf(td),7);
   $('p-days').innerHTML=days.map(k=>`<div class="pd${k===td?' t':''}${pedit?' ed':''}" data-day="${k}"><span>${U(GK[parse(k).getDay()])}<b>${parse(k).getDate()}</b></span>${T.filter(t=>t.day===k).map(tokHTML).join('')}</div>`).join('');
@@ -1827,7 +1829,7 @@ $('bk-copy').onclick=async()=>{const t=backup();try{await navigator.clipboard.wr
 let trD=[],cdD=[];
 const DORDER=[1,2,3,4,5,6,0];
 const drawDays=()=>{$('s-days').innerHTML=DORDER.map(d=>`<button data-d="${d}" aria-pressed="${trD.includes(d)}">${GK[d]}</button>`).join('');$('s-cdays').innerHTML=DORDER.map(d=>`<button data-d="${d}" aria-pressed="${cdD.includes(d)}">${GK[d]}</button>`).join('')};
-const fillInfo=()=>{let o='';try{o=location.origin&&location.origin!=='null'?location.origin+location.pathname:'GEÇİCİ ÖNİZLEME'}catch(e){o='?'}$('s-info').textContent=`${Object.keys(D).length} GÜN KAYITLI · SON DOSYA KAYDI: ${S.lastSave?U(sd(S.lastSave)):'YOK'} · VERİ ADRESİ: ${o}`};
+const fillInfo=()=>{let o='';try{o=location.origin&&location.origin!=='null'?location.origin+location.pathname:'GEÇİCİ ÖNİZLEME'}catch(e){o='?'}$('s-info').textContent=`${Object.keys(D).length} GÜN KAYITLI · SON DOSYA KAYDI: ${S.lastSave?U(sd(S.lastSave)):'YOK'} · VERİ ADRESİ: ${o} · SÜRÜM ${document.querySelector('meta[name=app-ver]')?.content||'?'}`};
 const setAuto=on=>{$('s-auto').setAttribute('aria-checked',on);document.querySelectorAll('#pg-ayar .man').forEach(l=>l.hidden=on)};
 let plD=[];
 const drawPl=()=>{$('s-pl').innerHTML=PLATES.map(x=>`<button data-pl="${x}" aria-pressed="${plD.includes(x)}">${nh(x)}</button>`).join('')};
@@ -1869,6 +1871,15 @@ $('xlbtn').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 };
 
+const APP_VER='11';
+async function chkVer(auto){if(TEMP||location.protocol!=='https:')return;
+  try{const u=location.href.split('#')[0],t=await fetch(u,{cache:'reload'}).then(r=>r.ok?r.text():''),m=t.match(/name="app-ver" content="([^"]+)"/);
+    if(!m||m[1]===APP_VER)return;
+    if(auto&&!PI&&!RST&&sessionStorage.getItem('upd')!==m[1]){sessionStorage.setItem('upd',m[1]);location.reload();return}
+    $('updb').hidden=false}catch(e){}}
+$('updb-x').onclick=()=>location.reload();
+setTimeout(()=>chkVer(true),800);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkVer(true)});
 $('sfw-x').onclick=()=>{try{sessionStorage.setItem('sfw','x')}catch(e){}$('sfw').hidden=true};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 const ro=new ResizeObserver(()=>{if(page==='veri')drawChart()});ro.observe($('chart'));
