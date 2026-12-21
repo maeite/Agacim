@@ -7,6 +7,8 @@
 <meta name="claude:search" content="Kişisel gelişim takip uygulaması: çizgisel siyah bir ağaç çürük yapraklarla başlar; uyku, su, tartı, adım, antrenman pulları ve beslenme hedefleri tutturuldukça yapraklar yeşerir, alkol ya da fazla kalori gibi cezalar yaprak soldurur. Haftalık pul planlayıcı, öğün makro takibi, antrenman günü harcaması ve uyarlanabilir metabolizma hesabı, egzersiz alternatifleri, koşu verileri, mevsimlik yağ oranı hedefi, tablo ve yedekleme içerir.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ağacım">
 <meta name="theme-color" content="#e8e7e3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
@@ -140,6 +142,8 @@ h1,h2,h3{margin:0;font-family:var(--head);font-weight:800;font-stretch:78%;lette
 </style>
 
 <style>
+html{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .rul{position:relative;margin:8px -16px 12px;color:var(--ink)}
 .inv .rul{color:var(--invink)}
 .rul .rs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
@@ -157,10 +161,27 @@ h1,h2,h3{margin:0;font-family:var(--head);font-weight:800;font-stretch:78%;lette
 .inv .rv small{color:var(--invmute)}
 .rv .mono{margin-left:auto;font-size:13px;color:var(--mute);text-align:right}
 .btn.sv.ok{background:var(--pill);color:var(--mute)}
+.card.cmp{cursor:pointer;padding-top:14px;padding-bottom:14px}
+.card.cmp>:not(.lbl){display:none!important}
+.card.cmp .lbl>.mono{color:var(--ink);font-weight:700}
+.card.cmp .lbl>.mono::after{content:" ▾";color:var(--mute)}
+.wx{margin:8px 0 0;font:600 12.5px var(--mono);color:var(--acc);letter-spacing:.02em}
+.spc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.spc button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 14px var(--head);cursor:pointer}
+.spc button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.spc button[aria-pressed=true]::before{content:"✓ "}
+.sl2{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:2px}
 .am.due{outline:2px solid var(--acc);outline-offset:-2px}
 #am-top .am{margin-bottom:12px}
 .fld[data-pk]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;user-select:none}
 .fld[data-pk]::placeholder{color:var(--mute);opacity:.7}
+.rest{position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+.rest rect{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round}
+.rest.done rect{stroke:var(--leaf)}
+.restp{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:7;display:flex;align-items:center;gap:6px;background:var(--inv);color:var(--invink);border-radius:99px;padding:6px 6px 6px 16px;font:700 15px var(--mono);box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap;font-variant-numeric:tabular-nums}
+.restp button{border:0;border-radius:99px;background:color-mix(in srgb,var(--invink) 16%,var(--inv));color:var(--invink);font:700 12.5px var(--mono);padding:9px 11px;cursor:pointer}
+.restp.done{background:var(--leaf);color:#fff}
+.restp.done button{display:none}
 .sheet{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end}
 .shb{position:absolute;inset:0;background:rgba(0,0,0,.38);animation:fd .2s}
 .shc{position:relative;background:var(--card);border-radius:28px 28px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));width:100%;max-width:560px;margin:0 auto;animation:su .28s cubic-bezier(.2,.9,.3,1)}
@@ -179,6 +200,7 @@ h1,h2,h3{margin:0;font-family:var(--head);font-weight:800;font-stretch:78%;lette
   <div class="meta mono"><span id="m-day">GÜN —</span><span id="m-save">SON KAYIT: —</span></div>
   <h1>Gelişim<br>ağacım</h1>
 </header>
+<div class="warnbar" id="sfw" hidden><b>TAM EKRAN İÇİN</b>Safari çubuğu, uygulama Safari sekmesinde açıldığı için görünüyor. Paylaş → Ana Ekrana Ekle ile simge oluştur ve hep o simgeden aç. <button class="mini" id="sfw-x" style="margin-top:8px">Tamam</button></div>
 <div class="warnbar" id="tmpw" hidden><b>GEÇİCİ AÇILIŞ · VERİLER KALICI DEĞİL</b>Bu kopya bir önizlemede açık. Kapatınca girdiklerin kaybolur. Uygulamayı her zaman aynı GitHub adresinden ya da ana ekran simgesinden aç.</div>
 <button class="rbtn" id="restore-top" hidden>Yedekten yükle</button>
 <div id="am-top"></div>
@@ -256,6 +278,10 @@ h1,h2,h3{margin:0;font-family:var(--head);font-weight:800;font-stretch:78%;lette
 .rgrid label{font-size:13px;font-weight:600;color:var(--mute);display:grid;gap:4px}
 .rgrid label.key{color:var(--acc)}
 .rgrid label.opt{opacity:.65}
+.iset{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+.iset .mono{font-size:12px;color:var(--mute)}
+.iadd{margin-top:10px}
+.ig{margin:14px 0 0;font-size:12px;color:var(--mute);letter-spacing:.06em}
 .rout{font:500 13px var(--mono);color:var(--mute);margin:8px 0 0}
 .bd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;align-items:end}
 .bd label{font-size:13px;font-weight:600;color:var(--mute);display:grid;gap:4px}
@@ -292,21 +318,26 @@ h1,h2,h3{margin:0;font-family:var(--head);font-weight:800;font-stretch:78%;lette
       <p class="bdo" id="bdo"></p>
       <button class="btn sv" id="amok" style="margin-top:10px">Kaydet</button>
     </article>
-    <article class="card wide">
+    <article class="card wide" id="c-sl">
       <div class="lbl"><span class="lt"><i class="ico" data-i="moon"></i>Uyku</span><span class="mono" id="sl-p"></span></div>
       <div class="rv"><b id="v-sl">—</b><small>sa</small><span class="mono" id="h-sl"></span></div>
       <div id="sl-r"></div>
       <button class="btn sv" id="slok">Kaydet</button>
     </article>
-    <article class="card wide">
+    <article class="card wide" id="c-wa">
       <div class="lbl"><span class="lt"><i class="ico" data-i="drop"></i>Su</span><span class="mono" id="wa-p"></span></div>
       <div class="rv"><b id="v-wa">0</b><small>L</small><span class="mono" id="h-wa"></span></div>
+      <p class="wx" id="wa-x"></p>
       <div class="segs" id="segs"></div>
       <div class="qa" id="qa"><button data-ml="250">+250 ml</button><button data-ml="500">+500 ml</button><button data-ml="1000">+1 L</button><button data-ml="-250">−250</button></div>
       <div id="wa-r"></div>
       <button class="btn sv" id="waok">Kaydet</button>
     </article>
-    <article class="card wide">
+    <article class="card wide" id="c-sp">
+      <div class="lbl"><span class="lt"><i class="ico" data-i="plus"></i>Supplement</span><span class="mono" id="sp-p"></span></div>
+      <div class="spc" id="sp-l"></div>
+    </article>
+    <article class="card wide" id="c-st">
       <div class="lbl"><span class="lt"><i class="ico" data-i="steps"></i>Adım</span><span class="mono" id="st-p"></span></div>
       <div class="rv"><b id="v-st">—</b><small>adım</small><span class="mono" id="h-st"></span></div>
       <div id="st-r"></div>
@@ -359,6 +390,7 @@ h1,h2,h3{margin:0;font-family:var(--head);font-weight:800;font-stretch:78%;lette
 .gbr{display:flex;height:16px;border-radius:5px;overflow:hidden;gap:2px}
 .gbr i{min-width:2px}
 .gb .b0,.glg .b0{background:var(--ink)}.gb .b1,.glg .b1{background:color-mix(in srgb,var(--ink) 55%,transparent)}.gb .b2,.glg .b2{background:color-mix(in srgb,var(--ink) 30%,transparent)}.gb .b3,.glg .b3{background:var(--leaf)}.gb .b4{background:var(--acc)}
+.pyr{display:block;width:100%;height:auto;margin:12px 0 4px}
 .rt tr.sub td{font-size:13px;font-weight:500;color:var(--mute);padding-top:4px;padding-bottom:4px}
 .rt tr.sub td:first-child{padding-inline-start:12px}
 .gb .gp,.glg .gp{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--acc) 45%,transparent) 0 3px,transparent 3px 7px);border:1.5px dashed color-mix(in srgb,var(--acc) 60%,transparent);border-radius:5px}
@@ -485,7 +517,14 @@ ol.gh li .neg{color:var(--acc)}
 </main>
 
 <style>
-#chart{display:block;width:100%;height:210px;margin-top:6px}
+#chart{display:block;width:100%;height:220px;margin-top:4px;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair}
+.chm{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;min-height:36px;padding:0 12px;font:700 12.5px var(--mono);cursor:pointer}
+.chm .ico{width:16px;height:16px}
+.chi{margin:8px 0 0;min-height:18px;font-size:12.5px;color:var(--mute)}
+.chi b{color:var(--ink)}
+.chr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.chr button{min-height:36px;border:0;border-radius:12px;background:var(--pill);color:var(--ink);font:700 12px var(--mono);cursor:pointer}
+.chr button[aria-pressed=true]{background:var(--inv);color:var(--invink)}
 .ax{font:500 11px var(--mono);fill:var(--mute)}
 .inv .ax{fill:var(--invmute)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
@@ -533,8 +572,10 @@ ol.gh li .neg{color:var(--acc)}
     <article class="card inv"><div class="lbl"><span class="lt"><i class="ico" data-i="target"></i>Hedefe</span><span class="mono" id="f2p"></span></div><div class="big" id="f2">—</div><div class="pbar"><b id="f2b"></b></div></article>
     <article class="card"><div class="lbl"><span class="lt"><i class="ico" data-i="trend"></i>Verildi</span></div><div class="big" id="f3">—</div></article>
     <article class="card"><div class="lbl"><span class="lt"><i class="ico" data-i="leaf"></i>Seri</span></div><div class="big" id="f4">0</div></article>
-    <article class="card wide"><div class="lbl"><span class="lt"><i class="ico" data-i="gauge"></i>Verim</span><span class="mono" id="vr-l"></span></div><div class="big" id="vr-v">—</div><div id="vr-c"></div><table class="rt" id="vr-t"></table></article>
-    <article class="card wide"><div class="lbl"><span class="lt"><i class="ico" data-i="trend"></i>Kilo</span><span class="mono" id="ch-l"></span></div><svg id="chart" role="img" aria-label="Kilo grafiği"></svg></article>
+    <article class="card wide"><div class="lbl"><span class="lt"><i class="ico" data-i="gauge"></i>Verim</span><span class="mono" id="vr-l"></span></div><div class="big" id="vr-v">—</div><svg id="vr-py" class="pyr" viewBox="0 0 320 186" role="img" aria-label="Öncelik piramidi"></svg><div id="vr-c"></div><table class="rt" id="vr-t"></table></article>
+    <article class="card wide"><div class="lbl"><span class="lt"><i class="ico" data-i="trend"></i><span id="ch-t">Kilo</span></span><button class="chm" id="ch-m" aria-label="Kilo ve yağ oranı arasında geç"><i class="ico" data-i="swap"></i><span id="ch-mt">YAĞ %</span></button></div>
+      <p class="chi mono" id="ch-i"></p><svg id="chart" role="img" aria-label="Grafik"></svg>
+      <div class="chr" id="ch-r"><button data-n="14">2 HF</button><button data-n="30">1 AY</button><button data-n="90">3 AY</button><button data-n="0">TÜMÜ</button></div></article>
     <article class="card inv wide"><div class="lbl"><span class="lt"><i class="ico" data-i="flame"></i>Kalori açığı</span><span id="da-l"></span></div><div class="big" id="da-v">—</div><p class="rsub" id="da-s"></p><div id="da-c"></div></article>
     <article class="card inv wide"><div class="lbl"><span class="lt"><i class="ico" data-i="cal"></i>Takvim</span><span class="mono" id="cal-l"></span></div><div class="cal" id="cal"></div></article>
     <article class="card wide"><div class="lbl"><span class="lt"><i class="ico" data-i="list"></i>Son 7 gün</span><span class="mono">ORTALAMA</span></div><div class="bars" id="bars"></div></article>
@@ -709,10 +750,17 @@ ol.gh li .neg{color:var(--acc)}
     <h3>Beslenme</h3>
     <div class="full sw" style="margin:0"><span>Kalori hedefini her gün<br>otomatik hesapla</span><button class="tg" id="s-auto" role="switch" aria-checked="true" aria-label="Kalori hedefini otomatik hesapla"></button></div>
     <label class="full">Günlük açık (kcal) · boşsa yağ oranına göre<input class="fld" id="s-def" data-pk="s_def" readonly placeholder="OTO"></label>
+    <label class="full">Supplementler (virgülle ayır)<input class="fld" id="s-sup" autocomplete="off" placeholder="Kreatin, D vitamini"></label>
     <label class="man">Kalori (kcal)<input class="fld" id="s-kc" data-pk="s_kc" readonly></label>
     <label class="man">Protein (g)<input class="fld" id="s-pr" data-pk="s_g" readonly></label>
     <label class="man">Yağ (g)<input class="fld" id="s-ft" data-pk="s_g" readonly></label>
     <label class="man">Karbonhidrat (g)<input class="fld" id="s-cb" data-pk="s_g" readonly></label>
+    <h3>Ekipman ve plakalar</h3>
+    <label>Bar ağırlığı (kg)<input class="fld" id="s-bar" data-pk="s_bar" readonly></label>
+    <label>Dambıl artışı (kg)<input class="fld" id="s-db" data-pk="s_inc" readonly></label>
+    <label>Makine plaka adımı (kg)<input class="fld" id="s-mc" data-pk="s_inc" readonly></label>
+    <label>Kablo adımı (kg)<input class="fld" id="s-cbl" data-pk="s_inc" readonly></label>
+    <div class="full"><span class="sl2">Barbell plakaları (her yana)</span><div class="spc" id="s-pl"></div></div>
     <h3>Görsel bağımlılık</h3>
     <label class="full">Kısa video sınırı (dk/gün)<input class="fld" id="s-scr" data-pk="s_scr" readonly></label>
     <h3>Otomatik dağıt günleri</h3>
@@ -733,6 +781,8 @@ ol.gh li .neg{color:var(--acc)}
 <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
 </div>
 
+<svg class="rest" id="rest" hidden aria-hidden="true"><rect id="rest-r"/></svg>
+<div class="restp" id="restp" hidden role="timer"><span id="rest-t"></span><button id="rest-p">+30 sn</button><button id="rest-x">Geç</button></div>
 <div class="sheet" id="sheet" hidden>
   <div class="shb" id="sh-bg"></div>
   <div class="shc" role="dialog" aria-modal="true" aria-labelledby="sh-t">
@@ -830,8 +880,10 @@ const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
 const pct=x=>Math.round(Math.max(0,Math.min(1,x))*100);
 const dec=v=>String(v).trim().replace(',','.');
 const mmss=s=>s==null?'—':Math.floor(s/60)+':'+pad(Math.round(s%60));
-const HAB=['sl','wa','kg','st','mv','yb'],HN={sl:'Uyku',wa:'Su',kg:'Tartı',st:'Adım',mv:'Spor',yb:'Yemek'},HI={sl:'moon',wa:'drop',kg:'scale',st:'steps',mv:'dumbbell',yb:'fork'};
-const WILT=['yb','mv','st','wa','sl','kg'];
+const HAB=['ka','pr','an','kd','sl','su'],HN={ka:'Kalori açığı',pr:'Protein',an:'Antrenman',kd:'Kardiyo + adım',sl:'Uyku',su:'Su + supplement'},HS={ka:'Kalori',pr:'Protein',an:'Antr.',kd:'Kardiyo',sl:'Uyku',su:'Su+Supp'},HI={ka:'flame',pr:'fork',an:'dumbbell',kd:'run',sl:'moon',su:'drop'};
+const HW={ka:30,pr:22,an:17,kd:13,sl:11,su:7},LSZ={ka:1.3,pr:1.16,an:1.04,kd:.95,sl:.87,su:.8};
+const WILT=['su','sl','kd','an','pr','ka'];
+const PLATES=[.5,1.25,2.5,5,10,15,20,25];
 const LEAF='M0 0C3-4.6 9-5.2 13 0C9 5.2 3 4.6 0 0Z';
 const EX={A:[
  {n:'Squat',s:3,lo:6,hi:8,inc:5,ic:'squat',alt:[['Goblet Squat','squat'],['Leg Press','legpress'],['Hack Squat','squat']]},
@@ -845,6 +897,14 @@ B:[
  {n:'Incline Dumbbell Press',s:3,lo:8,hi:12,inc:2,ic:'incline',alt:[['Incline Barbell Press','incline'],['Incline Machine Press','incline'],['Landmine Press','incline']]},
  {n:'Bulgarian Split Squat',s:3,lo:10,hi:12,inc:2,ic:'lunge',alt:[['Walking Lunge','lunge'],['Step-up','lunge'],['Leg Press','legpress']]},
  {n:'Lateral Raise + Biceps Curl',s:2,lo:12,hi:15,inc:1,ic:'raise',alt:[['Cable Lateral Raise + Hammer Curl','raise'],['Machine Lateral Raise + Cable Curl','raise']]}]};
+const EQT={'Squat':'bb','Bench Press':'bb','Barbell Row':'bb','Barbell Overhead Press':'bb','Romanian Deadlift':'bb','Hip Thrust':'bb','Incline Barbell Press':'bb','Landmine Press':'lm','Leg Press':'pl','Hack Squat':'pl',
+  'Goblet Squat':'db','Dumbbell Bench Press':'db','Dumbbell Row':'db','Dumbbell Shoulder Press':'db','Arnold Press':'db','Dumbbell RDL':'db','Incline Dumbbell Press':'db','Bulgarian Split Squat':'db','Walking Lunge':'db','Step-up':'db','Lateral Raise + Biceps Curl':'db',
+  'Machine Chest Press':'mc','Chest-Supported Row':'mc','Machine Shoulder Press':'mc','Lying Leg Curl':'mc','Lat Pulldown':'mc','Incline Machine Press':'mc','Assisted Pull-up':'mc','Machine Lateral Raise + Cable Curl':'mc',
+  'Seated Cable Row':'cb','Single-arm Pulldown':'cb','Cable Lateral Raise + Hammer Curl':'cb'};
+const kgGrid=n=>{const q=S.eq,mp=Math.min(...q.pl),t=EQT[n];return t==='bb'?{o:q.bar,s:2*mp}:t==='pl'?{o:0,s:2*mp}:t==='lm'?{o:0,s:mp}:t==='db'?{o:0,s:q.db}:t==='mc'?{o:0,s:q.mc}:t==='cb'?{o:0,s:q.cbl}:null};
+const nextKg=(n,cur,inc)=>{const G=kgGrid(n);if(!G)return cur+inc;const want=cur+inc,i=Math.floor((want-G.o)/G.s+1e-9),c=[G.o+i*G.s,G.o+(i+1)*G.s,G.o+(i+2)*G.s].map(v=>Math.round(v*100)/100).filter(v=>v>cur+1e-9);return c.reduce((a,b)=>Math.abs(b-want)<Math.abs(a-want)?b:a)};
+const platesFor=(n,kg)=>{const t=EQT[n];if(t!=='bb'&&t!=='pl'||kg==null)return '';let side=(kg-(t==='bb'?S.eq.bar:0))/2;if(side<0)return '';const P=[...S.eq.pl].sort((a,b)=>b-a),out=[];P.forEach(p=>{while(side>=p-1e-9&&out.length<12){out.push(p);side-=p}});return out.length&&side<.01?` · YANA ${out.map(nh).join('+')}`:''};
+const REST={'Squat':180,'Bench Press':180,'Romanian Deadlift':180,'Barbell Row':120,'Dumbbell Shoulder Press':120,'Lat Pulldown':120,'Incline Dumbbell Press':120,'Bulgarian Split Squat':120,'Lateral Raise + Biceps Curl':90,'Plank':90};
 const SLOTS=[...EX.A,...EX.B],VAR=e=>[[e.n,e.ic],...e.alt],VIC={};SLOTS.forEach(e=>VAR(e).forEach(([n,i])=>VIC[n]=i));
 const EXN=new Set(Object.keys(VIC));
 const rng=e=>`${e.s}×${e.lo}–${e.hi}${e.u?' '+e.u:''}`;
@@ -854,7 +914,7 @@ const RW={'Squat':{bacak:1,core:.2},'Bench Press':{gogus:1,omuz:.3,kol:.3},'Barb
 const SLOTOF={};SLOTS.forEach(e=>VAR(e).forEach(([n])=>{if(!SLOTOF[n])SLOTOF[n]=e}));
 const RT=['int','kisa','uzun'],RN={int:'İnterval',kisa:'Kısa koşu',uzun:'Uzun koşu'},RK={int:'TEMPO',kisa:'KALORİ',uzun:'MESAFE'},RS={int:'İNT',kisa:'KSA',uzun:'UZN'},RI={int:'bolt',kisa:'heart',uzun:'route'};
 const UZ=[4,4.5,5,4,5.5,6,6.5,5,7,7.5,8,8.5,6];
-const INT=[{r:6,w:'1 dk',rest:'2 dk yürüyüş'},{r:8,w:'1 dk',rest:'1,5 dk yavaş'},{r:6,w:'2 dk',rest:'2 dk yavaş'}],KISA=[20,25,30];
+const INT=[{r:6,w:'1 dk',ws:60,rest:'2 dk yürüyüş',rs:120},{r:8,w:'1 dk',ws:60,rest:'1,5 dk yavaş',rs:90},{r:6,w:'2 dk',ws:120,rest:'2 dk yavaş',rs:120}],KISA=[20,25,30];
 const FF=[[16,18,'Ortalamanın altı'],[18,20,'Ortalama'],[20,22,'Ortalamanın üstü'],[22,23,'Çok iyi'],[23,25,'Mükemmel'],[25,28,'Doğal sınıra yakın']];
 const MEALS=[{id:'kah',n:'Kahvaltı',p:38,c:37,f:20,i:'3 haşlanmış yumurta · 100 g lor · 2 dilim tam buğday ekmeği · domates, salatalık, biber'},
 {id:'ogl',n:'Öğle',p:55,c:61,f:16,i:'200 g ızgara tavuk göğsü · 70 g bulgurdan pilav (1 çay kaşığı yağ) · çoban salata (1 çay kaşığı zeytinyağı)'},
@@ -866,10 +926,14 @@ const SEAS={kis:'Kış',ilk:'İlkbahar',yaz:'Yaz',son:'Sonbahar'};
 const kcalOf=m=>Math.round(4*(m.p||0)+4*(m.c||0)+9*(m.f||0));
 
 const num=(v,a,b)=>{if(v===''||v==null)return undefined;v=Number(v);return Number.isFinite(v)&&v>=a&&v<=b?v:undefined};
-const cleanRun=r=>{if(!r||typeof r!=='object')return undefined;const o={};[['km',0,150],['dk',0,900],['hr',40,230],['pc',90,1500],['rp',0,60],['kc',0,3000]].forEach(([f,a,b])=>{const v=num(r[f],a,b);if(v)o[f]=v});return Object.keys(o).length?o:undefined};
+const cleanRun=r=>{if(!r||typeof r!=='object')return undefined;const o={};[['km',0,150],['dk',0,900],['hr',40,230],['pc',90,1500],['rp',0,60],['kc',0,3000],['isn',0,300],['din',0,300]].forEach(([f,a,b])=>{const v=num(r[f],a,b);if(v)o[f]=v});
+  if(Array.isArray(r.sets)){const ss=r.sets.slice(0,30).map(x=>{const q={},pc=num(x?.pc,90,1500),sn=num(x?.sn,5,1800);if(pc)q.pc=Math.round(pc);if(sn)q.sn=Math.round(sn);return q}).filter(q=>q.pc||q.sn);if(ss.length)o.sets=ss}
+  return Object.keys(o).length?o:undefined};
 const mac=x=>({p:num(x?.p,0,500)??0,c:num(x?.c,0,800)??0,f:num(x?.f,0,400)??0});
 const clean=d=>{d=d&&typeof d==='object'?d:{};const o={};
   const wkc=num(d.wkc,0,1500);if(wkc!==undefined)o.wkc=Math.round(wkc);
+  const mlt=num(d.mlt,1.5e12,4e12);if(mlt)o.mlt=Math.round(mlt);
+  if(d.sp&&typeof d.sp==='object'){const sp={};Object.keys(d.sp).slice(0,16).forEach(n=>{if(d.sp[n]===true&&n.length<=30)sp[n]=true});if(Object.keys(sp).length)o.sp=sp}
   const sl=num(d.sl,0,24),ml=num(d.ml,0,15000)??(num(d.wa,0,60)?Math.round(d.wa)*250:undefined),kg=num(d.kg,20,400),st=num(d.st,0,200000),bel=num(d.bel,40,200),boyun=num(d.boyun,20,70),yag=num(d.yag,2,70);
   if(sl!==undefined)o.sl=sl;if(ml)o.ml=Math.round(ml);if(kg)o.kg=kg;if(st!==undefined)o.st=Math.round(st);if(bel)o.bel=bel;if(boyun)o.boyun=boyun;if(yag)o.yag=yag;
   if(d.mv===true)o.mv=true;if(d.cd===true)o.cd=true;if(d.ws==='A'||d.ws==='B')o.ws=d.ws;
@@ -897,7 +961,8 @@ const cleanS=s=>{s=s&&typeof s==='object'?s:{};const ow=num(s.water,1,30),base={
   waterL:num(s.waterL,.5,8)??(ow!=null?Math.round(ow*25)/100:3),steps:Math.round(num(s.steps,1000,60000)??10000),train:days7(s.train)??[1,3,5],cardio:days7(s.cardio)??[2,4,6],
   boy:num(s.boy,120,230)??178,yas:Math.round(num(s.yas,10,90)??23),weeks:Math.round(num(s.weeks,1,52)??13),lastSave:isKey(s.lastSave)?s.lastSave:'',base,alt,
   kc:Math.round(num(s.kc,1000,5000)??2000),pr:Math.round(num(s.pr,30,400)??160),ft:Math.round(num(s.ft,10,300)??60),cb:Math.round(num(s.cb,20,700)??200),
-  nAuto:s.nAuto!==false,def:num(s.def,0,1500)!==undefined?Math.round(s.def):null,scr:Math.round(num(s.scr,5,600)??60)}};
+  nAuto:s.nAuto!==false,sup:Array.isArray(s.sup)?s.sup.map(x=>String(x).trim().slice(0,24)).filter(Boolean).slice(0,8):['Kreatin','D vitamini','Omega-3'],
+  eq:(()=>{const q=s.eq||{},pl=Array.isArray(q.pl)?q.pl.map(Number).filter(x=>PLATES.includes(x)):[];return{bar:num(q.bar,5,30)??20,pl:pl.length?pl:[1.25,2.5,5,10,15,20],db:num(q.db,.5,10)??2,mc:num(q.mc,.5,20)??5,cbl:num(q.cbl,.5,20)??2.5}})(),def:num(s.def,0,1500)!==undefined?Math.round(s.def):null,scr:Math.round(num(s.scr,5,600)??60)}};
 const cleanP=p=>{const o={};if(!p||typeof p!=='object')return o;for(const m in p){if(!isKey(m)||!Array.isArray(p[m]))continue;
   o[m]=p[m].slice(0,12).filter(t=>t&&(t.k==='w'&&(t.l==='A'||t.l==='B')||t.k==='r'&&RT.includes(t.l))).map((t,i)=>({id:typeof t.id==='string'&&t.id.length<12?t.id:'t'+i,k:t.k,l:t.l,day:isKey(t.day)?t.day:null,done:t.done===true}))}
   return o};
@@ -941,7 +1006,7 @@ if(legacy)migrate();
 const zones=()=>{const m=220-S.yas,r=(a,b)=>`${Math.round(m*a)}–${Math.round(m*b)}`;return{z:r(.6,.7),k:r(.65,.75),h:r(.85,.9)}};
 const wIdx=k=>Math.max(0,Math.floor(diff(startKey(),k)/7));
 const runPlan=(t,k)=>{const wi=wIdx(k),ph=wi<4?0:wi<8?1:2,Z=zones();
-  if(t==='int'){const Q=INT[ph];return{t,goal:Q.r,unit:'tekrar',text:`10 dk ısınma · ${Q.r} × (${Q.w} hızlı + ${Q.rest}) · 5 dk soğuma`,hr:Z.h}}
+  if(t==='int'){const Q=INT[ph];return{t,goal:Q.r,unit:'tekrar',ws:Q.ws,rs:Q.rs,text:`10 dk ısınma · ${Q.r} × (${Q.w} hızlı + ${Q.rest}) · 5 dk soğuma`,hr:Z.h}}
   if(t==='kisa'){const m=KISA[ph];return{t,goal:m,unit:'dk',text:`${m} dk sabit koşu, konuşabileceğin tempoda`,hr:Z.k}}
   const km=UZ[Math.min(wi,UZ.length-1)];return{t,goal:km,unit:'km',text:`${nh(km)} km düşük tempo, gerekirse koş-yürü`,hr:Z.z}};
 const rVal=(t,r)=>r?(t==='int'?r.rp:t==='kisa'?(r.dk||(r.kc?r.kc/10:0)):r.km)||0:0;
@@ -983,19 +1048,26 @@ const defOf=k=>mm('d',k,()=>{const F=food(k),Fm=formula(k),N=nut(k),T=dayTarget(
 const dStat=(r,t)=>r<t-150?['AÇIK AZ','lo']:r>t+400?['AÇIK FAZLA','hi']:['HEDEFTE','ok'];
 const defStat=k=>{const x=defOf(k);if(!x.any)return null;if(k===today())return x.inn>dayTarget(k).kc+100?['AÇIK AZ','lo']:['YOLUNDA','ok'];return dStat(x.real,x.tdef)};
 const defWin=(end,n)=>{const ks=Array.from({length:n},(_,i)=>add(end,-i)).filter(k=>k>=startKey()&&food(k).any);if(!ks.length)return null;const r=avg(ks.map(k=>defOf(k).real)),t=avg(ks.map(k=>defOf(k).tdef));return{n:ks.length,r,t,kg:r*7/7700,st:dStat(r,t)}};
-const ybS=k=>{const F=food(k);if(!F.any)return 0;const T=dayTarget(k),r=F.kc/T.kc;
-  const ks=r<.7?.6*Math.max(0,(r-.5)/.2):r<.9?.6+.4*(r-.7)/.2:r<=1.05?1:Math.max(0,1-(r-1.05)/.3);
-  const ps=Math.min(1,F.p/(T.p*.95)),fs=F.f<=T.f?1:Math.max(0,1-(F.f-T.f)/(T.f*.5));
-  return Math.min(1,.4*ks+.4*ps+.2*fs)};
+const kalS=k=>{const F=food(k);if(!F.any)return 0;const r=F.kc/dayTarget(k).kc;return r<.7?.6*Math.max(0,(r-.5)/.2):r<.9?.6+.4*(r-.7)/.2:r<=1.05?1:Math.max(0,1-(r-1.05)/.3)};
+const gateOf=k=>{const F=food(k);if(!F.any)return k<today()?.7:1;const ov=F.kc-dayTarget(k).kc;return ov<=100?1:Math.max(.4,1-.6*(ov-100)/500)};
+const WX={w:.5,int:.5,kisa:.5,uzun:.75};
+const waExtra=k=>tokOn(k).map(t=>[t.k==='w'?'w':t.l,t.k==='w'?WX.w:WX[t.l]||0]);
+const waGoal=k=>S.waterL+waExtra(k).reduce((a,x)=>a+x[1],0);
+const waS=k=>Math.min(1,(D[k]?.ml||0)/(waGoal(k)*1000));
+const spS=k=>S.sup.length?S.sup.filter(n=>D[k]?.sp?.[n]).length/S.sup.length:null;
+const stS=k=>Math.min(1,stTot(k)/S.steps);
 const pens=k=>{const f=D[k]?.fd,F=food(k),T=dayTarget(k),Lp=[];PEN.forEach(([id,n,p])=>{if(f?.pn?.[id])Lp.push([n,p])});
   if(F.any&&F.kc>T.kc+700)Lp.push(['Kalori fazlası',20]);else if(F.any&&F.kc>T.kc+300)Lp.push(['Kalori fazlası',10]);
   if(F.any&&F.f>T.f*1.3)Lp.push(['Yağ fazlası',5]);
   const g=D[k]?.gs;if(g?.yi)Lp.push(['Yetişkin içerik',15]);if(g?.yt)Lp.push(['Yatakta ekran',5]);if(g?.ek!=null&&g.ek>S.scr)Lp.push(['Ekran süresi',g.ek>S.scr*2?10:5]);return Lp};
-const base6=k=>{const d=D[k]||{};return{sl:Math.min(1,(d.sl||0)/S.sleep),wa:Math.min(1,(d.ml||0)/(S.waterL*1000)),kg:d.kg?1:0,st:Math.min(1,stTot(k)/S.steps),mv:mvS(k),yb:ybS(k)}};
-const prog=k=>{const p=base6(k),Lp=pens(k),pts=Lp.reduce((a,x)=>a+x[1],0),n=Math.min(6,Math.floor(pts/15)),w=new Set();
+const base6=k=>mm('6',k,()=>{const d=D[k]||{},F=food(k),T=tokOn(k),W=T.filter(t=>t.k==='w'),R=T.filter(t=>t.k==='r'),rest=k<=today()&&planned(monOf(k))?1:0,sp=spS(k),wa=waS(k);
+  return{ka:.85*kalS(k)+.15*(d.kg?1:0),pr:F.any?Math.min(1,F.p/(dayTarget(k).p*.95)):0,an:W.length?avg(W.map(t=>tokFrac(t,k))):rest,
+    kd:R.length?.6*avg(R.map(t=>tokFrac(t,k)))+.4*stS(k):stS(k),sl:Math.min(1,(d.sl||0)/S.sleep),su:sp==null?wa:.6*wa+.4*sp}});
+const prog=k=>{const r=base6(k),g=gateOf(k),p={},Lp=pens(k),pts=Lp.reduce((a,x)=>a+x[1],0),n=Math.min(6,Math.floor(pts/15)),w=new Set();
+  HAB.forEach(h=>p[h]=h==='ka'?r[h]:r[h]*g);p._v=HAB.reduce((a,h)=>a+HW[h]*p[h],0)/100;
   for(let i=0;i<n;i++){const h=WILT.find(x=>p[x]>0&&!w.has(x));if(!h)break;p[h]=0;w.add(h)}
-  p._w=w;p._pts=pts;p._L=Lp;return p};
-const score=k=>{const b=base6(k),pts=pens(k).reduce((a,x)=>a+x[1],0);return Math.max(0,avg(HAB.map(h=>b[h]))-pts/100)};
+  p._r=r;p._g=g;p._w=w;p._pts=pts;p._L=Lp;return p};
+const score=k=>{const p=prog(k);return Math.max(0,p._v-p._pts/100)};
 const full=k=>{const p=prog(k);return p._pts===0&&HAB.every(h=>p[h]>=1)};
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h};
 const navy=(bel,boyun,h)=>{if(!bel||!boyun||bel<=boyun)return null;const v=495/(1.0324-0.19077*Math.log10(bel-boyun)+0.15456*Math.log10(h))-450;return v>2&&v<70?v:null};
@@ -1013,7 +1085,7 @@ const target=(e,name,before)=>{const H=hist(name,before),Lx=H[H.length-1];
   if(!Lx){const b=S.base[name];return b!=null?{kg:b,r:Array(e.s).fill(e.lo),why:'BAŞLANGIÇ'}:null}
   const r=(Lx.r||[]).slice(0,e.s),top=r.length>=e.s&&r.every(v=>v!=null&&v>=e.hi);
   if(e.u)return{kg:null,r:top?Array(e.s).fill(e.hi):Array.from({length:e.s},(_,j)=>Math.min(e.hi,(r[j]??e.lo-5)+5)),why:top?'ZORLAŞTIR':'+5 SN'};
-  if(top)return{kg:Lx.kg!=null?Lx.kg+e.inc:null,r:Array(e.s).fill(e.lo),why:`+${nh(e.inc)} KG`};
+  if(top){const nk=Lx.kg!=null?nextKg(name,Lx.kg,e.inc):null;return{kg:nk,r:Array(e.s).fill(e.lo),why:nk!=null?`+${nh(nk-Lx.kg)} KG`:`+${nh(e.inc)} KG`}}
   return{kg:Lx.kg??null,r:Array.from({length:e.s},(_,j)=>Math.min(e.hi,(r[j]??e.lo-1)+1)),why:'+1 TEKRAR'}};
 const Lt=ml=>nh(ml/1000);
 const parsePace=v=>{v=String(v).trim();if(!v)return undefined;const m=v.match(/^(\d{1,2})[:.,](\d{2})$/);if(m)return +m[1]*60+ +m[2];const x=num(dec(v),1.5,25);return x===undefined?NaN:Math.round(x*60)};
@@ -1051,9 +1123,9 @@ function tree(){
       [[.3,1],[.44,-1],[.58,1],[.72,-1],[.86,1],[1,0]].forEach(([v,s2],h)=>{
         const lx=px+dx*tl*v,ly=py+dy*tl*v,la=ta*180/Math.PI+s2*48,hb=HAB[h],val=p[hb],right=Math.cos(la*Math.PI/180)>=0,T=`translate(${f1(lx)} ${f1(ly)})`;
         if(val>=1){const c=grown.has(k+hb)?` class="heal${right?'':' l'}"`:'';
-          lv+=`<g transform="${T} rotate(${f1(la)})"><g${c}><path class="lf" d="${LEAF}" fill="var(--leaf)"/><path class="rib" d="M2 0H10"/></g></g>`}
+          lv+=`<g transform="${T} rotate(${f1(la)}) scale(${LSZ[hb]})"><g${c}><path class="lf" d="${LEAF}" fill="var(--leaf)"/><path class="rib" d="M2 0H10"/></g></g>`}
         else{const wl=p._w.has(hb),sp=!val&&!wl&&(hs+h)%4===0?'<circle cx="8" cy=".6" r="1.2" fill="var(--rots)" opacity=".7"/>':'',gr=val>0?`<path d="${LEAF}" fill="var(--leaf)" opacity="${f1(.2+.6*val)}"/>`:'';
-          lv+=`<g transform="${T} rotate(${f1(la+(right?16:-16)*(wl?1.6:1-val))}) scale(${f1(.86+.12*val)})"><path class="${wl?'lw':'lr'}" d="${LEAF}"/>${gr}${sp}</g>`}
+          lv+=`<g transform="${T} rotate(${f1(la+(right?16:-16)*(wl?1.6:1-val))}) scale(${f1((.86+.12*val)*LSZ[hb])})"><path class="${wl?'lw':'lr'}" d="${LEAF}"/>${gr}${sp}</g>`}
       });
       if(full(k))lv+=`<g transform="translate(${f1(tx+dx*3.5)} ${f1(ty+dy*3.5)})"><g${grown.has(k+'f')?' class="pop"':''}><circle r="4.2" fill="var(--acc)"/><circle r="1.4" fill="var(--bg)"/></g></g>`;
       if(k===sel){const o=full(k)?15:12,dn=parse(k).getDate();lab=`<g transform="translate(${f1(tx+dx*o)} ${f1(ty+dy*o)})"><rect x="-11" y="-8" width="22" height="16" rx="8" fill="var(--inv)"/><text class="tag" text-anchor="middle" dy="3.3">${pad(dn)}</text></g>`}
@@ -1068,12 +1140,12 @@ function tree(){
 
 function drawTree(){
   const s0=startKey(),N=NDAYS();let G=0,F=0;
-  for(let i=0;i<N;i++){const k=add(s0,i),p=prog(k);HAB.forEach(h=>G+=p[h]);if(full(k))F++}
+  for(let i=0;i<N;i++){const k=add(s0,i),p=prog(k);G+=p._v;if(full(k))F++}
   $('tree').innerHTML=tree();
   const dn=diff(s0,today())+1;
   $('h-tl').innerHTML=`AĞAÇ<br>${S.weeks} HAFTA`;
   $('h-tr').innerHTML=`${dd(s0)}<br>→ ${dd(endKey())}`;
-  $('h-bl').innerHTML=`YEŞİL<br><b>%${nf(G/(N*6)*100)}</b>`;
+  $('h-bl').innerHTML=`YEŞİL<br><b>%${nf(G/N*100)}</b>`;
   $('h-br').innerHTML=`ÇİÇEK<br><b>${pad(F)}</b>`;
   $('m-day').textContent=dn>=1&&dn<=N?`GÜN ${String(dn).padStart(3,'0')}/${String(N).padStart(3,'0')}`:dn>N?'PROGRAM TAMAM':'BAŞLAMADI';
   const ls=S.lastSave,ago=ls?diff(ls,today()):null;
@@ -1081,6 +1153,7 @@ function drawTree(){
   $('m-save').classList.toggle('warn',!ls||ago>3);
   $('restore-top').hidden=Object.keys(D).length>0||Object.keys(P).length>0;
   $('tmpw').hidden=!(TEMP||!storeOK);
+  $('sfw').hidden=TEMP||navigator.standalone!==false||sessionStorage.getItem('sfw')==='x';
 }
 
 let pmon=monOf(today()),pedit=false,psel=null;
@@ -1127,6 +1200,8 @@ const PK={
   pc:{t:'Hızlı tempo',u:'/km',min:180,max:600,step:5,mj:12,px:9,def:330,fmt:mmss,lab:mmss,wr:mmss,rd:x=>{const v=parsePace(x);return v&&!Number.isNaN(v)?v:null}},
   rp:{t:'Tekrar',u:'tekrar',min:0,max:20,step:1,mj:5,px:22,def:6},
   dk:{t:'Süre',u:'dk',min:0,max:240,step:1,mj:10,px:9,def:30},
+  dkI:{t:'Isınma',u:'dk',min:0,max:60,step:1,mj:5,px:14,def:10},
+  dkD:{t:'Dinlenme + soğuma',u:'dk',min:0,max:90,step:1,mj:5,px:12,def:15},
   km:{t:'Mesafe',u:'km',min:0,max:42,step:.1,mj:10,px:8,def:4},
   rkc:{t:'Kalori',u:'kcal',min:0,max:1500,step:5,mj:20,px:6,def:300,fmt:ni},
   hr:{t:'Ortalama nabız',u:'atım/dk',min:60,max:210,step:1,mj:10,px:8,def:150},
@@ -1145,7 +1220,19 @@ const PK={
   s_g:{u:'g',min:0,max:400,step:5,mj:10,px:9,def:100},
   s_bf:{u:'%',min:4,max:40,step:.5,mj:2,px:14,def:12},
   s_def:{u:'kcal/gün',min:0,max:1500,step:10,mj:10,px:7,def:750,fmt:ni},
+  s_bar:{u:'kg',min:5,max:30,step:.5,mj:10,px:12,def:20},
+  s_inc:{u:'kg',min:.5,max:20,step:.5,mj:2,px:22,def:2.5},
+  isn:{t:'Set süresi',u:'dk:sn',min:0,max:600,step:5,mj:12,px:8,def:()=>runPlan('int',sel).ws,fmt:mmss,lab:mmss,wr:mmss,rd:x=>{const m=String(x??'').trim().match(/^(\d+):(\d{2})$/);return m?+m[1]*60+ +m[2]:rdN(x)}},
   s_scr:{u:'dk',min:5,max:300,step:5,mj:6,px:12,def:60}};
+let RST=null;
+function restGeo(){const r=$('rest-r'),W=innerWidth,H=innerHeight,rx=Math.min(42,W/8),w=W-8,h=H-8;r.setAttribute('x',4);r.setAttribute('y',4);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',rx);const P=2*(w-2*rx)+2*(h-2*rx)+2*Math.PI*rx;r.style.strokeDasharray=P;return P}
+function startRest(sec,lbl='DİNLENME'){RST={end:Date.now()+sec*1000,tot:sec*1000,lbl};$('rest').removeAttribute('hidden');$('restp').hidden=false;$('rest').classList.remove('done');$('restp').classList.remove('done');RST.P=restGeo();tickRest()}
+function tickRest(){if(!RST)return;const left=RST.end-Date.now();
+  if(left<=0){$('rest').classList.add('done');$('restp').classList.add('done');$('rest-t').textContent='SONRAKİ SET';$('rest-r').style.strokeDashoffset=0;navigator.vibrate?.([200,100,200]);RST=null;setTimeout(()=>{if(!RST){$('rest').setAttribute('hidden','');$('restp').hidden=true}},4000);return}
+  $('rest-r').style.strokeDashoffset=RST.P*(1-left/RST.tot);$('rest-t').textContent=`${RST.lbl} ${mmss(Math.ceil(left/1000))}`;requestAnimationFrame(tickRest)}
+$('rest-p').onclick=()=>{if(RST){RST.end+=30000;RST.tot+=30000}};
+$('rest-x').onclick=()=>{RST=null;$('rest').setAttribute('hidden','');$('restp').hidden=true};
+addEventListener('resize',()=>{if(RST)RST.P=restGeo()});
 let PI=null,PR=null;
 const pkTitle=i=>i.dataset.t||i.getAttribute('aria-label')||i.closest('label')?.firstChild?.textContent?.trim()||PK[i.dataset.pk].t||'';
 function openPick(inp){const c=PK[inp.dataset.pk];if(!c||inp.disabled||PI)return;inp.blur();
@@ -1181,25 +1268,41 @@ function amPlace(){const top=sel===today()&&!D[sel]?.kg,c=$('am');
 
 let wKey='',rKey='',amKey='',openAlt=null;
 const setVal=(el,v)=>{if(el&&document.activeElement!==el)el.value=v};
+const EXP=new Set();let expSel='',cmpT;
+function cmpCards(d,p){
+  if(expSel!==sel){EXP.clear();expSel=sel}
+  const isT=sel===today(),hr=new Date().getHours(),ml=d.ml||0,gL=waGoal(sel),wt=d.mlt&&Date.now()-d.mlt<3*36e5&&ml<gL*1000,hh=t=>{const x=new Date(t);return pad(x.getHours())+':'+pad(x.getMinutes())};
+  const C={am:[isT&&!!d.kg,()=>`${nf(d.kg)} KG${d.yag!=null?` · %${nf(d.yag)}`:d.bel?` · BEL ${nh(d.bel)}`:''}`,'am-l','HER SABAH'],
+    'c-sl':[isT&&d.sl!=null,()=>`${hm(d.sl)} SA · %${pct(p._r.sl)}`,'sl-p'],
+    'c-wa':[isT&&(ml>=gL*1000||wt),()=>ml>=gL*1000?`${Lt(ml)} L · TAMAM`:`${Lt(ml)}/${nh(gL)} L · ${hh(d.mlt+3*36e5)}'DE AÇILIR`,'wa-p'],
+    'c-st':[isT&&(d.st!=null||hr<18),()=>d.st!=null?`${ni(stTot(sel))} · %${pct(stS(sel))}`:`AKŞAM 18:00'DE AÇILIR`,'st-p'],
+    'c-sp':[isT&&S.sup.length>0&&S.sup.every(x=>d.sp?.[x]),()=>`${S.sup.length}/${S.sup.length} · TAMAM`,'sp-p']};
+  Object.entries(C).forEach(([id,[on,txt,lb,def]])=>{const c=$(id),cm=on&&!EXP.has(id);c.classList.toggle('cmp',cm);if(cm)$(lb).textContent=txt();else if(def&&!c.classList.contains('due'))$(lb).textContent=def});
+  clearTimeout(cmpT);if(isT&&wt)cmpT=setTimeout(()=>{if(page==='takip')render()},d.mlt+3*36e5-Date.now()+500);
+}
 function drawDay(){
   const td=today(),d=D[sel]||{},p=prog(sel),dt=parse(sel),s0=startKey(),i=diff(s0,sel),sc=score(sel),T=tokOn(sel);
   $('dtitle').textContent=sel===td?'Bugün':sel===add(td,-1)?'Dün':`${dt.getDate()} ${AY[dt.getMonth()]}`;
   $('dsub').textContent=`${dd(sel)} ${U(GK[dt.getDay()])}`+(i>=0&&i<NDAYS()?` · HAFTA ${Math.floor(i/7)+1}`:'');
   $('dtoday').hidden=sel===td;$('dprev').disabled=sel<=s0;$('dnext').disabled=sel>=td;
   $('v-sc').innerHTML=`<i>%</i>${Math.round(sc*100)}`;
-  $('pills').innerHTML=HAB.map(h=>`<div class="${p[h]>=1?'ok':''}${p._w.has(h)?' w':''}"><i><b style="height:${pct(p[h])}%"></b>${ico(HI[h])}</i>${HN[h]}</div>`).join('');
+  $('pills').innerHTML=HAB.map(h=>`<div class="${p[h]>=1?'ok':''}${p._w.has(h)?' w':''}"><i><b style="height:${pct(p[h])}%"></b>${ico(HI[h])}</i>${HS[h]}</div>`).join('');
   $('pen').hidden=!p._pts;$('pen').textContent=p._pts?`CEZA −${p._pts}: ${p._L.map(x=>U(x[0])).join(', ')}${p._w.size?` · ${p._w.size} YAPRAK SOLDU`:''}`:'';
-  $('sl-p').textContent=`%${pct(p.sl)}`;$('h-sl').textContent=`HEDEF ${hm(S.sleep)}`;
+  $('sl-p').textContent=`%${pct(p._r.sl)}`;$('h-sl').textContent=`HEDEF ${hm(S.sleep)}`;
   const pk=Object.keys(D).filter(x=>x<sel&&D[x].kg).sort().pop();
   $('h-kg').textContent=d.kg&&pk?`${sgn(f1(d.kg-D[pk].kg))} KG`:pk?`SON ${nf(D[pk].kg)} KG`:'AÇ KARNINA';
-  $('st-p').textContent=`%${pct(p.st)}`;{const rs=runSteps(sel);$('h-st').innerHTML=rs?`+${ni(rs)} KOŞU<br>TOPLAM ${ni((d.st||0)+rs)}`:`HEDEF ${ni(S.steps)}`}
+  $('st-p').textContent=`%${pct(stS(sel))}`;{const rs=runSteps(sel);$('h-st').innerHTML=rs?`+${ni(rs)} KOŞU<br>TOPLAM ${ni((d.st||0)+rs)}`:`HEDEF ${ni(S.steps)}`}
   $('wkc-h').textContent=d.wkc!=null?'SAATTE EN FAZLA 180':`BOŞSA ≈${WKC(trendW(sel))} KCAL`;setVal($('wkc'),d.wkc!=null?String(d.wkc):'');
-  const ml=d.ml||0,goal=S.waterL*1000,n=Math.min(20,Math.max(1,Math.round(goal/250)));
-  $('wa-p').textContent=`%${pct(p.wa)}`;$('h-wa').textContent=`${Lt(ml)} / ${nh(S.waterL)} L`;
+  const ml=d.ml||0,gL=waGoal(sel),goal=gL*1000,n=Math.min(24,Math.max(1,Math.round(goal/250))),WXN={w:'ANTRENMAN',int:'İNTERVAL',kisa:'KISA KOŞU',uzun:'UZUN KOŞU'};
+  $('wa-p').textContent=`%${pct(waS(sel))}`;$('h-wa').textContent=`${Lt(ml)} / ${nh(gL)} L`;
+  $('wa-x').textContent=waExtra(sel).length?`TEMEL ${nh(S.waterL)} L · `+waExtra(sel).map(([t,v])=>`+${nh(v)} L ${WXN[t]}`).join(' · '):'';
+  $('c-sp').hidden=!S.sup.length;$('sp-p').textContent=S.sup.length?`${S.sup.filter(x=>d.sp?.[x]).length}/${S.sup.length}`:'';
+  $('sp-l').innerHTML=S.sup.map(x=>`<button data-sp="${esc(x)}" aria-pressed="${!!d.sp?.[x]}"${sel>td?' disabled':''}>${esc(x)}</button>`).join('');
   $('segs').innerHTML=Array.from({length:n},(_,j)=>{const a=ml/goal*n-j;return `<i class="${a>=1?'on':a>=.5?'half':''}"></i>`}).join('');
   const ak=sel+'|'+d.bel+'|'+d.boyun+'|'+d.yag;if(amKey!==ak){amKey=ak;$('bel').value=d.bel?nr(d.bel):'';$('boyun').value=d.boyun?nr(d.boyun):'';$('yag').value=d.yag?nr(d.yag):''}
   amPlace();irSync();
-  $('mv-p').textContent=`%${pct(p.mv)}`;
+  cmpCards(d,p);
+  $('mv-p').textContent=`%${pct((p._r.an+p._r.kd)/2)}`;
   $('sws').innerHTML=T.length?T.map(t=>`<div class="sw"><span>${t.k==='w'?'Antrenman '+t.l:RN[t.l]}</span><button class="tg" role="switch" data-tok="${t.id}" aria-checked="${t.done}" aria-label="${t.k==='w'?'Antrenman '+t.l:RN[t.l]} tamam"${sel>td?' disabled':''}></button></div>`).join('')
     :planned(monOf(sel))?'<div class="val" style="font-size:28px">DİNLENME</div>':'<div class="val" style="font-size:24px">PLANLANMADI</div><p class="hint mono">PULLARI GÜNLERE YERLEŞTİR</p>';
   const WL=[...new Set(T.filter(t=>t.k==='w').map(t=>t.l))],RL=[...new Set(T.filter(t=>t.k==='r').map(t=>t.l))];
@@ -1216,19 +1319,22 @@ function drawDay(){
       setVal(kgI,cur.kg!=null?nr(cur.kg):'');rI.forEach((inp,j)=>setVal(inp,cur.r?.[j]??''));
       if(kgI)kgI.placeholder=Tg?.kg!=null?nr(Tg.kg):'kg';rI.forEach((inp,j)=>inp.placeholder=Tg?.r?.[j]??String(j+1));
       row.querySelector('.trace').textContent=H.length?`İZ ${H.slice(-4).map(x=>x.kg!=null?nh(x.kg):(x.r||[]).reduce((a,v)=>a+(v||0),0)).join(' → ')} · SON ${fmtEx(H[H.length-1])}`:S.base[nm]!=null?`BAŞLANGIÇ ${nh(S.base[nm])} KG`:'İLK KAYIT';
-      const tg=row.querySelector('.tgt');tg.hidden=!Tg;if(Tg)tg.firstElementChild.textContent=`HEDEF ${fmtEx(Tg)} · ${Tg.why}`;
+      const tg=row.querySelector('.tgt');tg.hidden=!Tg;if(Tg)tg.firstElementChild.textContent=`HEDEF ${fmtEx(Tg)} · ${Tg.why}${platesFor(nm,Tg.kg)}`;
     });
   }
   if(RL.length){
     const k3=sel+'|'+RL.join();$('r-r').textContent=RL.map(t=>RK[t]).join(' · ')+' ÖNEMLİ';
     if(rKey!==k3){rKey=k3;
-      const F={int:[['pc','Hızlı tempo (dk/km)',1],['rp','Tekrar',0],['dk','Toplam süre (dk)',0],['kc','Kalori (kcal)',0],['hr','Nabız · opsiyonel',2]],kisa:[['kc','Kalori (kcal)',1],['dk','Süre (dk)',0],['km','Mesafe (km)',0],['hr','Nabız · opsiyonel',2]],uzun:[['km','Mesafe (km)',1],['dk','Süre (dk)',0],['kc','Kalori (kcal)',0],['hr','Nabız · opsiyonel',2]]},PKR={pc:'pc',rp:'rp',dk:'dk',kc:'rkc',km:'km',hr:'hr'};
-      $('rblock').innerHTML=RL.map(t=>`<div class="rb" data-rt="${t}"><h3>${ico(RI[t])}${RN[t]}</h3><div class="kv"><span class="mono">PLAN</span><span class="r-plan"></span><span class="mono">NABIZ</span><span class="r-hr"></span></div><div class="rgrid">${F[t].map(([f,l,key])=>`<label class="${key===1?'key':key===2?'opt':''}">${l}<input class="fld" data-r="${f}" data-pk="${PKR[f]}" readonly autocomplete="off" aria-label="${RN[t]} · ${l}"></label>`).join('')}</div><button class="btn" data-rok>Koşuyu kaydet</button><p class="rout"></p></div>`).join('');}
+      const F={int:[['isn','Isınma (dk)',0],['din','Dinlenme + soğuma (dk)',0],['kc','Kalori (kcal)',0],['hr','Nabız · opsiyonel',2]],kisa:[['kc','Kalori (kcal)',1],['dk','Süre (dk)',0],['km','Mesafe (km)',0],['hr','Nabız · opsiyonel',2]],uzun:[['km','Mesafe (km)',1],['dk','Süre (dk)',0],['kc','Kalori (kcal)',0],['hr','Nabız · opsiyonel',2]]},PKR={pc:'pc',rp:'rp',dk:'dk',kc:'rkc',km:'km',hr:'hr',isn:'dkI',din:'dkD'};
+      $('rblock').innerHTML=RL.map(t=>`<div class="rb" data-rt="${t}"><h3>${ico(RI[t])}${RN[t]}</h3><div class="kv"><span class="mono">PLAN</span><span class="r-plan"></span><span class="mono">NABIZ</span><span class="r-hr"></span></div>${t==='int'?'<div class="isets"></div><button class="mini iadd" data-iadd>+ Set ekle</button><p class="ig mono">GENEL</p>':''}<div class="rgrid">${F[t].map(([f,l,key])=>`<label class="${key===1?'key':key===2?'opt':''}">${l}<input class="fld" data-r="${f}" data-pk="${PKR[f]}" readonly autocomplete="off" aria-label="${RN[t]} · ${l}"></label>`).join('')}</div><button class="btn" data-rok>Koşuyu kaydet</button><p class="rout"></p></div>`).join('');}
     $('rblock').querySelectorAll('.rb').forEach(b=>{const t=b.dataset.rt,r=d.runs?.[t]||{},Pn=runPlan(t,sel);
       b.querySelector('.r-plan').textContent=Pn.text;b.querySelector('.r-hr').textContent=Pn.hr+(t==='int'?' (hızlı kısım)':'')+' · OPSİYONEL';
       b.querySelectorAll('[data-r]').forEach(inp=>{const f=inp.dataset.r;setVal(inp,r[f]==null?'':f==='pc'?mmss(r.pc):nr(r[f]))});
+      if(t==='int'){const box=b.querySelector('.isets'),ss=r.sets||[],n=Math.max(Pn.goal,ss.length,iN[sel]||0);
+        if(box.children.length!==n||box.dataset.k!==sel){box.dataset.k=sel;box.innerHTML=Array.from({length:n},(_,i)=>`<div class="iset"><span class="mono">SET ${i+1}</span><input class="fld" data-is="pc" data-pk="pc" readonly placeholder="tempo" aria-label="Set ${i+1} · tempo"><input class="fld" data-is="sn" data-pk="isn" readonly placeholder="${mmss(Pn.ws)}" aria-label="Set ${i+1} · süre"></div>`).join('')}
+        box.querySelectorAll('.iset').forEach((row,i)=>{const q=ss[i]||{};setVal(row.querySelector('[data-is=pc]'),q.pc?mmss(q.pc):'');setVal(row.querySelector('[data-is=sn]'),q.sn?mmss(q.sn):'')})}
       const pc=t==='int'?r.pc:paceOf(r),prev=Object.keys(D).filter(x=>x<sel&&D[x].runs?.[t]).sort().pop(),has=Object.keys(r).length>0;
-      let out=has?`${t==='kisa'?`${r.kc?ni(r.kc):'—'} KCAL`:`TEMPO ${pc?mmss(pc)+' /KM':'—'}`} · %${pct(rVal(t,r)/Pn.goal)}`:`HEDEF ${nh(Pn.goal)} ${U(Pn.unit)}`;
+      let out=has?`${t==='kisa'?`${r.kc?ni(r.kc):'—'} KCAL`:`${t==='int'?'ORT. ':''}TEMPO ${pc?mmss(pc)+' /KM':'—'}`}${t==='int'&&r.sets?` · ${r.sets.length}/${Pn.goal} SET`:''}${r.dk&&t==='int'?` · ${nh(r.dk)} DK`:''} · %${pct(rVal(t,r)/Pn.goal)}`:`HEDEF ${nh(Pn.goal)} ${U(Pn.unit)}`;
       if(prev){const q=D[prev].runs[t];out+=` · ÖNCEKİ ${dd(prev)}: ${t==='int'?(q.pc?mmss(q.pc)+' /KM':'—'):t==='kisa'?(q.kc?ni(q.kc)+' KCAL':'—'):(q.km?nh(q.km)+' KM':'—')}`}
       b.querySelector('.rout').textContent=out});
   }
@@ -1335,14 +1441,14 @@ function drawData(){
   {const p=prog(sel),b6=base6(sel),sc=score(sel),L14=Array.from({length:14},(_,i)=>add(td,-13+i)).filter(x=>x>=s0),v7=avg(L14.slice(-7).map(score));
     $('vr-v').innerHTML=`<span style="color:var(--acc)">%</span>${Math.round(sc*100)}<small>${sel===td?'bugün':dd(sel)}</small>`;$('vr-l').textContent=v7!=null?`7G ORT %${Math.round(v7*100)}`:'';
     $('vr-c').innerHTML=spark(L14.map(x=>Math.round(score(x)*100)),{bars:true,rng:[0,100],fmt:x=>'%'+x});
-    $('vr-t').innerHTML=HAB.map(h=>`<tr><td>${HN[h]}</td><td class="${p._w.has(h)?'k':''}">${p._w.has(h)?'SOLDU':'%'+pct(b6[h])}</td></tr>`).join('')+p._L.map(([n,x])=>`<tr><td>${n}</td><td class="k">−${x}</td></tr>`).join('')+`<tr class="tot"><td>Verim</td><td>%${Math.round(sc*100)}</td></tr>`}
+    $('vr-t').innerHTML=`<tr><th>SEVİYE</th><th>AĞIRLIK</th><th>DURUM</th></tr>`+HAB.map(h=>`<tr><td>${HN[h]}</td><td>×${HW[h]}</td><td class="${p._w.has(h)?'k':''}">${p._w.has(h)?'SOLDU':'%'+pct(p[h])}</td></tr>`).join('')+(p._g<1?`<tr><td colspan="2">Kalori fazlası etkisi</td><td class="k">×${nf(p._g,2)}</td></tr>`:'')+p._L.map(([n,x])=>`<tr><td colspan="2">${n}</td><td class="k">−${x}</td></tr>`).join('')+`<tr class="tot"><td colspan="2">Verim</td><td>%${Math.round(sc*100)}</td></tr>`;
+    $('vr-py').innerHTML=pyramid(p)}
   // kalori açığı
   {const W=defWin(add(td,-1),7),ks=Array.from({length:14},(_,i)=>add(td,-14+i)).filter(x=>x>=s0);
     $('da-l').innerHTML=W?`<span class="chip ${W.st[1]}">${W.st[0]}</span>`:'';
     $('da-v').innerHTML=W?`${ni(W.r)}<small>kcal/gün</small>`:'—';
     $('da-s').textContent=W?`7 GÜN ORT · HEDEF ${ni(W.t)} · HAFTADA ≈${nf(W.kg)} KG`:'YEMEK GİRDİKÇE GÖRÜNÜR';
     $('da-c').innerHTML=defChart(ks)}
-  $('ch-l').textContent=`${nh(S.w0)} → ${nh(S.wT)} KG`;
   const N=NDAYS();$('cal-l').textContent=`${N} GÜN`;
   $('cal').innerHTML=Array.from({length:N},(_,i)=>{const k=add(s0,i),c=k>td?'u':k===td?'t':full(k)?'f':'';return `<button class="${c}" data-k="${k}" aria-label="${sd(k)}">${i+1}</button>`}).join('');
   const days=[...Array(7)].map((_,i)=>add(td,-i)).filter(x=>x>=s0),n=days.length||1;
@@ -1365,6 +1471,11 @@ function drawData(){
   drawBody();drawTable();drawChart();
 }
 
+function pyramid(p){const W=320,lh=29,gap=2.5;let g='';
+  HAB.forEach((h,i)=>{const yb=186-i*(lh+gap),yt=yb-lh,wb=W*(1-i*.13),wt=W*(1-(i+1)*.13),xb=(W-wb)/2,xt=(W-wt)/2,v=Math.max(0,Math.min(1,p[h])),pts=`${f1(xb)},${f1(yb)} ${f1(xb+wb)},${f1(yb)} ${f1(xt+wt)},${f1(yt)} ${f1(xt)},${f1(yt)}`;
+    g+=`<clipPath id="pyc${i}"><polygon points="${pts}"/></clipPath><polygon points="${pts}" fill="var(--pill)"/><rect clip-path="url(#pyc${i})" x="${f1(xb)}" y="${f1(yt)}" width="${f1(wb*v)}" height="${lh}" fill="${p._w.has(h)?'var(--rot,#b98a4a)':'var(--leaf)'}"/>`+
+      `<text x="${W/2}" y="${f1(yt+19)}" text-anchor="middle" style="font:700 ${i>3?10.5:12}px var(--mono);fill:${v>=.55?'#fff':'var(--ink)'}">${U(HS[h])} %${pct(v)}</text>`});
+  return g}
 function defChart(ks){
   const X=ks.map(defOf),vals=X.map(x=>x.real),tg=X.map(x=>x.tdef);
   if(!vals.some(v=>v!=null))return `<svg class="spark" viewBox="0 0 320 40"><text class="ax" x="0" y="24">HENÜZ YEMEK KAYDI YOK</text></svg>`;
@@ -1376,24 +1487,49 @@ function defChart(ks){
   [0,Math.floor(ks.length/2),ks.length-1].forEach((i,j)=>g+=`<text class="ax" x="${f1(j===0?0:j===2?w:i*bw+bw/2)}" y="${h-5}" text-anchor="${j===0?'start':j===2?'end':'middle'}">${dd(ks[i])}</text>`);
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Son 14 günün kalori açığı ve hedef çizgileri">${g}</svg>`}
 
+const CH={m:'kg',n:30,end:null,sel:null};
+const chPts=()=>{const s0=startKey();return Object.keys(D).sort().map(k=>[k,CH.m==='kg'?D[k].kg:bfOf(k)]).filter(x=>x[1]!=null&&x[0]>=add(s0,-60))};
 function drawChart(){
-  const svg=$('chart'),W=Math.max(260,svg.clientWidth||320),H=210,pl=30,pr=6,pt=14,pb=24;
-  const s0=startKey(),N=NDAYS(),ks=Object.keys(D).filter(k=>D[k].kg&&k>=s0).sort(),span=Math.max(N-1,ks.length?diff(s0,ks[ks.length-1]):0),end=add(s0,N-1);
-  const vals=ks.map(k=>D[k].kg),lo=Math.floor(Math.min(S.wT,...vals)-1),hi=Math.ceil(Math.max(S.w0,...vals)+1),step=hi-lo>18?4:2;
-  const X=k=>pl+(W-pl-pr)*diff(s0,k)/span,Y=v=>pt+(H-pt-pb)*(hi-v)/(hi-lo);
+  const svg=$('chart'),W=Math.max(260,svg.clientWidth||320),H=220,pl=32,pr=8,pt=30,pb=24,td=today(),s0=startKey(),kg=CH.m==='kg',A=chPts();
+  $('ch-t').textContent=kg?'Kilo':'Yağ oranı';$('ch-mt').textContent=kg?'YAĞ %':'KİLO';
+  $('ch-r').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===CH.n));
+  let a,e;if(CH.n){e=CH.end||td;a=add(e,-(CH.n-1))}else{a=A.length&&A[0][0]<s0?A[0][0]:s0;e=[endKey(),td,...A.map(x=>x[0])].sort().pop()}
+  const span=Math.max(1,diff(a,e)),V=A.filter(x=>x[0]>=a&&x[0]<=e),tgt=k=>kg?S.wT:bfT(k);
+  const tr=k=>{const v=A.filter(x=>x[0]<=k&&diff(x[0],k)<7).map(x=>x[1]);return v.length?avg(v):null};
+  const vv=V.map(x=>x[1]),near=vv.length&&Math.abs(tgt(e)-(kg?Math.min(...vv):Math.min(...vv)))<(kg?2:1.5),all=[...vv];if(!vv.length||!CH.n||CH.n>30||near)all.push(tgt(e));if(!CH.n&&kg)all.push(S.w0);
+  const lo0=Math.min(...all),hi0=Math.max(...all),padv=Math.max(.4,(hi0-lo0)*.12),lo=lo0-padv,hi=hi0+padv,step=[.5,1,2,4,5,10].find(x=>(hi-lo)/x<=6)||10;
+  const X=k=>pl+(W-pl-pr)*diff(a,k)/span,Y=v=>pt+(H-pt-pb)*(hi-v)/(hi-lo);
   let g='';
-  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="var(--line)"/><text class="ax" x="${pl-6}" y="${f1(Y(v)+4)}" text-anchor="end">${v}</text>`;
-  const o3=Math.round((N-1)/3);
-  [0,o3,2*o3,N-1].forEach((o,i)=>{const k=add(s0,o);g+=`<text class="ax" x="${f1(X(k))}" y="${H-6}" text-anchor="${i===0?'start':i===3?'end':'middle'}">${dd(k)}</text>`});
-  g+=`<line x1="${f1(X(s0))}" y1="${f1(Y(S.w0))}" x2="${f1(X(end))}" y2="${f1(Y(S.wT))}" stroke="var(--mute)" stroke-dasharray="3 5" stroke-width="1.2"/>`;
-  g+=`<line x1="${pl}" x2="${W-pr}" y1="${f1(Y(S.wT))}" y2="${f1(Y(S.wT))}" stroke="var(--acc)" stroke-width="1.5"/><text class="ax" x="${W-pr}" y="${f1(Y(S.wT)-6)}" text-anchor="end" style="fill:var(--acc)">HEDEF ${nh(S.wT)}</text>`;
-  if(ks.length){
-    g+=ks.map(k=>`<circle cx="${f1(X(k))}" cy="${f1(Y(D[k].kg))}" r="2.6" fill="var(--mute)" opacity=".55"/>`).join('');
-    g+=`<polyline points="${ks.map(k=>`${f1(X(k))},${f1(Y(avg(ks.filter(x=>x<=k&&diff(x,k)<7).map(x=>D[x].kg))))}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const lk=ks[ks.length-1];g+=`<circle cx="${f1(X(lk))}" cy="${f1(Y(avg(ks.filter(x=>diff(x,lk)<7).map(x=>D[x].kg))))}" r="5" fill="var(--acc)"/>`;
-  }
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="var(--line)"/><text class="ax" x="${pl-6}" y="${f1(Y(v)+4)}" text-anchor="end">${nh(v)}</text>`;
+  [0,.5,1].forEach((f,i)=>{const k=add(a,Math.round(span*f));g+=`<text class="ax" x="${f1(X(k))}" y="${H-6}" text-anchor="${i===0?'start':i===2?'end':'middle'}">${dd(k)}</text>`});
+  if(kg&&!CH.n)g+=`<line x1="${f1(X(s0))}" y1="${f1(Y(S.w0))}" x2="${f1(X(endKey()))}" y2="${f1(Y(S.wT))}" stroke="var(--mute)" stroke-dasharray="3 5" stroke-width="1.2"/>`;
+  if(kg&&S.wT>=lo&&S.wT<=hi)g+=`<line x1="${pl}" x2="${W-pr}" y1="${f1(Y(S.wT))}" y2="${f1(Y(S.wT))}" stroke="var(--acc)" stroke-width="1.5"/><text class="ax" x="${W-pr}" y="${f1(Y(S.wT)-6)}" text-anchor="end" style="fill:var(--acc)">HEDEF ${nh(S.wT)}</text>`;
+  else if(tgt(e)>=lo&&tgt(e)<=hi){let d='';for(let i=0;i<=span;i++){const k=add(a,i);d+=`${i?'L':'M'}${f1(X(k))} ${f1(Y(Math.max(lo,Math.min(hi,tgt(k)))))}`}g+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="1.5"/><text class="ax" x="${W-pr}" y="${f1(Y(tgt(e))-6)}" text-anchor="end" style="fill:var(--acc)">HEDEF %${nh(tgt(e))}</text>`}
+  const r=V.length>40?2.2:V.length>20?3:4;
+  g+=V.map(([k,v])=>`<circle cx="${f1(X(k))}" cy="${f1(Y(v))}" r="${r}" fill="var(--mute)" opacity=".6"/>`).join('');
+  if(V.length>1)g+=`<polyline points="${V.map(([k])=>`${f1(X(k))},${f1(Y(tr(k)))}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const sk=CH.sel&&V.find(x=>x[0]===CH.sel)?CH.sel:null;
+  if(sk){const v=V.find(x=>x[0]===sk)[1],x=X(sk),y=Y(v),lab=`${dd(sk)} · ${nf(v)}${kg?' KG':' %'}`,bw=lab.length*7.2+16,bx=Math.max(pl,Math.min(W-pr-bw,x-bw/2)),by=Math.max(2,y-38);
+    g+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${pt-6}" y2="${H-pb}" stroke="var(--ink)" stroke-dasharray="2 3"/><circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="var(--acc)" stroke="var(--card)" stroke-width="2.5"/>`+
+      `<g transform="translate(${f1(bx)} ${f1(by)})"><rect width="${f1(bw)}" height="24" rx="12" fill="var(--inv)"/><text x="${f1(bw/2)}" y="16" text-anchor="middle" style="font:700 12px var(--mono);fill:var(--invink)">${lab}</text></g>`}
+  else if(V.length){const [lk,lv]=V[V.length-1];g+=`<circle cx="${f1(X(lk))}" cy="${f1(Y(tr(lk)??lv))}" r="5" fill="var(--acc)"/>`}
+  if(!V.length)g+=`<text class="ax" x="${f1(W/2)}" y="${f1(H/2)}" text-anchor="middle">${kg?'BU ARALIKTA TARTI YOK':'YAĞ ÖLÇÜMÜ YOK · BEL+BOYUN YA DA TARTI %'}</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;CH.geo={a,span,W,pl,pr,V};
+  if(sk){const i=A.findIndex(x=>x[0]===sk),v=A[i][1],pv=i>0?A[i-1]:null,t7=tr(sk),u=kg?' kg':' puan';
+    $('ch-i').innerHTML=`<b>${sd(sk)}</b> · ${nf(v)}${kg?' kg':'%'}${pv?` · ÖNCEKİNE ${sgn(f1(v-pv[1]))}`:''}${t7!=null?` · 7G ORT ${nf(t7)}`:''}`}
+  else $('ch-i').textContent=V.length?`NOKTAYA DOKUN · ${V.length} ÖLÇÜM`:'';
 }
+(()=>{const svg=$('chart');let st=null;
+  const near=cx=>{const G=CH.geo;if(!G||!G.V.length)return null;const r=svg.getBoundingClientRect(),x=(cx-r.left)*G.W/r.width;let best=null,bd=1e9;G.V.forEach(([k])=>{const px=G.pl+(G.W-G.pl-G.pr)*diff(G.a,k)/G.span,dd2=Math.abs(px-x);if(dd2<bd){bd=dd2;best=k}});return best};
+  svg.addEventListener('pointerdown',e=>{st={x:e.clientX,end:CH.end||today(),moved:false};});
+  svg.addEventListener('pointermove',e=>{if(!st||!CH.n)return;const dx=e.clientX-st.x;if(Math.abs(dx)<10&&!st.moved)return;st.moved=true;const G=CH.geo,r=svg.getBoundingClientRect(),per=(r.width*(G.W-G.pl-G.pr)/G.W)/G.span,sh=Math.round(-dx/per);
+    let ne=add(st.end,sh);if(ne>today())ne=today();const first=chPts()[0]?.[0];if(first&&add(ne,-(CH.n-1))<add(first,-3))ne=add(first,CH.n-4);if(ne!==(CH.end||today())){CH.end=ne===today()?null:ne;drawChart()}});
+  svg.addEventListener('pointerup',e=>{if(!st)return;const mv=st.moved;st=null;if(mv)return;const k=near(e.clientX);if(!k)return;CH.sel=k;
+    if(!CH.n||CH.n>14){CH.n=14;let ne=add(k,7);if(ne>today())ne=today();CH.end=ne===today()?null:ne}drawChart()});
+  svg.addEventListener('pointercancel',()=>st=null);
+  $('ch-r').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;CH.n=Number(b.dataset.n);CH.end=null;drawChart()});
+  $('ch-m').onclick=()=>{CH.m=CH.m==='kg'?'bf':'kg';CH.sel=null;drawChart()};
+})();
 
 function drawBody(){
   const td=today(),ks=Object.keys(D).filter(k=>body(k)?.ffmi!=null).sort(),fig=(l,v,u)=>`<div><span>${l}</span><div class="big">${v}<small>${u}</small></div></div>`,se=tSeason(td),T0=S.bf[se];
@@ -1519,13 +1655,16 @@ function change(days,fn,quiet){
 const setDay=(k,patch,quiet)=>{if(k>today())return;change(week(monOf(k)),()=>{const d={...(D[k]||{}),...patch};for(const x in d)if(d[x]===undefined||d[x]===null||d[x]===false)delete d[x];if(Object.keys(d).length)D[k]=d;else delete D[k]},quiet)};
 const setTok=(mon,id,patch,quiet)=>change(week(mon),()=>{const t=ensure(mon).find(x=>x.id===id);if(t)Object.assign(t,patch)},quiet);
 
-$('slok').onclick=()=>setDay(sel,{sl:IR.sl.v});
-$('stok').onclick=()=>setDay(sel,{st:IR.st.v});
-$('waok').onclick=()=>setDay(sel,{ml:Math.round(IR.wa.v*1000)||undefined});
-$('amok').onclick=()=>{const v=amVals();if(v.bel!=null&&v.boyun!=null&&v.bel<=v.boyun){toast('Bel, boyundan büyük olmalı');return}setDay(sel,v)};
+$('pg-takip').addEventListener('click',e=>{const c=e.target.closest('.card.cmp');if(!c)return;e.stopPropagation();EXP.add(c.id);drawDay()},true);
+$('sp-l').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b||b.disabled)return;const n=b.dataset.sp,sp={...(D[sel]?.sp||{})};if(sp[n])delete sp[n];else sp[n]=true;EXP.delete('c-sp');setDay(sel,{sp:Object.keys(sp).length?sp:undefined})});
+const mlStamp=()=>sel===today()?Date.now():undefined;
+$('slok').onclick=()=>{EXP.delete('c-sl');setDay(sel,{sl:IR.sl.v})};
+$('stok').onclick=()=>{EXP.delete('c-st');setDay(sel,{st:IR.st.v})};
+$('waok').onclick=()=>{EXP.delete('c-wa');setDay(sel,{ml:Math.round(IR.wa.v*1000)||undefined,mlt:mlStamp()})};
+$('amok').onclick=()=>{const v=amVals();if(v.bel!=null&&v.boyun!=null&&v.bel<=v.boyun){toast('Bel, boyundan büyük olmalı');return}EXP.delete('am');setDay(sel,v)};
 ['bel','boyun','yag'].forEach(id=>$(id).addEventListener('change',amShow));
 $('wkc').addEventListener('change',()=>{const v=$('wkc').value.trim();setDay(sel,{wkc:v===''?undefined:Math.round(num(dec(v),0,1500)??0)},true)});
-$('qa').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ml=Math.max(0,(D[sel]?.ml||0)+Number(b.dataset.ml));setDay(sel,{ml:ml||undefined})};
+$('qa').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ml=Math.max(0,(D[sel]?.ml||0)+Number(b.dataset.ml));EXP.delete('c-wa');setDay(sel,{ml:ml||undefined,mlt:mlStamp()})};
 $('sws').onclick=e=>{const b=e.target.closest('[data-tok]');if(!b||sel>today())return;const mon=monOf(sel),t=plan(mon).find(x=>x.id===b.dataset.tok);if(t)setTok(mon,t.id,{done:!t.done})};
 
 $('plan').addEventListener('click',e=>{
@@ -1552,7 +1691,7 @@ const saveRow=row=>{
   const k=sel,mon=monOf(k),all=EX[l].every(x=>{const n2=x.n===row.dataset.s?nm:vOf(x,k);return t[n2]?.r&&t[n2].r.slice(0,x.s).every(v=>v!=null)});
   change(week(mon),()=>{const d={...(D[k]||{}),tr:Object.keys(t).length?t:undefined};if(!d.tr)delete d.tr;if(Object.keys(d).length)D[k]=d;else delete D[k];if(all){ensure(mon);if(markW(k,l))toast(`Antrenman ${l} tamam, pul onaylandı`)}},true);
 };
-$('ex').addEventListener('change',e=>{const row=e.target.closest('.exr');if(row)saveRow(row)});
+$('ex').addEventListener('change',e=>{const row=e.target.closest('.exr');if(!row)return;saveRow(row);if(e.target.dataset.f==='r'&&e.target.value.trim()&&sel===today())startRest(REST[row.dataset.s]||120)});
 $('ex').addEventListener('click',e=>{
   const ab=e.target.closest('[data-alt]');if(ab){openAlt=openAlt===ab.dataset.alt?null:ab.dataset.alt;wKey='';drawDay();return}
   const pk=e.target.closest('[data-pick]');if(pk){const row=pk.closest('.exr'),slot=row.dataset.s,v=pk.dataset.pick;
@@ -1560,14 +1699,23 @@ $('ex').addEventListener('click',e=>{
     if(v===slot)delete S.alt[slot];else S.alt[slot]=v;openAlt=null;wKey='';persist();render();toast(`${v} seçildi`);return}
   const b=e.target.closest('[data-fill]');if(!b)return;const row=b.closest('.exr'),e2=SLOTS.find(x=>x.n===row.dataset.s),Tg=target(e2,row.dataset.n,sel);if(!Tg)return;
   const kgI=row.querySelector('[data-f=kg]');if(kgI&&Tg.kg!=null)kgI.value=nr(Tg.kg);row.querySelectorAll('[data-f=r]').forEach((inp,j)=>inp.value=Tg.r[j]??'');saveRow(row)});
-$('rblock').addEventListener('click',e=>{const btn=e.target.closest('[data-rok]');if(!btn)return;const b=btn.closest('.rb'),t=b.dataset.rt,o={};let bad=false;
+const rdSec=x=>{x=String(x??'').trim();if(!x)return null;const m=x.match(/^(\d+):(\d{2})$/);return m?+m[1]*60+ +m[2]:rdN(x)};
+const iN={};
+function saveRun(b,loud){const t=b.dataset.rt,k=sel,r0=D[k]?.runs?.[t]||{},o={};let bad=false;
   b.querySelectorAll('[data-r]').forEach(inp=>{const f=inp.dataset.r,v=inp.value.trim();if(!v)return;
     if(f==='pc'){const p=parsePace(v);if(Number.isNaN(p)){bad=true;return}o.pc=p}else{const x=num(dec(v),0,f==='hr'?230:f==='km'?150:f==='kc'?3000:900);if(x===undefined){bad=true;return}o[f]=f==='hr'||f==='rp'||f==='kc'?Math.round(x):x}});
-  if(bad){toast('Değerleri kontrol et: tempo 5:30 gibi');return}
-  const r=cleanRun(o),k=sel,mon=monOf(k),hit=r&&rVal(t,r)>=runPlan(t,k).goal;
+  if(bad){toast('Değerleri kontrol et');return}
+  if(t==='int'){const ss=[...b.querySelectorAll('.iset')].map(row=>{const pc=parsePace(row.querySelector('[data-is=pc]').value),sn=rdSec(row.querySelector('[data-is=sn]').value),q={};if(pc&&!Number.isNaN(pc))q.pc=pc;if(sn)q.sn=sn;return q}).filter(q=>q.pc||q.sn);
+    if(ss.length){o.sets=ss;o.rp=ss.length;const ps=ss.filter(q=>q.pc).map(q=>q.pc);if(ps.length)o.pc=Math.round(avg(ps));const tot=(o.isn||0)+(o.din||0)+ss.reduce((a,q)=>a+(q.sn||0),0)/60;if(tot)o.dk=Math.round(tot*10)/10}
+    else['pc','rp','dk'].forEach(f=>{if(r0[f]!=null)o[f]=r0[f]})}
+  const r=cleanRun(o),mon=monOf(k),hit=r&&rVal(t,r)>=runPlan(t,k).goal;
   change(week(mon),()=>{const runs={...(D[k]?.runs||{})};if(r)runs[t]=r;else delete runs[t];const d={...(D[k]||{}),runs:Object.keys(runs).length?runs:undefined};if(!d.runs)delete d.runs;if(Object.keys(d).length)D[k]=d;else delete D[k];
-    if(hit){const T=ensure(mon).filter(x=>x.k==='r'&&x.day===k&&x.l===t&&!x.done);T.forEach(x=>x.done=true);if(T.length)toast(`${RN[t]} tamam, pul onaylandı`)}},true);
-  document.activeElement?.blur?.()});
+    if(hit){const T=ensure(mon).filter(x=>x.k==='r'&&x.day===k&&x.l===t&&!x.done);T.forEach(x=>x.done=true);if(T.length)toast(`${RN[t]} tamam, pul onaylandı`)}},!loud);
+  if(loud&&!hit)toast('Koşu kaydedildi')}
+$('rblock').addEventListener('click',e=>{const ad=e.target.closest('[data-iadd]');if(ad){const b=ad.closest('.rb');iN[sel]=b.querySelectorAll('.iset').length+1;rKey='';drawDay();return}
+  const btn=e.target.closest('[data-rok]');if(!btn)return;saveRun(btn.closest('.rb'),true)});
+$('rblock').addEventListener('change',e=>{const b=e.target.closest('.rb');if(!b)return;saveRun(b,false);
+  if(e.target.dataset.is&&e.target.value.trim()&&sel===today()&&b.dataset.rt==='int')startRest(runPlan('int',sel).rs,'TOPARLANMA')});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('.exr input,#bel,#boyun,#yag,[data-r],[data-base],[data-mm],#x-n,#x-kc,#x-p,#x-c,#x-f')){e.preventDefault();if(e.target.matches('#x-n,#x-kc,#x-p,#x-c,#x-f'))$('x-ok').click();else e.target.blur()}});
 $('rg-g').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;openReg=openReg===b.dataset.rg?null:b.dataset.rg;drawRegions()});
 $('pg-prog').addEventListener('change',e=>{const n=e.target.dataset?.base;if(!n||!EXN.has(n))return;const v=num(dec(e.target.value),0,500);if(e.target.value.trim()===''){delete S.base[n]}else if(v===undefined){toast('Ağırlığı 60 gibi yaz');return}else S.base[n]=v;persist();toast(`${n}: ${S.base[n]!=null?nh(S.base[n])+' kg kaydedildi':'silindi'}`);render()});
@@ -1630,13 +1778,16 @@ const DORDER=[1,2,3,4,5,6,0];
 const drawDays=()=>{$('s-days').innerHTML=DORDER.map(d=>`<button data-d="${d}" aria-pressed="${trD.includes(d)}">${GK[d]}</button>`).join('');$('s-cdays').innerHTML=DORDER.map(d=>`<button data-d="${d}" aria-pressed="${cdD.includes(d)}">${GK[d]}</button>`).join('')};
 const fillInfo=()=>{let o='';try{o=location.origin&&location.origin!=='null'?location.origin+location.pathname:'GEÇİCİ ÖNİZLEME'}catch(e){o='?'}$('s-info').textContent=`${Object.keys(D).length} GÜN KAYITLI · SON DOSYA KAYDI: ${S.lastSave?U(sd(S.lastSave)):'YOK'} · VERİ ADRESİ: ${o}`};
 const setAuto=on=>{$('s-auto').setAttribute('aria-checked',on);document.querySelectorAll('#pg-ayar .man').forEach(l=>l.hidden=on)};
-const fillSet=()=>{const v={start:startKey(),wk:S.weeks,w0:nr(S.w0),wT:nr(S.wT),boy:nr(S.boy),yas:S.yas,sl:nr(S.sleep),wa:nr(S.waterL),st:S.steps,kc:S.kc,pr:S.pr,ft:S.ft,cb:S.cb,bfkis:nr(S.bf.kis),bfilk:nr(S.bf.ilk),bfyaz:nr(S.bf.yaz),bfson:nr(S.bf.son),def:S.def??'',scr:S.scr};for(const k in v)$('s-'+k).value=v[k];setAuto(S.nAuto);trD=[...S.train];cdD=[...S.cardio];drawDays();fillInfo()};
+let plD=[];
+const drawPl=()=>{$('s-pl').innerHTML=PLATES.map(x=>`<button data-pl="${x}" aria-pressed="${plD.includes(x)}">${nh(x)}</button>`).join('')};
+$('s-pl').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;const x=Number(b.dataset.pl);if(plD.includes(x)){if(plD.length>1)plD=plD.filter(y=>y!==x)}else plD.push(x);drawPl()});
+const fillSet=()=>{const v={start:startKey(),wk:S.weeks,w0:nr(S.w0),wT:nr(S.wT),boy:nr(S.boy),yas:S.yas,sl:nr(S.sleep),wa:nr(S.waterL),st:S.steps,kc:S.kc,pr:S.pr,ft:S.ft,cb:S.cb,bfkis:nr(S.bf.kis),bfilk:nr(S.bf.ilk),bfyaz:nr(S.bf.yaz),bfson:nr(S.bf.son),def:S.def??'',scr:S.scr};for(const k in v)$('s-'+k).value=v[k];setAuto(S.nAuto);$('s-sup').value=S.sup.join(', ');['bar','db','mc','cbl'].forEach(x=>$('s-'+x).value=nr(S.eq[x]));plD=[...S.eq.pl];drawPl();trD=[...S.train];cdD=[...S.cardio];drawDays();fillInfo()};
 $('s-auto').onclick=()=>setAuto($('s-auto').getAttribute('aria-checked')!=='true');
 $('s-days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;trD=trD.includes(d)?trD.filter(x=>x!==d):[...trD,d];drawDays()};
 $('s-cdays').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;cdD=cdD.includes(d)?cdD.filter(x=>x!==d):[...cdD,d];drawDays()};
 $('s-save').onclick=()=>{
   const n=id=>{const v=$(id).value.trim();return v===''?undefined:Number(dec(v).replace(/[^\d.]/g,''))};
-  const nx=cleanS({start:$('s-start').value,weeks:n('s-wk'),w0:n('s-w0'),wT:n('s-wT'),boy:n('s-boy'),yas:n('s-yas'),sleep:n('s-sl'),waterL:n('s-wa'),steps:n('s-st'),kc:n('s-kc'),pr:n('s-pr'),ft:n('s-ft'),cb:n('s-cb'),bf:{kis:n('s-bfkis'),ilk:n('s-bfilk'),yaz:n('s-bfyaz'),son:n('s-bfson')},nAuto:$('s-auto').getAttribute('aria-checked')==='true',def:n('s-def'),scr:n('s-scr'),train:trD,cardio:cdD,lastSave:S.lastSave,base:S.base,alt:S.alt});
+  const nx=cleanS({start:$('s-start').value,weeks:n('s-wk'),w0:n('s-w0'),wT:n('s-wT'),boy:n('s-boy'),yas:n('s-yas'),sleep:n('s-sl'),waterL:n('s-wa'),steps:n('s-st'),kc:n('s-kc'),pr:n('s-pr'),ft:n('s-ft'),cb:n('s-cb'),bf:{kis:n('s-bfkis'),ilk:n('s-bfilk'),yaz:n('s-bfyaz'),son:n('s-bfson')},nAuto:$('s-auto').getAttribute('aria-checked')==='true',def:n('s-def'),scr:n('s-scr'),sup:$('s-sup').value.split(',').map(x=>x.trim()).filter(Boolean),eq:{bar:n('s-bar'),db:n('s-db'),mc:n('s-mc'),cbl:n('s-cbl'),pl:plD},train:trD,cardio:cdD,lastSave:S.lastSave,base:S.base,alt:S.alt});
   if(nx.wT>=nx.w0){toast('Hedef kilo başlangıçtan düşük olmalı');return}
   S=nx;wKey='';rKey='';persist();if(sel<startKey())sel=startKey()>today()?today():startKey();render();toast('Ayarlar kaydedildi');
 };
@@ -1667,6 +1818,7 @@ $('xlbtn').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 };
 
+$('sfw-x').onclick=()=>{try{sessionStorage.setItem('sfw','x')}catch(e){}$('sfw').hidden=true};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 const ro=new ResizeObserver(()=>{if(page==='veri')drawChart()});ro.observe($('chart'));
 fillIcons(document);

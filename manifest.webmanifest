@@ -1,0 +1,11 @@
+{
+  "name": "Gelişim ağacım",
+  "short_name": "Ağacım",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8e7e3",
+  "theme_color": "#e8e7e3",
+  "lang": "tr",
+  "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"}]
+}
