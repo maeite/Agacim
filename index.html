@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Kişisel gelişim takip uygulaması: çizgisel siyah bir ağaç çürük yapraklarla başlar; uyku, su, tartı, adım, antrenman pulları ve beslenme hedefleri tutturuldukça yapraklar yeşerir, alkol ya da fazla kalori gibi cezalar yaprak soldurur. Haftalık pul planlayıcı, öğün makro takibi, antrenman günü harcaması ve uyarlanabilir metabolizma hesabı, egzersiz alternatifleri, koşu verileri, mevsimlik yağ oranı hedefi, tablo ve yedekleme içerir.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-ver" content="16">
+<meta name="app-ver" content="17">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ağacım">
@@ -641,7 +641,7 @@ ol.gh li .neg{color:var(--acc)}
       <div class="big" id="mt-v">—</div>
       <p class="rsub" id="mt-s"></p>
       <p class="adv" id="mt-n" style="margin-top:10px"></p><table class="rt" id="mt-t"></table>
-      <div id="q-mt" hidden><p class="adv" id="mt-a"></p><p class="adv">Son 7, 14 ve 21 günde girdiğin kaloriye göre formülün beklediği kilo değişimi, tartıdaki gerçek değişimle karşılaştırılır. Fark ya metabolizmanın formülden hızlı/yavaş çalıştığını ya da kalori girişlerindeki hata payını gösterir; ikisi de aynı şekilde düzeltilir. Tartı eğimi aykırı değerlere dayanıklı yöntemle (Theil–Sen) bulunur, böylece tek bir şişkin tartı sonucu bozmaz. Uzun pencere daha çok güvenilir. Katsayı 0,75–1,25 arasında kalır ve günde en fazla 0,015 değişir. Başlangıcın ilk 7 günü (su/glikojen kaybı) ve Sabah ölçümünde "olağandışı" işaretlediğin günler (hasta: o gün + 2 gün, diğerleri: o gün + ertesi gün) hesaba katılmaz.</p></div>
+      <div id="q-mt" hidden><p class="adv" id="mt-a"></p><p class="adv">İlk günden itibaren son 7, 14 ve 21 günde girdiğin kaloriye göre formülün beklediği kilo değişimi, tartıdaki gerçek değişimle karşılaştırılır. Fark ya metabolizmanın formülden hızlı/yavaş çalıştığını ya da kalori girişlerindeki hata payını gösterir; ikisi de aynı şekilde düzeltilir. Tartı eğimi aykırı değerlere dayanıklı yöntemle (Theil–Sen) bulunur, böylece tek bir şişkin tartı sonucu bozmaz. Veri az olduğunda farkın bir kısmı uygulanır (14 günlük veride tamamı); uzun pencere daha çok güvenilir. Katsayı 0,75–1,25 arasında kalır ve günde en fazla 0,03 değişir. İlk 7 günde beklenenden fazla giden kilonun 1,5 kg'a kadarı su/glikojen sayılır. Önerilen kadar yemene rağmen çok hızlı kilo ya da fazla yağsız kütle kaybediyorsan uyarı açılır. Sabah ölçümünde "olağandışı" işaretlediğin günler (hasta: o gün + 2 gün, diğerleri: o gün + ertesi gün) hesaba katılmaz.</p></div>
       <button class="btn" id="mt-ok" style="margin-top:12px" hidden>Önerilen kaloriyi uygula</button>
     </article>
     <article class="card out wide">
@@ -905,6 +905,15 @@ ol.gh li .neg{color:var(--acc)}
   <div class="shc info" role="dialog" aria-modal="true" aria-labelledby="info-t">
     <div class="lbl"><span class="lt" id="info-t"></span><button class="cb sx" id="info-x" aria-label="Kapat">×</button></div>
     <div class="infob" id="info-b"></div>
+  </div>
+</div>
+<div class="sheet" id="wn" hidden>
+  <div class="shb" id="wn-bg"></div>
+  <div class="shc" role="dialog" aria-modal="true" aria-labelledby="wn-t">
+    <div class="lbl"><span class="lt" id="wn-t" style="color:var(--acc)">Uyarı</span><button class="cb sx" id="wn-x" aria-label="Kapat">×</button></div>
+    <p class="adv" id="wn-b" style="margin:6px 0 16px"></p>
+    <button class="btn" id="wn-a" hidden></button>
+    <button class="btn alt" id="wn-ok" style="margin-top:8px">Anladım</button>
   </div>
 </div>
 <div class="sheet" id="jr" hidden>
@@ -1259,18 +1268,31 @@ const ANX={hasta:['Hastayım',2],tuz:['Tuzlu / su tuttum',1],karb:['Kaçamak / �
 const anOff=x=>{for(let i=0;i<=2;i++){const a=D[add(x,-i)]?.an;if(a&&ANX[a]&&i<=ANX[a][1])return a}return null};
 const WPH=7;
 const tsl=pts=>{const v=[];for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++)if(pts[j][0]!==pts[i][0])v.push((pts[j][1]-pts[i][1])/(pts[j][0]-pts[i][0]));if(!v.length)return 0;v.sort((a,b)=>a-b);const m=v.length>>1;return v.length%2?v[m]:(v[m-1]+v[m])/2};
-const MW={7:[.15,.35],14:[.35,.7],21:[.5,1]};
-const metRaw=k=>mm('u',k,()=>{const E=add(k,-1),lo=add(startKey(),WPH);
-  const rows=[7,14,21].map(n=>{const days=Array.from({length:n},(_,i)=>add(E,-i)),cut=days.filter(x=>x>=lo),wd=cut.filter(x=>D[x]?.kg),wp=wd.filter(x=>!anOff(x)).map(x=>[diff(E,x),D[x].kg]),fdD=cut.filter(x=>food(x).any);
-    const r={n,used:cut.length,wp:wp.length,fd:fdD.length,su:n-cut.length,an:wd.length-wp.length};
-    const span=wp.length?Math.max(...wp.map(x=>x[0]))-Math.min(...wp.map(x=>x[0])):0;
-    if(cut.length<Math.ceil(n*.7)||wp.length<Math.max(4,Math.ceil(n*.45))||span<n*.6||fdD.length<Math.ceil(cut.length*.7))return{...r,ok:false};
-    const sl=tsl(wp),inn=avg(fdD.map(x=>food(x).kc)),Fs=fdD.map(x=>formula(x)),fa=avg(Fs.map(F=>F.non)),fe=avg(Fs.map(F=>F.ex)),tdee=inn-sl*7700,raw=Math.max(.75,Math.min(1.25,(tdee-fe)/fa));
-    return{...r,ok:true,inn,sl,tdee,fa,fe,raw,expK:(inn-fa-fe)/7700*cut.length,actK:sl*cut.length}});
-  const ok=rows.filter(r=>r.ok),ws=ok.reduce((a,r)=>a+MW[r.n][0],0);
-  return{rows,n:ok.length,f:ws?ok.reduce((a,r)=>a+MW[r.n][0]*(1+(r.raw-1)*MW[r.n][1]),0)/ws:null}});
-const metabAt=k=>mm('t',k,()=>{const s0=startKey(),R=metRaw(k);if(k<=add(s0,WPH+4))return{f:1,R,n:R.n};
-  const pv=metabAt(add(k,-1)).f,t=R.f??pv;return{f:Math.max(.75,Math.min(1.25,pv+Math.max(-.015,Math.min(.015,t-pv)))),R,n:R.n}});
+const MW={7:.15,14:.35,21:.5};
+const watEst=()=>Math.min(1.5,.012*S.w0);
+const metRaw=k=>mm('u',k,()=>{const E=add(k,-1),s0=startKey(),seen=new Set();
+  const rows=[7,14,21].map(n=>{const cut=Array.from({length:n},(_,i)=>add(E,-i)).filter(x=>x>=s0),wd=cut.filter(x=>D[x]?.kg),wp=wd.filter(x=>!anOff(x)).map(x=>[diff(E,x),D[x].kg]),fdD=cut.filter(x=>food(x).any);
+    const span=wp.length>1?Math.max(...wp.map(x=>x[0]))-Math.min(...wp.map(x=>x[0])):0,r={n,used:cut.length,wp:wp.length,fd:fdD.length,an:wd.length-wp.length,span};
+    if(seen.has(cut.length))return{...r,ok:false,dup:true};
+    if(wp.length<2||span<2||!fdD.length||fdD.length<cut.length*.5)return{...r,ok:false};
+    seen.add(cut.length);
+    const sl=tsl(wp),inn=avg(fdD.map(x=>food(x).kc)),Fs=fdD.map(x=>formula(x)),fa=avg(Fs.map(F=>F.non)),fe=avg(Fs.map(F=>F.ex)),expK=(inn-fa-fe)/7700*cut.length,actK=sl*cut.length;
+    const ph=cut.filter(x=>diff(s0,x)<WPH).length,wat=ph?Math.min(watEst()*ph/WPH,Math.max(0,expK-actK)):0,tdee=inn-(actK+wat)/cut.length*7700;
+    return{...r,ok:true,inn,sl,tdee,fa,fe,expK,actK,wat,c:Math.min(1,span/14),raw:Math.max(.75,Math.min(1.25,(tdee-fe)/fa))}});
+  const ok=rows.filter(r=>r.ok),ws=ok.reduce((a,r)=>a+MW[r.n],0);
+  return{rows,n:ok.length,f:ws?ok.reduce((a,r)=>a+MW[r.n]*(1+(r.raw-1)*r.c),0)/ws:null}});
+const metabAt=k=>mm('t',k,()=>{const s0=startKey(),R=metRaw(k);if(k<=add(s0,1))return{f:1,R,n:R.n};
+  const pv=metabAt(add(k,-1)).f,t=R.f??pv;return{f:Math.max(.75,Math.min(1.25,pv+Math.max(-.03,Math.min(.03,t-pv)))),R,n:R.n}});
+// uyarılar: önerilen kadar yerken çok hızlı kayıp ya da fazla yağsız kütle kaybı
+const warns=k=>mm('X',k,()=>{const W=[],s0=startKey(),N=nut(k),w=trendW(k),R=metRaw(k).rows.filter(r=>r.ok),L=R[R.length-1];
+  if(L&&diff(s0,k)>=WPH&&L.span>=5){const wk=-(L.actK+L.wat)/L.used*7,pc=wk/w*100,lim=Math.max(1,rateOf(bfOn(k))*1.5);
+    if(pc>lim){const ks=Array.from({length:L.used},(_,i)=>add(k,-1-i)).filter(x=>food(x).any),fol=avg(ks.map(x=>food(x).kc/dayTarget(x).kc))>=.9,x=Math.max(100,Math.min(400,Math.round((pc-lim)/100*w*7700/7/50)*50));
+      W.push({id:'hiz',t:'Çok hızlı kilo veriyorsun',b:`Son ${L.used} günde haftada <b>${nf(wk)} kg</b> veriyorsun (vücut ağırlığının %${nf(pc)}'i). Kas kaybetmeden güvenli üst sınır yaklaşık <b>%${nf(lim)}</b>.`+(fol?`<br><br>Önerilen kadar yemene rağmen bu hızdaysan hesapta bir hata var. Olasılıklar: kalori girişleri fazla yazılıyor ya da porsiyonlar tahmin edilenden küçük; tartı farklı saatlerde yapılıyor; harcaman formülden gerçekten yüksek. Katsayı bunu düzeltmek için hedefini yavaşça yükseltiyor, beklemek istemezsen hemen artırabilirsin.`:`<br><br>Önerilenden az yiyorsun. Bu hızda yağsız kütle de gider; günlük hedefe kadar ye.`),act:fol&&!N.man?{l:`Hedefi +${x} kcal artır`,x}:null})}}
+  const cb=curBody(k);if(cb){const ks=Object.keys(D).filter(x=>x<=add(k,-14)&&x>=add(k,-60)&&body(x)?.ffm!=null).sort();
+    if(ks.length){const b0=body(ks[0]),dW=b0.w-cb.w,dL0=b0.ffm-cb.ffm,dL=dL0-(diff(s0,ks[0])<WPH?watEst():0);
+      if(dW>1&&dL>.6&&dL/dW>.35){const pr=avg(Array.from({length:14},(_,i)=>add(k,-1-i)).filter(x=>food(x).any).map(x=>food(x).p)),pt=N.p;
+        W.push({id:'kas',t:'Yağsız kütle fazla gidiyor',b:`${sd(ks[0])}'den beri <b>${nf(dW)} kg</b> verdin, bunun <b>${nf(dL)} kg</b>'ı (%${Math.round(dL/dW*100)}) yağsız kütle. İyi giden bir kesimde bu oran %25'in altında kalır.<br><br>Olası sebepler: açık çok büyük`+(pr!=null&&pr<pt*.9?`, protein düşük (son 14 gün ort. ${Math.round(pr)} g, hedef ${pt} g)`:'')+`, ağırlık antrenmanları kaçıyor ya da yağ ölçümü yanıltıyor (tartının yağ %'si su durumuna göre oynar, hep aynı saatte aç karnına ölç).`,act:!N.man&&N.goalDef>150?{l:'Açığı 150 kcal azalt',x:150}:null})}}}
+  return W});
 
 let tt;
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)};
@@ -1415,7 +1437,13 @@ $('jr-m').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;JM=Numbe
 $('jr-x').onclick=()=>{try{localStorage.setItem('jr-skip',today())}catch(e){}closeJr()};$('jr-bg').onclick=$('jr-x').onclick;
 $('jr-ok').onclick=()=>{const t=$('jr-n').value.trim().slice(0,3000),k=JK;if(!JM&&!t){closeJr();return}closeJr();setDay(k,{nt:{...(JM?{m:JM}:{}),...(t?{t}:{})}},true);toast('Not kaydedildi')};
 $('dn-open').onclick=()=>openJr(sel);
-function jrAuto(){try{if(PI||JK||!storeOK)return;const td=today();if(new Date().getHours()<21||D[td]?.nt||localStorage.getItem('jr-skip')===td)return;openJr(td)}catch(e){}}
+let WQ=[];
+function wnShow(){const w=WQ[0];if(!w){$('wn').hidden=true;return}$('wn-t').textContent=w.t;$('wn-b').innerHTML=w.b;$('wn-a').hidden=!w.act;if(w.act)$('wn-a').textContent=w.act.l;$('wn').hidden=false}
+function wnDone(){const w=WQ.shift();if(w)try{localStorage.setItem('wn-'+w.id,today())}catch(e){}wnShow()}
+function wnAuto(){try{if(PI||JK||!$('wn').hidden||!storeOK)return;MEMO.clear();const td=today();WQ=warns(td).filter(w=>{const l=localStorage.getItem('wn-'+w.id);return!l||diff(l,td)>=3});wnShow()}catch(e){}}
+$('wn-ok').onclick=wnDone;$('wn-x').onclick=wnDone;$('wn-bg').onclick=wnDone;
+$('wn-a').onclick=()=>{const w=WQ[0];if(!w?.act)return;const N=nut(today());S.def=Math.max(0,N.goalDef-w.act.x);persist();render();toast(`Günlük açık ${ni(S.def)} kcal oldu`);wnDone()};
+function jrAuto(){try{if(PI||JK||!storeOK||!$('wn').hidden)return;const td=today();if(new Date().getHours()<21||D[td]?.nt||localStorage.getItem('jr-skip')===td)return;openJr(td)}catch(e){}}
 let RST=null;
 function restGeo(){const r=$('rest-r'),W=innerWidth,H=innerHeight,rx=Math.min(42,W/8),w=W-8,h=H-8;r.setAttribute('x',4);r.setAttribute('y',4);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',rx);const P=2*(w-2*rx)+2*(h-2*rx)+2*Math.PI*rx;r.style.strokeDasharray=P;return P}
 function startRest(sec,lbl='DİNLENME'){RST={end:Date.now()+sec*1000,tot:sec*1000,lbl};$('rest').removeAttribute('hidden');$('restp').hidden=false;$('rest').classList.remove('done');$('restp').classList.remove('done');RST.P=restGeo();tickRest()}
@@ -1572,11 +1600,11 @@ function drawMetab(){
   $('mt-v').innerHTML=`${ni(avgTot)}<small>kcal/gün</small>`;$('mt-l').textContent=M.n?`${M.n}/3 PENCERE`:'FORMÜL';
   $('mt-s').textContent=`KATSAYI ×${nf(M.f,2)} · FORMÜL ${ni(avgTot/M.f)} KCAL`+(M.n?'':' · VERİ BEKLENİYOR');
   const Rw=M.R.rows,kg2=v=>`${sgn(f1(v))} kg`;
-  $('mt-t').innerHTML='<tr><th>PENCERE</th><th>BEKLENEN</th><th>TARTI</th><th>ORAN</th></tr>'+Rw.map(r=>r.ok?`<tr><td>${r.n} gün</td><td>${kg2(r.expK)}</td><td>${kg2(r.actK)}</td><td class="k">×${nf(r.raw,2)}</td></tr>`:`<tr><td>${r.n} gün</td><td colspan="3" style="text-align:end;font-weight:500">${r.used<Math.ceil(r.n*.7)?'su fazı / erken':r.fd<Math.ceil(r.used*.7)?`yemek ${r.fd}/${r.used} gün`:`tartı ${r.wp}/${r.used} gün`}</td></tr>`).join('');
-  {const L=[...Rw].reverse().find(r=>r.ok),s0=startKey(),ph=diff(s0,td)<WPH+21,an=Rw[2].an,ms=[];
-    if(L){const d=L.raw-1;ms.push(`Son ${L.used} günde yediklerine göre <b>${kg2(L.expK)}</b> değişmen gerekiyordu, tartıda <b>${kg2(L.actK)}</b> oldu. `+(Math.abs(d)<.03?'Formül tutuyor.':d>0?`Gerçek harcaman formülden ${L.raw>=1.25?'en az ':'~'}%${Math.round(d*100)} yüksek görünüyor.`:`Gerçek harcaman formülden ${L.raw<=.75?'en az ':'~'}%${Math.round(-d*100)} düşük görünüyor ya da kalori girişlerinde eksik var.`)+` Katsayı günde en fazla 0,015 hareket ederek hedef kaloriye işleniyor.`)}
-    else ms.push('Henüz yeterli veri yok, formül kullanılıyor. 7 günlük pencere için o aralıkta en az 4 tartı ve 5 günlük yemek kaydı gerekiyor.');
-    if(ph)ms.push(`İlk ${WPH} gün (${sd(s0)}–${sd(add(s0,WPH-1))}) su ve glikojen kaybı yüzünden hesaba katılmıyor.`);
+  $('mt-t').innerHTML='<tr><th>PENCERE</th><th>BEKLENEN</th><th>TARTI</th><th>ORAN</th></tr>'+Rw.filter(r=>!r.dup).map(r=>r.ok?`<tr><td>${r.used} gün</td><td>${kg2(r.expK)}</td><td>${kg2(r.actK)}</td><td class="k">×${nf(r.raw,2)}</td></tr>`:`<tr><td>${r.n} gün</td><td colspan="3" style="text-align:end;font-weight:500">${r.wp<2||r.span<2?`tartı ${r.wp} · en az 2, 3 gün arayla`:`yemek ${r.fd}/${r.used} gün`}</td></tr>`).join('');
+  {const L=[...Rw].reverse().find(r=>r.ok),s0=startKey(),an=Rw[2].an,ms=[];
+    if(L){const d=L.raw-1;ms.push(`Son ${L.used} günde yediklerine göre <b>${kg2(L.expK)}</b> değişmen gerekiyordu, tartıda <b>${kg2(L.actK)}</b> oldu${L.wat>.05?` (${nf(L.wat)} kg'ı ilk haftanın su/glikojen kaybı sayıldı)`:''}. `+(Math.abs(d)<.03?'Formül tutuyor.':d>0?`Gerçek harcaman formülden ${L.raw>=1.25?'en az ':'~'}%${Math.round(d*100)} yüksek görünüyor.`:`Gerçek harcaman formülden ${L.raw<=.75?'en az ':'~'}%${Math.round(-d*100)} düşük görünüyor ya da kalori girişlerinde eksik var.`)+(L.c<1?` Veri ${L.span} günlük olduğu için farkın %${Math.round(L.c*100)}'i uygulanıyor, veri biriktikçe tamamına çıkar.`:'')+` Katsayı günlük hedefe işleniyor.`)}
+    else ms.push('Henüz veri yok, formül kullanılıyor. 3 gün arayla 2 tartı ve o günlerin yemek kaydı girildiği an hesap başlar.');
+    const Wn=warns(td);if(Wn.length)ms.unshift(Wn.map(x=>`<b style="color:var(--acc)">⚠ ${x.t}.</b>`).join(' '));
     if(an)ms.push(`Olağandışı işaretli günlerden ${an} tartı hesaba katılmadı.`);
     $('mt-n').innerHTML=ms.join(' ')}
   const Nt=nut(td),sug=Math.max(FLOOR,Math.round((Nt.maint-Nt.autoDef)/50)*50);
@@ -2126,15 +2154,15 @@ $('xlbtn').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 };
 
-const APP_VER='16';
+const APP_VER='17';
 async function chkVer(auto){if(TEMP||location.protocol!=='https:')return;
   try{const u=location.href.split('#')[0],t=await fetch(u,{cache:'reload'}).then(r=>r.ok?r.text():''),m=t.match(/name="app-ver" content="([^"]+)"/);
     if(!m||m[1]===APP_VER)return;
     if(auto&&!PI&&!RST&&sessionStorage.getItem('upd')!==m[1]){sessionStorage.setItem('upd',m[1]);location.reload();return}
     $('updb').hidden=false}catch(e){}}
 $('updb-x').onclick=()=>location.reload();
-setTimeout(()=>chkVer(true),800);setTimeout(jrAuto,1500);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){chkVer(true);setTimeout(jrAuto,1200)}});
+setTimeout(()=>chkVer(true),800);setTimeout(wnAuto,1100);setTimeout(jrAuto,1500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){chkVer(true);setTimeout(wnAuto,900);setTimeout(jrAuto,1200)}});
 $('sfw-x').onclick=()=>{try{sessionStorage.setItem('sfw','x')}catch(e){}$('sfw').hidden=true};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 const ro=new ResizeObserver(()=>{if(page==='veri')drawChart()});ro.observe($('chart'));
