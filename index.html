@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Kişisel gelişim takip uygulaması: çizgisel siyah bir ağaç çürük yapraklarla başlar; uyku, su, tartı, adım, antrenman pulları ve beslenme hedefleri tutturuldukça yapraklar yeşerir, alkol ya da fazla kalori gibi cezalar yaprak soldurur. Haftalık pul planlayıcı, öğün makro takibi, antrenman günü harcaması ve uyarlanabilir metabolizma hesabı, egzersiz alternatifleri, koşu verileri, mevsimlik yağ oranı hedefi, tablo ve yedekleme içerir.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-ver" content="18">
+<meta name="app-ver" content="19">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ağacım">
@@ -117,6 +117,8 @@ h1,h2,h3{margin:0;font-family:var(--head);font-weight:800;font-stretch:78%;lette
 .bar>i{display:block;height:10px;border-radius:99px;background:var(--pill);overflow:hidden;margin-top:6px}
 .inv .bar>i{background:color-mix(in srgb,var(--invink) 16%,var(--inv))}
 .bar>i>b{display:block;height:100%;background:var(--ink);border-radius:99px}
+.bar>i{position:relative}.bar>i>u{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);z-index:1}.bar>i>b.over{background:var(--acc)!important}.bar s{opacity:.6;margin-right:4px}
+.mbd{margin-top:14px;font:500 12px/1.5 var(--mono);letter-spacing:.03em;color:var(--acc)}.mbd small{font:500 12px var(--sans);letter-spacing:0;opacity:.8}
 .inv .bar>i>b{background:var(--invink)}
 .bar>i>b.full{background:var(--acc)!important}
 .pl{list-style:none;margin:8px 0 0;padding:0}
@@ -165,7 +167,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .card.cmp{cursor:pointer;padding-top:14px;padding-bottom:14px}
 .card.cmp>:not(.lbl){display:none!important}
 .card.cmp .lbl>.mono{color:var(--ink);font-weight:700}
-.card.cmp .lbl>.mono::after{content:" ▾";color:var(--mute)}
+.tgl{flex:none;width:26px;height:26px;margin:-4px 4px -4px -6px;border:0;background:none;color:var(--mute);cursor:pointer;padding:0;display:grid;place-items:center}.tgl::before{content:'';border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent currentColor;transition:transform .2s}.tgl[aria-expanded=true]::before{transform:rotate(90deg)}
+.lbl:has(>.tgl){justify-content:flex-start}.lbl:has(>.tgl)>.mono{margin-left:auto}
+.inv.cmp .lbl>.mono{color:var(--invink)}
 .pills>div{cursor:pointer}
 .pills>div.on>i{outline:2px solid var(--acc);outline-offset:2px}
 .pdet{margin-top:14px;border-radius:18px;background:color-mix(in srgb,var(--invink) 9%,var(--inv));padding:12px 14px}
@@ -546,7 +550,7 @@ ol.gh li .neg{color:var(--acc)}
         <button class="cb" id="fnext" aria-label="Sonraki gün">›</button>
       </div>
       <div class="rowc" style="margin-top:14px"><div><div class="big" id="f-kc">0</div><p class="rsub" id="f-kcs"></p></div><svg class="ring" id="f-ring" viewBox="0 0 84 84"></svg></div>
-      <div class="bars" id="f-bars" style="margin-top:16px"></div>
+      <div class="bars" id="f-bars" style="margin-top:16px"></div><p class="mbd" id="f-mb" hidden></p>
     </article>
     <article class="card out wide" id="en-c">
       <div class="lbl"><span class="lt"><i class="ico" data-i="flame"></i>Enerji<button class="qb" data-q="en" aria-label="Hedef nasıl hesaplanır">?</button></span><span id="en-s"></span></div>
@@ -566,8 +570,8 @@ ol.gh li .neg{color:var(--acc)}
       <button class="btn" id="x-ok" style="margin-top:8px">Ekle</button>
       <ul class="xl" id="xlist"></ul>
     </article>
-    <article class="card inv wide">
-      <div class="lbl"><span class="lt"><i class="ico" data-i="glass"></i>Kaçamaklar</span><span class="mono">15 CEZA = 1 YAPRAK</span></div>
+    <article class="card inv wide" id="c-pen">
+      <div class="lbl"><span class="lt"><i class="ico" data-i="glass"></i>Kaçamaklar</span><span class="mono" id="pen-l">15 CEZA = 1 YAPRAK</span></div>
       <div id="pens"></div>
       <button class="glink" id="to-gs"><span><i class="ico" data-i="eye"></i>Görsel bağımlılık</span><span class="mono" id="gs-link"></span></button>
     </article>
@@ -1207,7 +1211,8 @@ const nut=k=>mm('n',k,()=>{const B=bmrOn(k),w=B.w,fct=metabAt(k).f,stG=stepK(S.s
   if(!S.nAuto)return{man:true,B,fct,stG,maint,reached,rate,autoDef,goalDef,kc:S.kc,p:S.pr,f:S.ft,c:S.cb};
   const kc=Math.max(FLOOR,Math.round((maint-goalDef)/10)*10),p=Math.round((B.lbm?2.4*B.lbm:1.8*w)/5)*5,f=Math.round(Math.max(50,.65*w)/5)*5,c=Math.max(50,Math.round((kc-4*p-9*f)/4));
   return{man:false,B,fct,stG,maint,reached,rate,autoDef,goalDef,kc,p,f,c}});
-const dayTarget=k=>mm('T',k,()=>{const N=nut(k),ex=exParts(k),eb=Math.round((ex.wt+ex.rn)*.5/10)*10;return{kc:N.kc+eb,p:N.p,f:N.f,c:N.c+Math.round(eb*.8/4),eb,ex:ex.wt+ex.rn,base:N.kc,N}});
+const pMin=k=>Math.round(trendW(k)/5)*5;
+const dayTarget=k=>mm('T',k,()=>{const N=nut(k),ex=exParts(k),eb=Math.round((ex.wt+ex.rn)*.5/10)*10;return{kc:N.kc+eb,p:N.p,pm:pMin(k),f:N.f,c:N.c+Math.round(eb*.8/4),eb,ex:ex.wt+ex.rn,base:N.kc,N}});
 const defOf=k=>mm('d',k,()=>{const F=food(k),Fm=formula(k),N=nut(k),T=dayTarget(k),est=Fm.st==null,exp=(Fm.b+(est?N.stG:Fm.stp))*N.fct+Fm.ex,plan=N.maint+Fm.ex;
   return{any:F.any,inn:F.kc,exp,real:F.any?exp-F.kc:null,tdef:plan-T.kc,est}});
 const dStat=(r,t)=>r<t-150?['AÇIK AZ','lo']:r>t+400?['AÇIK FAZLA','hi']:['HEDEFTE','ok'];
@@ -1222,6 +1227,13 @@ const ledger=()=>mm('L','',()=>{const s0=startKey(),td=today(),L={sl:{},kc:{},lo
       else if(ov<0)pay(O.kc,-ov,k)}}
   ['sl','kc','lo'].forEach(t=>Object.values(L[t]).forEach(o=>o.ok=o.left<=(t==='sl'?TOL.sl:TOL.kc)));return L});
 const debtOk=(t,k)=>!!ledger()[t][k]?.ok;
+const MTOL={c:15,f:8,pr:10},MNM={c:'Karbonhidrat',f:'Yağ',pr:'Protein'};
+const mLedger=()=>mm('M','',()=>{const s0=startKey(),td=today(),O={c:[],f:[],pr:[]},pay=(a,amt,k)=>{let c=amt;for(const o of a){if(c<=0)break;if(o.left>0&&k>o.k&&k<=o.exp){const u=Math.min(c,o.left);o.left-=u;c-=u}}};
+  for(let k=s0;k<=td;k=add(k,1)){const F=food(k);if(!F.any||k===td)continue;const T=dayTarget(k);
+    [['c',F.c-T.c],['f',F.f-T.f],['pr',T.pm-F.p]].forEach(([t,ov])=>{if(ov>MTOL[t])O[t].push({k,amt:ov,left:ov,exp:add(k,3)});else if(ov<0)pay(O[t],-ov,k)})}
+  return O});
+const mAdj=k=>mm('ma',k,()=>{const O=mLedger(),r={};for(const t in O){const v=O[t].filter(o=>o.k<k&&o.exp>=k).reduce((a,o)=>a+o.left,0);if(v>=5)r[t]=Math.round(v)}
+  const T=dayTarget(k);if(r.c)r.c=Math.min(r.c,Math.round(T.c*.4));if(r.f)r.f=Math.min(r.f,Math.max(0,T.f-40));if(r.pr)r.pr=Math.min(r.pr,40);return r});
 const kalS=k=>{const F=food(k);if(!F.any)return 0;const r=F.kc/dayTarget(k).kc;if(r>1&&debtOk('kc',k))return 1;return r<.5?0:r<.8?.5+.5*(r-.5)/.3:r<=1?1:Math.max(0,1-(r-1)/.3)};
 const gateOf=k=>{const F=food(k);if(!F.any||debtOk('kc',k))return 1;const ov=F.kc-dayTarget(k).kc;return ov<=50?1:Math.max(.4,1-.6*(ov-50)/750)};
 const WX={w:.5,int:.5,kisa:.5,uzun:.75};
@@ -1234,7 +1246,7 @@ const pens=k=>mm('P',k,()=>{const f=D[k]?.fd,F=food(k),T=dayTarget(k),Lp=[];PEN.
   if(F.any){const ov=F.kc-T.kc,x=debtOk('kc',k)?0:Math.min(25,Math.round((ov-50)/40));if(x>0)Lp.push([`Kalori fazlası +${ni(ov)}`,x]);const fo=F.f-T.f,y=Math.min(10,Math.round(fo/4));if(y>0)Lp.push([`Yağ fazlası +${ni(fo)} g`,y])}
   const g=D[k]?.gs;if(g?.yi)Lp.push(['Yetişkin içerik',15]);if(g?.yt)Lp.push(['Yatakta ekran',5]);if(g?.ek!=null){const z=Math.min(15,Math.round((g.ek-S.scr)/6));if(z>0)Lp.push(['Ekran süresi',z])}return Lp});
 const base6=k=>mm('6',k,()=>{const d=D[k]||{},F=food(k),T=tokOn(k),W=T.filter(t=>t.k==='w'),R=T.filter(t=>t.k==='r'),rest=k<=today()&&planned(monOf(k))?1:0,sp=spS(k),wa=waS(k);
-  return{ka:.85*kalS(k)+.15*(d.kg?1:0),pr:F.any?Math.min(1,F.p/(dayTarget(k).p*.95)):0,an:W.length?avg(W.map(t=>tokFrac(t,k))):rest,
+  return{ka:.85*kalS(k)+.15*(d.kg?1:0),pr:F.any?Math.min(1,F.p/(dayTarget(k).pm+(mAdj(k).pr||0))):0,an:W.length?avg(W.map(t=>tokFrac(t,k))):rest,
     kd:R.length?.6*avg(R.map(t=>tokFrac(t,k)))+.4*stS(k):stS(k),sl:debtOk('sl',k)?1:Math.min(1,(d.sl||0)/S.sleep),su:wa,sp:sp??1}});
 const prog=k=>{const r=base6(k),g=gateOf(k),p={},Lp=pens(k),pts=Lp.reduce((a,x)=>a+x[1],0),n=Math.min(7,Math.floor(pts/15)),w=new Set();
   HAB.forEach(h=>p[h]=h==='ka'?r[h]:r[h]*g);p._v=HAB.reduce((a,h)=>a+HW[h]*p[h],0)/100;
@@ -1495,7 +1507,7 @@ let openPill=null;
 function lvRows(k,h){const d=D[k]||{},F=food(k),T=dayTarget(k),R=[],p=prog(k),pl=planned(monOf(k));
   if(h==='ka'){if(!F.any)R.push(['Yemek kaydı','GİRİLMEDİ',false]);else{const r=F.kc/T.kc;R.push([`Alınan ${ni(F.kc)} / hedef ${ni(T.kc)} kcal`,r>1?`${ni(F.kc-T.kc)} KCAL FAZLA`:r<.8?'KAYIT EKSİK OLABİLİR':'HEDEFTE ✓',kalS(k)>=.999])}
     R.push(['Sabah tartısı',d.kg?nf(d.kg)+' KG':'GİRİLMEDİ',!!d.kg])}
-  if(h==='pr'){const g=T.p*.95;R.push([`Protein ${ni(F.p)} / ${ni(T.p)} g`,!F.any?'YEMEK GİRİLMEDİ':F.p>=g?'TAMAM':`${ni(g-F.p)} G EKSİK`,F.any&&F.p>=g])}
+  if(h==='pr'){const g=T.pm+(mAdj(k).pr||0);R.push([`Protein ${ni(F.p)} g · güvenli ${ni(g)} g, ideal ${ni(T.p)} g`,!F.any?'YEMEK GİRİLMEDİ':F.p>=g?'TAMAM':`${ni(g-F.p)} G EKSİK`,F.any&&F.p>=g])}
   if(h==='an'){const W=tokOn(k).filter(t=>t.k==='w');if(!W.length)R.push([pl?'Bugün ağırlık yok':'Haftanın pulları',pl?'DİNLENME ✓':'YERLEŞTİRİLMEDİ',pl]);
     W.forEach(t=>{const [n,a]=wCnt(k,t.l);R.push([`Antrenman ${t.l}`,t.done?'ONAYLANDI':`${n}/${a} SET · ${a-n} EKSİK`,t.done])})}
   if(h==='kd'){const Rt=tokOn(k).filter(t=>t.k==='r'),st=stTot(k);
@@ -1510,9 +1522,13 @@ function lvRows(k,h){const d=D[k]||{},F=food(k),T=dayTarget(k),R=[],p=prog(k),pl
   if(h!=='ka'&&p._g<1)R.push([`Kalori fazlası (+${ni(F.kc-T.kc)}) etkisi`,`×${nf(p._g,2)}`,false]);
   if(p._w.has(h))R.push(['Kaçamak cezasıyla soldu',`−${p._pts} PUAN`,false]);
   return R}
-const EXP=new Set(),EXR=new Set();let expSel='',cmpT;
+const EXP=new Set(),EXR=new Set(),MC=new Set(['c-pen']);let expSel='',cmpT;
+function tgSet(c,cm){let b=c.querySelector(':scope>.lbl>.tgl');if(!b){b=document.createElement('button');b.className='tgl';c.querySelector(':scope>.lbl').prepend(b)}b.setAttribute('aria-expanded',String(!cm));b.setAttribute('aria-label',cm?'Kutuyu büyüt':'Kutuyu küçült')}
+function cmpApply(C){Object.entries(C).forEach(([id,[on,txt,lb,def]])=>{const c=$(id);if(!c)return;const cm=(on&&!EXP.has(id))||MC.has(id);c.classList.toggle('cmp',cm);tgSet(c,cm);if(cm)$(lb).textContent=on||id==='c-pen'?txt():'KÜÇÜLTÜLDÜ';else if(def&&!c.classList.contains('due'))$(lb).textContent=def})}
+document.addEventListener('click',e=>{const t=e.target.closest('.tgl'),c=t?t.closest('.card'):e.target.closest('.card.cmp');if(!c||!c.querySelector(':scope>.lbl>.tgl'))return;e.stopPropagation();e.preventDefault();const id=c.id;
+  if(c.classList.contains('cmp')){MC.delete(id);EXP.add(id)}else{EXP.delete(id);MC.add(id)}render()},true);
 function cmpCards(d,p){
-  if(expSel!==sel){EXP.clear();EXR.clear();openPill=null;expSel=sel}
+  if(expSel!==sel){EXP.clear();EXR.clear();MC.clear();MC.add('c-pen');openPill=null;expSel=sel}
   const WT=tokOn(sel).filter(t=>t.k==='w'),RTk=tokOn(sel).filter(t=>t.k==='r'),isT=sel===today(),hr=new Date().getHours(),ml=d.ml||0,gL=waGoal(sel),wt=d.mlt&&Date.now()-d.mlt<3*36e5&&ml<gL*1000,hh=t=>{const x=new Date(t);return pad(x.getHours())+':'+pad(x.getMinutes())};
   const C={am:[isT&&!!d.kg,()=>`${nf(d.kg)} KG${d.yag!=null?` · %${nf(d.yag)}`:d.bel?` · BEL ${nh(d.bel)}`:''}${d.an?' · '+U(ANX[d.an][0]):''}`,'am-l','HER SABAH'],
     'c-sl':[isT&&d.sl!=null,()=>`${hm(d.sl)} SA · %${pct(p._r.sl)}`,'sl-p'],
@@ -1521,7 +1537,7 @@ function cmpCards(d,p){
     'c-sp':[isT&&S.sup.length>0&&S.sup.every(x=>d.sp?.[x]),()=>`${S.sup.length}/${S.sup.length} · TAMAM`,'sp-p'],
     'c-w':[WT.length>0&&WT.every(t=>t.done),()=>`TAMAM ✓ · ${WT.map(t=>wCnt(sel,t.l).join('/')).join(' + ')} SET`,'w-r'],
     'c-r':[RTk.length>0&&RTk.every(t=>t.done),()=>`TAMAM ✓ · ${RTk.map(t=>RN[t.l]).join(' + ')}`,'r-r']};
-  Object.entries(C).forEach(([id,[on,txt,lb,def]])=>{const c=$(id),cm=on&&!EXP.has(id);c.classList.toggle('cmp',cm);if(cm)$(lb).textContent=txt();else if(def&&!c.classList.contains('due'))$(lb).textContent=def});
+  cmpApply(C);
   clearTimeout(cmpT);if(isT&&wt)cmpT=setTimeout(()=>{if(page==='takip')render()},d.mlt+3*36e5-Date.now()+500);
 }
 function drawDay(){
@@ -1632,9 +1648,12 @@ function drawFood(){
   $('ftitle').textContent=sel===td?'Bugün':sel===add(td,-1)?'Dün':`${dt.getDate()} ${AY[dt.getMonth()]}`;
   $('fsub').textContent=`${dd(sel)} ${U(GK[dt.getDay()])}`;$('fprev').disabled=sel<=startKey();$('fnext').disabled=sel>=td;
   $('f-kc').innerHTML=`${ni(F.kc)}<small>/ ${ni(T.kc)} kcal</small>`;
-  const left=T.kc-F.kc,EP=exParts(sel);$('f-kcs').innerHTML=(left>=0?`KALAN ${ni(left)}`:`${ni(-left)} FAZLA`)+(sel===td?(()=>{const o=Object.values(ledger().kc).find(o=>!o.ok&&o.exp>=td);return o?`<br><span style="color:var(--acc)">BORÇ +${ni(o.left)} · SON GÜN ${U(sd(o.exp))}</span>`:''})():'')+(F.any&&T.p-F.p>=20?`<br>PROTEİN ${ni(T.p-F.p)} G EKSİK · 1 PROTEİN BAR ≈ 20 G`:'');
+  const left=T.kc-F.kc,EP=exParts(sel);$('f-kcs').innerHTML=(left>=0?`KALAN ${ni(left)}`:`${ni(-left)} FAZLA`)+(sel===td?(()=>{const o=Object.values(ledger().kc).find(o=>!o.ok&&o.exp>=td);return o?`<br><span style="color:var(--acc)">BORÇ +${ni(o.left)} · SON GÜN ${U(sd(o.exp))}</span>`:''})():'')+(()=>{const pm=T.pm+(mAdj(sel).pr||0);return F.any&&pm-F.p>=15?`<br>PROTEİN GÜVENLİ SINIRA ${ni(pm-F.p)} G VAR · 1 PROTEİN BAR ≈ 20 G`:''})();
   $('f-ring').innerHTML=ringSVG(F.kc/T.kc,`%${Math.round(F.kc/T.kc*100)}`,true);
-  $('f-bars').innerHTML=[['Protein',F.p,T.p],['Karbonhidrat',F.c,T.c],['Yağ',F.f,T.f]].map(([a,v,g])=>`<div class="bar"><div>${a}<span>${ni(v)} / ${ni(g)} G</span></div><i><b class="${v>=g?'full':''}" style="width:${pct(v/g)}%"></b></i></div>`).join('');
+  {const A=mAdj(sel),pm=T.pm+(A.pr||0),cT=T.c-(A.c||0),fT=T.f-(A.f||0),row=(a,v,g,x,tick)=>`<div class="bar"><div>${a}<span>${ni(v)} / ${x||ni(g)} G</span></div><i>${tick?`<u style="left:${pct(tick/g)}%"></u>`:''}<b class="${v>g?'over':v>=(tick||g)?'full':''}" style="width:${pct(v/g)}%"></b></i></div>`;
+    $('f-bars').innerHTML=row('Protein',F.p,T.p,`${ni(pm)}–${ni(T.p)}`,pm)+row('Karbonhidrat',F.c,cT,A.c?`<s>${ni(T.c)}</s> ${ni(cT)}`:'')+row('Yağ',F.f,fT,A.f?`<s>${ni(T.f)}</s> ${ni(fT)}`:'');
+    const ds=Object.entries(A).map(([t,v])=>t==='pr'?`PROTEİN +${v} G`:`${U(MNM[t])} −${v} G`);
+    $('f-mb').innerHTML=ds.length?`<b>MAKRO BORCU</b> · ${ds.join(' · ')}<br><small>Önceki günlerin fazlası/eksiği. Bugünkü hedeflere işlendi, en geç 3 günde kapanır.</small>`:'';$('f-mb').hidden=!ds.length}
   // enerji
   {const X=defOf(sel),XS=defStat(sel),f=N.fct,est=Fm.st==null,bz=Fm.b*f,hv=(est?N.stG:Fm.stp)*f,stN=est?S.steps:Fm.st,exp=bz+hv+Fm.wt+Fm.rn,chip=x=>x?`<span class="chip ${x[1]}">${x[0]}</span>`:'';
     $('en-s').innerHTML=chip(XS);$('en-o').textContent=ni(exp);$('en-i').textContent=F.any?ni(F.kc):'—';
@@ -1657,6 +1676,7 @@ function drawFood(){
     return `<div class="meal${op?' open':''}" data-mid="${m.id}"><div class="mh"><button class="mx" data-gram="${m.id}" aria-expanded="${op}"><em>${op?'▴':'▾'}</em><b>${m.n}</b><span class="mono${edited?' ed':''}">${ni(kcalOf(M2))} KCAL</span></button><button class="tg" role="switch" data-meal="${m.id}" aria-checked="${!!v}" aria-label="${m.n} yedim"${sel>td?' disabled':''}></button></div><div class="md"><span class="mono${edited?' ed':''}">P ${ni(M2.p)} · K ${ni(M2.c)} · Y ${ni(M2.f)}${edited?' · DÜZENLENDİ':''}</span><small>${m.i}</small><div class="mg">${[['p','Protein'],['c','Karb'],['f','Yağ']].map(([q,l])=>`<label>${l} g<input class="fld" data-mm="${q}" data-pk="gr" readonly value="${nr(M2[q])}" aria-label="${m.n} · ${l}"></label>`).join('')}</div></div></div>`}).join('');
   $('xlist').innerHTML=(f.x||[]).map((x,i)=>`<li>${esc(x.n||'Ekstra')}<span class="mono">${ni(x.kc||kcalOf(x))} KCAL · P ${ni(x.p||0)} · K ${ni(x.c||0)} · Y ${ni(x.f||0)}</span><button data-xdel="${i}" aria-label="Sil">×</button></li>`).join('');
   // cezalar
+  {const pf=D[sel]?.fd?.pn||{},n=PEN.reduce((a,[id])=>a+pnN(pf[id]),0),pt=PEN.reduce((a,[id,,,q])=>a+q*pnN(pf[id]),0);cmpApply({'c-pen':[true,()=>n?`${n} KAÇAMAK · −${pt} CEZA`:'YOK · TEMİZ','pen-l','15 CEZA = 1 YAPRAK']})}
   $('pens').innerHTML=PEN.map(([id,n,u,pt])=>{const c=pnN(f.pn?.[id]);return `<div class="pnl"><span>${n}<small>${U(u)} BAŞINA −${pt}${c?` · TOPLAM −${pt*c}`:''}</small></span><div class="stp"><button data-pen="${id}" data-d="-1" aria-label="${n} azalt"${sel>td||!c?' disabled':''}>−</button><b>${c}</b><button data-pen="${id}" data-d="1" aria-label="${n} artır"${sel>td?' disabled':''}>+</button></div></div>`}).join('')+
     (()=>{const A=pens(sel).filter(x=>/^(Kalori|Yağ) fazlası/.test(x[0]));return A.length?`<p class="pna">OTOMATİK · ${A.map(([n,x])=>`${U(n)} −${x}`).join(' · ')}</p>`:''})();
   const gp=pens(sel).filter(x=>GSN.includes(x[0])).reduce((a,x)=>a+x[1],0);
@@ -1985,7 +2005,7 @@ function change(days,fn,quiet){
 const setDay=(k,patch,quiet)=>{if(k>today())return;change(week(monOf(k)),()=>{const d={...(D[k]||{}),...patch};for(const x in d)if(d[x]===undefined||d[x]===null||d[x]===false)delete d[x];if(Object.keys(d).length)D[k]=d;else delete D[k]},quiet)};
 const setTok=(mon,id,patch,quiet)=>change(week(mon),()=>{const t=ensure(mon).find(x=>x.id===id);if(t)Object.assign(t,patch)},quiet);
 
-$('pg-takip').addEventListener('click',e=>{const c=e.target.closest('.card.cmp');if(!c)return;e.stopPropagation();EXP.add(c.id);drawDay()},true);
+
 $('pills').addEventListener('click',e=>{const x=e.target.closest('[data-h]');if(!x)return;openPill=openPill===x.dataset.h?null:x.dataset.h;drawDay()});
 $('sp-l').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b||b.disabled)return;const n=b.dataset.sp,sp={...(D[sel]?.sp||{})};if(sp[n])delete sp[n];else sp[n]=true;EXP.delete('c-sp');setDay(sel,{sp:Object.keys(sp).length?sp:undefined})});
 const mlStamp=()=>sel===today()?Date.now():undefined;
@@ -2159,7 +2179,7 @@ $('xlbtn').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 };
 
-const APP_VER='18';
+const APP_VER='19';
 async function chkVer(auto){if(TEMP||location.protocol!=='https:')return;
   try{const u=location.href.split('#')[0],t=await fetch(u,{cache:'reload'}).then(r=>r.ok?r.text():''),m=t.match(/name="app-ver" content="([^"]+)"/);
     if(!m||m[1]===APP_VER)return;
