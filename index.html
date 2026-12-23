@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Kişisel gelişim takip uygulaması: çizgisel siyah bir ağaç çürük yapraklarla başlar; uyku, su, tartı, adım, antrenman pulları ve beslenme hedefleri tutturuldukça yapraklar yeşerir, alkol ya da fazla kalori gibi cezalar yaprak soldurur. Haftalık pul planlayıcı, öğün makro takibi, antrenman günü harcaması ve uyarlanabilir metabolizma hesabı, egzersiz alternatifleri, koşu verileri, mevsimlik yağ oranı hedefi, tablo ve yedekleme içerir.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-ver" content="22">
+<meta name="app-ver" content="23">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ağacım">
@@ -128,9 +128,15 @@ h1,h2,h3{margin:0;font-family:var(--head);font-weight:800;font-stretch:78%;lette
 .rcb{display:grid;gap:10px;margin-top:6px}.rcbr>div{display:flex;justify-content:space-between;gap:8px;font-size:14px}.rcbr>div span{font:500 12.5px var(--mono);color:var(--mute)}.rcbr>div span b{color:var(--ink)}.rcbr .w{color:var(--acc)!important}
 .rcbr>i{position:relative;display:flex;height:9px;border-radius:99px;background:var(--pill);overflow:hidden;margin-top:5px}.rcbr>i>b{background:var(--ink)}.rcbr>i>s{background:repeating-linear-gradient(-45deg,var(--ink) 0 3px,transparent 3px 6px);opacity:.55}.rcbr>i>em{background:var(--acc)}.rcbr>i>u{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);z-index:1}
 #rc-m{font-size:14px;line-height:1.5;margin-top:8px}#rc-m:empty,.rch:empty{display:none}
-.rgs{display:flex;gap:10px;margin-top:7px}.rgm{display:flex;flex-direction:column;align-items:center;gap:1px}.rgm svg{width:38px;height:38px}.rgm .t{fill:none;stroke:var(--pill);stroke-width:4}.rgm .f{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}.rgm text{font:700 10.5px var(--mono);text-anchor:middle;fill:var(--ink)}
+.rgs{display:grid;grid-template-columns:1fr 1fr;gap:4px 2px;margin-top:auto;padding-top:6px;justify-items:center}.rgm{display:flex;flex-direction:column;align-items:center;gap:1px}.rgm svg{width:32px;height:32px}.rgm .t{fill:none;stroke:var(--pill);stroke-width:4}.rgm .f{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}.rgm text{font:700 10.5px var(--mono);text-anchor:middle;fill:var(--ink)}
 .rgm i{font:600 9.5px var(--mono);font-style:normal;color:var(--mute);letter-spacing:.04em}.rgm.ov .f{stroke:var(--acc)}.rgm.ov text{fill:var(--acc)}.rgm.na{opacity:.35}
-.rcl li.rch2{display:block;cursor:default;border-top:0;padding:14px 0 2px;font:700 10.5px var(--mono);letter-spacing:.08em;color:var(--mute)}.rcl li.cmb b{font-size:15.5px}
+.rcl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
+.rcl li:not(.rch2){position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:9px 8px 8px!important;border:1.5px solid var(--line)!important;border-radius:14px;box-shadow:none!important}
+.rcl li.on{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 8%,transparent)!important}
+.rcl li .nm{flex:none!important;display:flex;flex-direction:column;gap:1px;padding-right:22px;font-size:12.5px;line-height:1.25;font-weight:600;min-height:32px}.rcl li .nm b{font:700 12.5px var(--mono);display:inline}
+.rcl li>small{font:600 10.5px var(--mono)!important;color:var(--mute);margin-top:4px!important}
+.rcl li .pl{position:absolute;top:6px;right:6px;width:26px;height:26px;padding:0!important;border-radius:50%;font:700 17px/26px var(--sans)!important;display:grid;place-items:center}
+.rcl li.rch2{grid-column:1/-1;display:block;cursor:default;border-top:0;padding:10px 0 0;font:700 10.5px var(--mono);letter-spacing:.08em;color:var(--mute)}.rcl li.cmb b{font-size:15.5px}
 .rch{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute)}.rch b{color:var(--ink)}
 .rcl li{cursor:pointer;border-radius:12px;transition:background .15s}.rcl li.on{background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:inset 3px 0 0 var(--acc);padding-left:10px}.rcl li small.cv{color:var(--ink)}
 .rcr{margin:4px 0 0;font:600 12.5px/1.6 var(--mono);color:var(--mute)}.rcr b{color:var(--ink)}
@@ -1900,8 +1906,9 @@ function drawReco(){if(rsDay!==sel){RSEL.clear();rsDay=sel}const k=sel,O=recos(k
   $('rc-add').hidden=!SL.length;$('rc-add').textContent=`Seçilenleri ekle (${SL.length})`;RCUR=SL;
   $('rc-m').innerHTML=R.kc<=0?`Hakkın doldu${R.kc<-50?` (${ni(-R.kc)} kcal fazla, yarına borç)`:''}.`+(R.p>5?' Protein eksiği için en hafif seçenekler:':''):(!O.list.length&&!O.combos.length?(R.kc<150?'Kalan hakkın küçük; meyve ya da yoğurt yeter.':''):'');
   const ks=L=>L.map(key).join(','),onA=L=>L.every(o=>RSEL.has(key(o)));
-  const cb=O.combos.map(c=>`<li class="cmb${onA(c.L)?' on':''}" data-rs="${ks(c.L)}"><div><b>${esc(c.name)}</b><small>${c.L.map(o=>`${o.g} g`).join(' · ')} · ${ni(c.t.kc)} kcal</small>${rgSet(c.t,R)}</div><button data-rc="${ks(c.L)}">Ekle</button></li>`).join('');
-  const sg=O.list.map(o=>`<li class="${RSEL.has(key(o))?'on':''}" data-rs="${key(o)}"><div><b>${o.g} g ${esc(o.x.n.replace(/ \(.*\)/,''))}</b><small>${o.cat} · ${ni(o.m.kc)} kcal</small>${rgSet(o.m,R)}</div><button data-rc="${key(o)}">Ekle</button></li>`).join('');
+  const sn=x=>esc(x.n.replace(/ \(.*\)/,'').replace(/ \/ .*/,''));
+  const cb=O.combos.map(c=>`<li class="cmb${onA(c.L)?' on':''}" data-rs="${ks(c.L)}"><button class="pl" data-rc="${ks(c.L)}" aria-label="Öğünü ekle">+</button><div class="nm">${c.L.map(o=>`<span><b>${o.g}</b> ${sn(o.x)}</span>`).join('')}</div><small>${ni(c.t.kc)} KCAL</small>${rgSet(c.t,R)}</li>`).join('');
+  const sg=O.list.map(o=>`<li class="${RSEL.has(key(o))?'on':''}" data-rs="${key(o)}"><button class="pl" data-rc="${key(o)}" aria-label="Ekle">+</button><div class="nm"><span><b>${o.g}</b> g</span><span>${sn(o.x)}</span></div><small>${ni(o.m.kc)} KCAL</small>${rgSet(o.m,R)}</li>`).join('');
   $('rc-ls').innerHTML=(cb?`<li class="rch2">BİRLİKTE YE · ÖĞÜN</li>${cb}`:'')+(sg?`<li class="rch2">TEK BESİN</li>${sg}`:'');
   cmpApply({'rc-c':[isT&&hr<15,()=>R.kc>0?`KALAN ${ni(R.kc)} KCAL`:`${ni(-R.kc)} KCAL FAZLA`,'rc-l']})}
 const F_any=k=>true;
@@ -2443,7 +2450,7 @@ $('xlbtn').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 };
 
-const APP_VER='22';
+const APP_VER='23';
 async function chkVer(auto){if(TEMP||location.protocol!=='https:')return;
   try{const u=location.href.split('#')[0],t=await fetch(u,{cache:'reload'}).then(r=>r.ok?r.text():''),m=t.match(/name="app-ver" content="([^"]+)"/);
     if(!m||m[1]===APP_VER)return;
