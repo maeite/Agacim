@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Kişisel gelişim takip uygulaması: çizgisel siyah bir ağaç çürük yapraklarla başlar; uyku, su, tartı, adım, antrenman pulları ve beslenme hedefleri tutturuldukça yapraklar yeşerir, alkol ya da fazla kalori gibi cezalar yaprak soldurur. Haftalık pul planlayıcı, öğün makro takibi, antrenman günü harcaması ve uyarlanabilir metabolizma hesabı, egzersiz alternatifleri, koşu verileri, mevsimlik yağ oranı hedefi, tablo ve yedekleme içerir.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-ver" content="20">
+<meta name="app-ver" content="21">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ağacım">
@@ -125,6 +125,11 @@ h1,h2,h3{margin:0;font-family:var(--head);font-weight:800;font-stretch:78%;lette
 .clc li b{font:700 15px var(--mono);white-space:nowrap}.clc li.sum{border-top:1px solid color-mix(in srgb,var(--invink) 18%,var(--inv));padding-top:7px;font-weight:700}
 .clc li.fin b{color:var(--acc);font-size:17px}.clc li.fin{font-weight:800}
 .cln{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--invmute)}.cln b{color:var(--invink)}
+.rcb{display:grid;gap:10px;margin-top:6px}.rcbr>div{display:flex;justify-content:space-between;gap:8px;font-size:14px}.rcbr>div span{font:500 12.5px var(--mono);color:var(--mute)}.rcbr>div span b{color:var(--ink)}.rcbr .w{color:var(--acc)!important}
+.rcbr>i{position:relative;display:flex;height:9px;border-radius:99px;background:var(--pill);overflow:hidden;margin-top:5px}.rcbr>i>b{background:var(--ink)}.rcbr>i>s{background:repeating-linear-gradient(-45deg,var(--ink) 0 3px,transparent 3px 6px);opacity:.55}.rcbr>i>em{background:var(--acc)}.rcbr>i>u{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);z-index:1}
+#rc-m{font-size:15px;line-height:1.5}
+.rch{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute)}.rch b{color:var(--ink)}
+.rcl li{cursor:pointer;border-radius:12px;transition:background .15s}.rcl li.on{background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:inset 3px 0 0 var(--acc);padding-left:10px}.rcl li small.cv{color:var(--ink)}
 .rcr{margin:4px 0 0;font:600 12.5px/1.6 var(--mono);color:var(--mute)}.rcr b{color:var(--ink)}
 .rcl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}
 .rcl li{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
@@ -574,9 +579,11 @@ ol.gh li .neg{color:var(--acc)}
     </article>
     <article class="card wide" id="rc-c">
       <div class="lbl"><span class="lt"><i class="ico" data-i="fork"></i>Ne yesem?</span><span class="mono" id="rc-l"></span></div>
-      <p class="rcr" id="rc-r"></p>
+      <div class="rcb" id="rc-b"></div>
+      <p class="rch" id="rc-h"></p>
       <p class="adv" id="rc-m"></p>
       <ul class="rcl" id="rc-ls"></ul>
+      <button class="btn" id="rc-add" hidden style="margin-top:12px"></button>
       <p class="rsub" style="margin-top:10px">DEĞERLER YAKLAŞIK · 100 G BAŞINA KÜTÜPHANEDEN</p>
     </article>
     <article class="card wide">
@@ -1583,7 +1590,7 @@ const FIX=FDB.map((r,i)=>({i,n:r[0],k:trN(r[0]+' '+r[1].replace(/\|/g,' ')),kc:r
 const lev=(a,b)=>{const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]};
 const fSearch=q=>{q=trN(q);if(q.length<2)return[];const qt=q.split(' ');return FIX.map(x=>{const ws=x.k.split(' ');let sc=0;for(const t of qt){let b=0;for(const w of ws){if(w.startsWith(t))b=Math.max(b,3);else if(t.length>=3&&w.includes(t))b=Math.max(b,2);else if(t.length>=4&&w.length>=4&&lev(t,w.slice(0,t.length))<=1)b=Math.max(b,1)}if(!b)return null;sc+=b}return[sc+(trN(x.n).startsWith(q)?2:0)-x.i/400,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1])};
 const rd1=v=>Math.round(v*10)/10,fMac=(x,g)=>({kc:Math.round(x.kc*g/100),p:rd1(x.p*g/100),c:rd1(x.c*g/100),f:rd1(x.f*g/100)});
-let XSEL=null;
+let XSEL=null,RCUR=[];const RSEL=new Set();let rsDay='';
 const PK={
   bel:{t:'Bel',u:'cm',min:50,max:160,step:.5,mj:10,px:10,def:()=>lastOf('bel')??95},
   boyun:{t:'Boyun',u:'cm',min:25,max:60,step:.5,mj:10,px:12,def:()=>lastOf('boyun')??40},
@@ -1843,17 +1850,25 @@ function recos(k){const T=dayTarget(k),F=food(k),A=mAdj(k),pm=T.pm+(A.pr||0),cT=
   if(fL>12&&kcL>120)Fa.push(...top(FIX.filter(x=>x.t==='F'&&['Zeytinyağı','Fındık','Ceviz','Badem','Avokado','Zeytin','Fıstık ezmesi'].includes(x.n)).map(x=>mk(x,Math.min(fL/x.f*100,kcL*.5/x.kc*100,x.g*1.5),'YAĞ')).filter(o=>o.g>=o.x.g*.4),2,o=>-o.x.p));
   const lowP=R.kc<=0&&R.p>5?top(FIX.filter(x=>['Süzme yoğurt (light)','Yumurta beyazı','Ton balığı (suda)','Lor peyniri','Whey protein tozu'].includes(x.n)).map(x=>mk(x,R.p/x.p*100,'PROTEİN')),2,o=>o.m.kc):[];
   return{T,F,R,pm,list:R.kc<=0?lowP:[...P,...C,...Fa],plate:R.kc>200&&P[0]&&C[0]?[P[0],C[0]]:null}}
-function drawReco(){const k=sel,O=recos(k),R=O.R,isT=k===today(),hr=new Date().getHours();
+function drawReco(){if(rsDay!==sel){RSEL.clear();rsDay=sel}const k=sel,O=recos(k),R=O.R,isT=k===today(),hr=new Date().getHours();
   $('rc-l').textContent=R.kc>0?`KALAN ${ni(R.kc)} KCAL`:`${ni(-R.kc)} KCAL FAZLA`;
-  $('rc-r').innerHTML=`PROTEİN <b>${R.p>0?ni(R.p)+' G':'✓'}</b>${R.pI>0&&R.p<=0?` (ideale ${ni(R.pI)})`:''} · KARB <b>${R.c>0?ni(R.c)+' G':'✓'}</b> · YAĞ <b>${R.f>0?ni(R.f)+' G':'✓'}</b>`;
+  const key=o=>`${o.x.i}:${o.g}`,all=[...O.list,...(O.plate||[])],SL=[];const seen=new Set();all.forEach(o=>{const kk=key(o);if(RSEL.has(kk)&&!seen.has(kk)){seen.add(kk);SL.push(o)}});
+  [...RSEL].forEach(kk=>{if(!seen.has(kk))RSEL.delete(kk)});
+  const ad=SL.reduce((s,o)=>({kc:s.kc+o.m.kc,p:s.p+o.m.p,c:s.c+o.m.c,f:s.f+o.m.f}),{kc:0,p:0,c:0,f:0}),F=O.F,T=O.T,A=mAdj(k),tg={kc:T.kc,p:T.p,c:T.c-(A.c||0),f:T.f-(A.f||0)};
+  const row=(lb,key2,u,tick)=>{const b=F[key2],a=ad[key2],t=tg[key2],w0=Math.min(b,t),w1=Math.max(0,Math.min(b+a,t)-w0),ov=Math.max(0,b+a-t),W=Math.max(t,b+a),p0=Math.round(b/t*100),p1=Math.round((b+a)/t*100);
+    return `<div class="rcbr"><div><b>${lb}</b><span>${a?`%${p0} → <b class="${b+a>t*1.03?'w':''}">%${p1}</b>`:`%${p0} · ${key2==='p'&&tick&&b<tick?`güvenli sınıra ${ni(tick-b)} g, ideale ${ni(t-b)} g`:key2==='p'&&b<t?`güvenli ✓ · ideale ${ni(t-b)} g`:b<t?`boşluk ${ni(t-b)} ${u}`:b>t*1.03?`<b class="w">${ni(b-t)} ${u} fazla</b>`:'tamam'}`}${a&&key2==='p'&&tick?(b+a>=tick?' · güvenli ✓':` · güvenliye ${ni(tick-b-a)} g`):''}</span></div><i>${tick?`<u style="left:${pct(tick/W)}%"></u>`:''}<b style="width:${pct(w0/W)}%"></b><s style="width:${pct(w1/W)}%"></s><em style="width:${pct(ov/W)}%"></em></i></div>`};
+  $('rc-b').innerHTML=row('Kalori','kc','kcal')+row('Protein','p','g',O.pm)+row('Karbonhidrat','c','g')+row('Yağ','f','g');
+  $('rc-h').innerHTML=SL.length?`<b>Önizleme:</b> ${SL.map(o=>`${o.g} g ${o.x.n.replace(/ \(.*\)/,'').toLocaleLowerCase('tr')}`).join(' + ')} · ${ni(ad.kc)} kcal`:'Bir öneriye dokun, çubuklarda ne kadar dolduracağını taralı olarak gör. Birden fazlasını seçebilirsin.';
+  $('rc-add').hidden=!SL.length;$('rc-add').textContent=`Seçilenleri ekle (${SL.length})`;RCUR=SL;
   const sum=a=>a.reduce((s,o)=>({kc:s.kc+o.m.kc,f:s.f+o.m.f,p:s.p+o.m.p,c:s.c+o.m.c}),{kc:0,f:0,p:0,c:0});let m='';
   if(R.kc<=0)m=`Bugünkü hakkın doldu${R.kc<-50?`, ${ni(-R.kc)} kcal fazladasın (yarına borç olarak yazılır)`:''}. `+(R.p>5?`Ama protein güvenli sınırın <b>${ni(R.p)} g</b> altında; en az kaloriyle kapatmak istersen aşağıdakiler. Açlık olursa salata, salatalık gibi çok düşük kalorili şeyler.`:'Aç kalırsan salata, salatalık, şekersiz çay.');
   else{m=R.p>5?`Önce protein: güvenli sınıra <b>${ni(R.p)} g</b> var. `:'Protein güvenli bölgede, kalan hakkı istediğin gibi kullanabilirsin. ';
-    if(O.plate){const s2=sum(O.plate),af=R.f-s2.f,ak=R.kc-s2.kc;m+=`Dengeli bir tabak: <b>${O.plate.map(o=>`${o.g} g ${o.x.n.replace(/ \(.*\)/,'').toLocaleLowerCase('tr')}`).join(' + ')}</b> + yağsız salata → ${ni(s2.kc+40)} kcal. Sonra ${ak-40>=0?`${ni(ak-40)} kcal kalır`:`${ni(40-ak)} kcal aşarsın`}, yağ ${af>=0?`hakkın ${ni(af)} g kalır`:`<b style="color:var(--acc)">${ni(-af)} g aşar</b>`}.`}
+    if(O.plate){const s2=sum(O.plate),af=R.f-s2.f,ak=R.kc-s2.kc;m+=`Dengeli bir tabak: <b>${O.plate.map(o=>`${o.g} g ${o.x.n.replace(/ \(.*\)/,'').toLocaleLowerCase('tr')}`).join(' + ')}</b> + yağsız salata → ${ni(s2.kc+40)} kcal. Sonra ${ak-40>=0?`${ni(ak-40)} kcal kalır`:`${ni(40-ak)} kcal aşarsın`}, yağ ${af>=0?`hakkın ${ni(af)} g kalır`:`<b style="color:var(--acc)">${ni(-af)} g aşar</b>`}. <button class="lnk" data-plate="${O.plate.map(o=>`${o.x.i}:${o.g}`).join(',')}">Tabağı önizle</button>`}
     else if(!O.list.length)m+=R.kc<150?'Kalan hakkın küçük; meyve ya da yoğurt yeter.':'';}
   if(isT&&hr<15&&!O.list.length&&!m)m='Gün içinde yedikçe kalan hakkına göre öneri çıkar.';
   $('rc-m').innerHTML=m;
-  $('rc-ls').innerHTML=O.list.map(o=>{const a=o.a,w=a.f<0||a.kc<0;return `<li><div><em>${o.cat}</em><b>${o.g} g ${esc(o.x.n)}</b><small>${o.g!==o.x.g?`≈ ${nf(o.g/o.x.g,1)} × ${o.x.gl} · `:`${o.x.gl} · `}${ni(o.m.kc)} kcal · P ${ni(o.m.p)} · K ${ni(o.m.c)} · Y ${ni(o.m.f)}</small><small class="${w?'w':''}">SONRA: ${a.kc>=0?`${ni(a.kc)} kcal kalır`:`${ni(-a.kc)} kcal aşar`} · yağ ${a.f>=0?`${ni(a.f)} g kalır`:`${ni(-a.f)} g aşar`}</small></div><button data-rc="${o.x.i}:${o.g}">Ekle</button></li>`}).join('');
+  const gp=(v,gap)=>gap>0?Math.min(100,Math.round(v/gap*100)):null;
+  $('rc-ls').innerHTML=O.list.map(o=>{const a=o.a,w=a.f<0||a.kc<0,kk=`${o.x.i}:${o.g}`,cv=[['kalori',gp(o.m.kc,R.kc)],[R.p>0?'protein (güvenli)':'protein (ideal)',gp(o.m.p,R.p>0?R.p:R.pI)],['karb.',gp(o.m.c,R.c)],['yağ',gp(o.m.f,R.f)]].filter(x=>x[1]);return `<li class="${RSEL.has(kk)?'on':''}" data-rs="${kk}"><div><em>${o.cat}</em><b>${o.g} g ${esc(o.x.n)}</b><small>${o.g!==o.x.g?`≈ ${nf(o.g/o.x.g,1)} × ${o.x.gl} · `:`${o.x.gl} · `}${ni(o.m.kc)} kcal · P ${ni(o.m.p)} · K ${ni(o.m.c)} · Y ${ni(o.m.f)}</small><small class="cv">BOŞLUĞU KAPATIR: ${cv.map(([n,v])=>`${n} %${v}`).join(' · ')||'—'}</small><small class="${w?'w':''}">SONRA: ${a.kc>=0?`${ni(a.kc)} kcal kalır`:`${ni(-a.kc)} kcal aşar`} · yağ ${a.f>=0?`${ni(a.f)} g kalır`:`${ni(-a.f)} g aşar`}</small></div><button data-rc="${o.x.i}:${o.g}">Ekle</button></li>`}).join('');
   cmpApply({'rc-c':[isT&&hr<15&&F_any(k),()=>R.kc>0?`KALAN ${ni(R.kc)} KCAL`:`${ni(-R.kc)} KCAL FAZLA`,'rc-l']})}
 const F_any=k=>true;
 function drawFood(){
@@ -2292,7 +2307,10 @@ $('meals').addEventListener('change',e=>{const inp=e.target.closest('[data-mm]')
   const v={};let bad=false;box.querySelectorAll('[data-mm]').forEach(i=>{const x=num(dec(i.value||'0'),0,500);if(x===undefined)bad=true;else v[i.dataset.mm]=x});
   if(bad){toast('Gramı 40 gibi yaz');return}
   setFood(f=>{f.m=f.m||{};f.m[id]=v.p===m.p&&v.c===m.c&&v.f===m.f?true:v});toast(`${m.n}: ${ni(kcalOf(v))} kcal`)});
-$('rc-ls').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const [i,g]=b.dataset.rc.split(':').map(Number),x=FIX[i],m=fMac(x,g);setFood(f=>{f.x=f.x||[];f.x.push({n:`${x.n} ${g} g`,p:m.p,c:m.c,f:m.f,kc:m.kc})});toast(`${g} g ${x.n} eklendi`)});
+$('rc-c').addEventListener('click',e=>{const pl=e.target.closest('[data-plate]');if(pl){RSEL.clear();pl.dataset.plate.split(',').forEach(x=>RSEL.add(x));drawReco();return}
+  if(e.target.closest('[data-rc]'))return;const li=e.target.closest('[data-rs]');if(!li)return;const kk=li.dataset.rs;if(RSEL.has(kk))RSEL.delete(kk);else RSEL.add(kk);drawReco()});
+$('rc-add').onclick=()=>{const L=RCUR.slice();if(!L.length)return;setFood(f=>{f.x=f.x||[];L.forEach(o=>f.x.push({n:`${o.x.n} ${o.g} g`,p:o.m.p,c:o.m.c,f:o.m.f,kc:o.m.kc}))});RSEL.clear();toast(`${L.length} öneri eklendi`)};
+$('rc-ls').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;RSEL.delete(b.dataset.rc);const [i,g]=b.dataset.rc.split(':').map(Number),x=FIX[i],m=fMac(x,g);setFood(f=>{f.x=f.x||[];f.x.push({n:`${x.n} ${g} g`,p:m.p,c:m.c,f:m.f,kc:m.kc})});toast(`${g} g ${x.n} eklendi`)});
 const xFill=()=>{if(!XSEL)return;const g=num(dec($('x-g').value||''),0,1000)||0,m=fMac(XSEL,g);$('x-kc').value=m.kc||'';$('x-p').value=m.p?nr(m.p):'';$('x-c').value=m.c?nr(m.c):'';$('x-f').value=m.f?nr(m.f):'';
   $('x-inf').textContent=`100 G: ${XSEL.kc} KCAL · P ${nf(XSEL.p)} · K ${nf(XSEL.c)} · Y ${nf(XSEL.f)}`};
 const xPick=x=>{XSEL=x;$('x-n').value=x.n;$('x-sug').hidden=true;$('x-gw').hidden=false;$('x-g').value=x.g;$('x-pr').innerHTML=[[.5,'½'],[1,esc(x.gl)],[2,'2×']].map(([q,l])=>`<button data-xq="${Math.round(x.g*q)}">${l} · ${Math.round(x.g*q)} g</button>`).join('');xFill()};
@@ -2391,7 +2409,7 @@ $('xlbtn').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 };
 
-const APP_VER='20';
+const APP_VER='21';
 async function chkVer(auto){if(TEMP||location.protocol!=='https:')return;
   try{const u=location.href.split('#')[0],t=await fetch(u,{cache:'reload'}).then(r=>r.ok?r.text():''),m=t.match(/name="app-ver" content="([^"]+)"/);
     if(!m||m[1]===APP_VER)return;
