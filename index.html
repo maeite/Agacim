@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Kişisel gelişim takip uygulaması: çizgisel siyah bir ağaç çürük yapraklarla başlar; uyku, su, tartı, adım, antrenman pulları ve beslenme hedefleri tutturuldukça yapraklar yeşerir, alkol ya da fazla kalori gibi cezalar yaprak soldurur. Haftalık pul planlayıcı, öğün makro takibi, antrenman günü harcaması ve uyarlanabilir metabolizma hesabı, egzersiz alternatifleri, koşu verileri, mevsimlik yağ oranı hedefi, tablo ve yedekleme içerir.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-ver" content="23">
+<meta name="app-ver" content="24">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ağacım">
@@ -381,6 +381,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .tgt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 0;font-size:13px;color:var(--acc)}
 .mini{border:1.5px solid var(--acc);background:none;color:var(--acc);border-radius:99px;min-height:34px;padding:0 12px;font:700 12.5px var(--head);cursor:pointer;flex:none;text-transform:uppercase}
 .exi{display:flex;gap:6px;margin-top:8px}
+.exi .fld.flx{border-color:var(--acc)!important;box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
+.wup{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.wup>span{font-size:10.5px;letter-spacing:.08em;color:var(--mute);margin-right:2px}
+.wup button{border:1.5px dashed var(--line);background:none;color:var(--ink);border-radius:99px;padding:5px 10px;font:600 12px var(--mono);cursor:pointer}.wup button[aria-pressed=true]{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.exf{display:flex;align-items:flex-start;gap:8px;margin-top:6px}.exf .rev{flex:1;margin:0;font-size:11.5px;line-height:1.45;color:var(--mute)}.exf .rev b{color:var(--acc)}.exf .fb{flex:none}
+.ovq{margin-top:8px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,transparent)}.ovq p{margin:0 0 8px;font-size:13px;line-height:1.4}.ovq div{display:flex;flex-wrap:wrap;gap:6px}
+.flh{margin:12px 0 8px;font-size:11px;letter-spacing:.08em;color:var(--mute)}.fls2{display:flex;flex-wrap:wrap;gap:6px}.fls2 button{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:7px 12px;font:600 13px var(--sans);cursor:pointer}.fls2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flr{display:grid;gap:8px}.flr button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:14px;padding:11px 13px;cursor:pointer}.flr button b{font-size:15px}.flr button span{font-size:12.5px;color:var(--mute)}.flr button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
 .exi .fld{height:44px;text-align:center;padding:0 4px;font-size:17px}
 .exi .w{flex:1.5}.exi .r{flex:1}
 .rb+.rb{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
@@ -947,6 +954,15 @@ ol.gh li .neg{color:var(--acc)}
     <div class="infob" id="info-b"></div>
   </div>
 </div>
+<div class="sheet" id="fls" hidden>
+  <div class="shb" id="fl-bg"></div>
+  <div class="shc" role="dialog" aria-modal="true" aria-labelledby="fl-t">
+    <div class="lbl"><span class="lt" id="fl-t">Fail</span><button class="cb sx" id="fl-x" aria-label="Kapat">×</button></div>
+    <p class="mono flh">HANGİ SET?</p><div class="fls2" id="fl-s"></div>
+    <p class="mono flh">NE OLDU?</p><div class="flr" id="fl-r"></div>
+    <button class="btn alt" id="fl-del" hidden style="margin-top:12px">Fail işaretini kaldır</button>
+  </div>
+</div>
 <div class="sheet" id="wn" hidden>
   <div class="shb" id="wn-bg"></div>
   <div class="shc" role="dialog" aria-modal="true" aria-labelledby="wn-t">
@@ -1139,7 +1155,7 @@ const clean=d=>{d=d&&typeof d==='object'?d:{};const o={};
   if(num(d.cdm,1,600)&&!Object.keys(runs).length)o.cdm=Math.round(d.cdm);
   if(Object.keys(runs).length)o.runs=runs;
   if(d.tr&&typeof d.tr==='object'){const t={};for(const n in d.tr){if(!EXN.has(n))continue;const x=d.tr[n]||{},e={},w=num(x.kg,0,500);if(w!==undefined)e.kg=w;
-    if(Array.isArray(x.r)){const rr=x.r.slice(0,6).map(v=>num(v,0,600)??null);if(rr.some(v=>v!=null))e.r=rr}if(Object.keys(e).length)t[n]=e}
+    if(Array.isArray(x.r)){const rr=x.r.slice(0,6).map(v=>num(v,0,600)??null);if(rr.some(v=>v!=null))e.r=rr}if(Array.isArray(x.fl)){const ff=x.fl.slice(0,6).map(v=>['kas','agir','day','sin'].includes(v)?v:null);if(ff.some(Boolean))e.fl=ff}{const wu=num(x.wu,0,2);if(wu)e.wu=Math.round(wu)}if(Object.keys(e).length)t[n]=e}
     if(Object.keys(t).length)o.tr=t}
   if(d.fd&&typeof d.fd==='object'){const f={},m={},pn={};
     if(d.fd.m&&typeof d.fd.m==='object')for(const id in d.fd.m){if(!MID.has(id))continue;const v=d.fd.m[id];if(v===true)m[id]=true;else if(v&&typeof v==='object')m[id]=mac(v)}
@@ -1154,7 +1170,7 @@ const cleanS=s=>{s=s&&typeof s==='object'?s:{};const ow=num(s.water,1,30),base={
   if(s.base&&typeof s.base==='object')for(const n in s.base){const v=num(s.base[n],0,500);if(EXN.has(n)&&v!==undefined)base[n]=v}
   if(s.alt&&typeof s.alt==='object')SLOTS.forEach(e=>{const v=s.alt[e.n];if(typeof v==='string'&&VAR(e).some(x=>x[0]===v)&&v!==e.n)alt[e.n]=v});
   if(s.bf&&typeof s.bf==='object')for(const k in bf){const v=num(s.bf[k],4,40);if(v!==undefined)bf[k]=v}
-  return{start:isKey(s.start)?s.start:'',w0:num(s.w0,20,400)??90,wT:num(s.wT,20,400)??78,bf,sleep:num(s.sleep,3,14)??7,
+  return{ovm:(()=>{const o={},q=s.ovm&&typeof s.ovm==='object'?s.ovm:{};for(const k in q)if(EXN.has(k)&&(q[k]==='rep'||q[k]==='kg'))o[k]=q[k];return o})(),start:isKey(s.start)?s.start:'',w0:num(s.w0,20,400)??90,wT:num(s.wT,20,400)??78,bf,sleep:num(s.sleep,3,14)??7,
   waterL:num(s.waterL,.5,8)??(ow!=null?Math.round(ow*25)/100:3),steps:Math.round(num(s.steps,1000,60000)??10000),runSt:s.runSt!==false,train:days7(s.train)??[1,3,5],cardio:days7(s.cardio)??[2,4,6],
   boy:num(s.boy,120,230)??178,yas:Math.round(num(s.yas,10,90)??23),weeks:Math.round(num(s.weeks,1,52)??13),lastSave:isKey(s.lastSave)?s.lastSave:'',base,alt,
   kc:Math.round(num(s.kc,1000,5000)??2000),pr:Math.round(num(s.pr,30,400)??160),ft:Math.round(num(s.ft,10,300)??60),cb:Math.round(num(s.cb,20,700)??200),
@@ -1303,11 +1319,27 @@ const bfT=k=>S.bf[tSeason(k)];
 const hist=(n,before)=>Object.keys(D).filter(x=>x<before&&D[x].tr?.[n]&&(D[x].tr[n].kg!=null||D[x].tr[n].r?.some(v=>v!=null))).sort().map(x=>({k:x,...D[x].tr[n]}));
 const fmtEx=e=>(e.kg!=null?nh(e.kg)+'×':'')+(e.r||[]).map(v=>v??'–').join('/');
 const orm=e=>{if(e.kg==null||!e.r)return null;const v=e.r.filter(x=>x!=null&&x>0&&x<=15).map(x=>e.kg*(1+x/30));return v.length?Math.max(...v):null};
+const FLR={kas:['Kas gücü yetmedi','Son tekrarlarda kas pes etti'],agir:['Ağırlık çok geldi','Baştan zorladı, form bozuldu'],day:['Tekrarı bitiremedim','Nefes, yanma; dayanıklılık bitti'],sin:['Sinir sistemi yoruldu','Halsizlik, odak yok, her şey ağır']};
+const kgFloor=(n,v)=>{const G=kgGrid(n);if(!G)return Math.max(0,Math.floor(v/2.5)*2.5);const i=Math.floor((v-G.o)/G.s+1e-9);return Math.max(G.o,Math.round((G.o+i*G.s)*100)/100)};
+const kgNear=(n,v,lt)=>{const G=kgGrid(n),st=G?G.s:2.5,o=G?G.o:0,c=[0,1].map(d=>Math.round((o+(Math.floor((v-o)/st+1e-9)+d)*st)*100)/100).filter(x=>x<lt-1e-9&&x>=o);return c.length?c.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a):kgFloor(n,v)};
+const flOf=x=>(x?.fl||[]).map((f,i)=>f?[i,f]:null).filter(Boolean);
 const target=(e,name,before)=>{const H=hist(name,before),Lx=H[H.length-1];
   if(!Lx){const b=S.base[name];return b!=null?{kg:b,r:Array(e.s).fill(e.lo),why:'BAŞLANGIÇ'}:null}
   const r=(Lx.r||[]).slice(0,e.s),top=r.length>=e.s&&r.every(v=>v!=null&&v>=e.hi);
   if(e.u)return{kg:null,r:top?Array(e.s).fill(e.hi):Array.from({length:e.s},(_,j)=>Math.min(e.hi,(r[j]??e.lo-5)+5)),why:top?'ZORLAŞTIR':'+5 SN'};
-  if(top){const nk=Lx.kg!=null?nextKg(name,Lx.kg,e.inc):null;return{kg:nk,r:Array(e.s).fill(e.lo),why:nk!=null?`+${nh(nk-Lx.kg)} KG`:`+${nh(e.inc)} KG`}}
+  const FL=flOf(Lx);
+  if(FL.length&&Lx.kg!=null){const P2=H[H.length-2],t=FL[0][1],fi=FL.map(x=>x[0]);
+    if(P2&&flOf(P2).length)return{kg:kgNear(name,Lx.kg*.9,Lx.kg),r:Array(e.s).fill(e.lo),why:'ÜST ÜSTE FAIL · %10 HAFİFLET'};
+    if(t==='agir')return{kg:kgNear(name,Lx.kg*.9,Lx.kg),r:Array(e.s).fill(e.lo),why:'GEÇEN SEFER AĞIR GELDİ · %10 HAFİF'};
+    return{kg:Lx.kg,r:Array.from({length:e.s},(_,j)=>Math.min(e.hi,Math.max(e.lo-2,(r[j]??e.lo)+(fi.includes(j)?1:0)))),why:t==='kas'?'GEÇEN SEFER FAIL · AYNI YÜK, FAIL SETİNİ TAMAMLA':t==='day'?'GEÇEN SEFER FAIL · AYNI YÜK, DİNLENME +60 SN':'GEÇEN SEFER YORGUNDUN · AYNI YÜK'}}
+  if(top&&Lx.kg!=null){const nk=nextKg(name,Lx.kg,e.inc),jp=Math.round((nk-Lx.kg)*100)/100;
+    if(jp>e.inc*1.01){const m=S.ovm[name],mx=r.every(v=>v>=e.hi+4),e1=Lx.kg*(1+Math.min(...r)/30),rr=Math.max(e.lo-3,Math.min(e.lo,Math.floor(30*(e1/nk-1))));
+      const up={kg:nk,r:Array(e.s).fill(rr),why:`+${nh(jp)} KG · ${rr} TEKRARLA BAŞLA`,ovm:m,jp};
+      if(m==='rep'&&!mx)return{kg:Lx.kg,r:r.map(v=>Math.min(e.hi+4,v+1)),why:`ÜST TEKRAR · ${e.hi+4}'E ULAŞINCA +${nh(jp)} KG`,ovm:'rep',jp};
+      if(m)return up;
+      return{kg:Lx.kg,r:r.map(v=>Math.min(e.hi+4,v+1)),why:`ARTIŞ +${nh(jp)} KG, NORMALDEN BÜYÜK`,ask:true,jp,nk,rr}}
+    return{kg:nk,r:Array(e.s).fill(e.lo),why:`+${nh(jp)} KG`}}
+  if(top)return{kg:null,r:Array(e.s).fill(e.lo),why:`+${nh(e.inc)} KG`};
   return{kg:Lx.kg??null,r:Array.from({length:e.s},(_,j)=>Math.min(e.hi,(r[j]??e.lo-1)+1)),why:'+1 TEKRAR'}};
 const Lt=ml=>nh(ml/1000);
 const parsePace=v=>{v=String(v).trim();if(!v)return undefined;const m=v.match(/^(\d{1,2})[:.,](\d{2})$/);if(m)return +m[1]*60+ +m[2];const x=num(dec(v),1.5,25);return x===undefined?NaN:Math.round(x*60)};
@@ -1782,14 +1814,27 @@ function drawDay(){
     $('w-t').textContent=`Antrenman ${WL.join(' + ')}`;$('w-r').textContent=`${WL.reduce((a,l)=>a+EX[l].length,0)} HAREKET`;
     if(wKey!==k2){wKey=k2;
       $('ex').innerHTML=WL.map(l=>(WL.length>1?`<li class="sh">Antrenman ${l}</li>`:'')+[...EX[l],...GH.a[l].map(n=>GEX[n])].map(e=>{const nm=e.g?e.n:vOf(e,sel),open=openAlt===e.n,gx=e.g?0:(GH.x[e.n]||0),why=GWHY[GH.why[e.n]]||'';
-        return `<li class="exr${e.g?' ghost':''}" data-s="${e.n}" data-l="${l}" data-n="${esc(nm)}"><div class="exh"><button class="exn" data-alt="${e.n}" aria-expanded="${open}"${e.g?' disabled':''}>${ico(VIC[nm])}${esc(nm)}${e.g?'':'<span class="tri">▾</span>'}</button><span class="mono">${rng(e)}</span></div>${e.g||gx?`<p class="ght">${e.g?'HAYALET HAREKET':`+${gx} HAYALET SET`} · ${why} ORANI İÇİN</p>`:''}${open?`<div class="alts">${VAR(e).map(([v,ic])=>`<button data-pick="${esc(v)}" aria-pressed="${v===nm}">${ico(ic)}${esc(v)}</button>`).join('')}</div>`:''}<p class="trace mono"></p><div class="tgt mono"><span></span><button class="mini" data-fill>Hedefi yaz</button></div><div class="exi">${e.u?'':`<input class="fld w${e.g?' gs':''}" data-f="kg" data-pk="wkg" readonly placeholder="kg" aria-label="${esc(nm)} · ağırlık">`}${Array.from({length:e.s+gx},(_,j)=>`<input class="fld r${e.g||j>=e.s?' gs':''}" data-f="r" data-pk="${e.u?'sn':'rep'}" readonly placeholder="${j+1}" aria-label="${esc(nm)} · ${j+1}. set${j>=e.s?' (hayalet)':''}">`).join('')}</div></li>`}).join('')).join('');}
+        return `<li class="exr${e.g?' ghost':''}" data-s="${e.n}" data-l="${l}" data-n="${esc(nm)}"><div class="exh"><button class="exn" data-alt="${e.n}" aria-expanded="${open}"${e.g?' disabled':''}>${ico(VIC[nm])}${esc(nm)}${e.g?'':'<span class="tri">▾</span>'}</button><span class="mono">${rng(e)}</span></div>${e.g||gx?`<p class="ght">${e.g?'HAYALET HAREKET':`+${gx} HAYALET SET`} · ${why} ORANI İÇİN</p>`:''}${open?`<div class="alts">${VAR(e).map(([v,ic])=>`<button data-pick="${esc(v)}" aria-pressed="${v===nm}">${ico(ic)}${esc(v)}</button>`).join('')}</div>`:''}<p class="trace mono"></p><div class="tgt mono"><span></span><button class="mini" data-fill>Hedefi yaz</button></div><div class="ovq" hidden></div><div class="wup" hidden></div><div class="exi">${e.u?'':`<input class="fld w${e.g?' gs':''}" data-f="kg" data-pk="wkg" readonly placeholder="kg" aria-label="${esc(nm)} · ağırlık">`}${Array.from({length:e.s+gx},(_,j)=>`<input class="fld r${e.g||j>=e.s?' gs':''}" data-f="r" data-pk="${e.u?'sn':'rep'}" readonly placeholder="${j+1}" aria-label="${esc(nm)} · ${j+1}. set${j>=e.s?' (hayalet)':''}">`).join('')}</div><div class="exf"><p class="rev mono"></p><button class="mini fb" data-fail lang="en">Fail</button></div></li>`}).join('')).join('');}
+    let cnsAt=-1,rowIx=0;
     [...$('ex').querySelectorAll('.exr')].forEach(row=>{
       const e=slotDef(row.dataset.s),nm=row.dataset.n,cur=d.tr?.[nm]||{},kgI=row.querySelector('[data-f=kg]'),rI=[...row.querySelectorAll('[data-f=r]')];
       const H=hist(nm,sel),Tg=target(e,nm,sel);
       setVal(kgI,cur.kg!=null?nr(cur.kg):'');rI.forEach((inp,j)=>setVal(inp,cur.r?.[j]??''));
       if(kgI)kgI.placeholder=Tg?.kg!=null?nr(Tg.kg):'kg';rI.forEach((inp,j)=>inp.placeholder=Tg?.r?.[j]??String(j+1));
       row.querySelector('.trace').textContent=H.length?`İZ ${H.slice(-4).map(x=>x.kg!=null?nh(x.kg):(x.r||[]).reduce((a,v)=>a+(v||0),0)).join(' → ')} · SON ${fmtEx(H[H.length-1])}`:S.base[nm]!=null?`BAŞLANGIÇ ${nh(S.base[nm])} KG`:'İLK KAYIT';
+      // yorgunluk (sinir sistemi) bu günün önceki hareketlerinde işaretlendiyse
+      if(Tg&&Tg.kg!=null&&cnsAt>=0&&rowIx>cnsAt){Tg.kg=kgNear(nm,Tg.kg*.9,Tg.kg);Tg.why='YORGUNLUK · %10 HAFİF';if(kgI)kgI.placeholder=nr(Tg.kg)}
       const tg=row.querySelector('.tgt');tg.hidden=!Tg;if(Tg)tg.firstElementChild.textContent=`HEDEF ${fmtEx(Tg)} · ${Tg.why}${platesFor(nm,Tg.kg)}`;
+      const oq=row.querySelector('.ovq');oq.hidden=!Tg?.ask;if(Tg?.ask)oq.innerHTML=`<p>Bir sonraki ağırlık +${nh(Tg.jp)} kg (elindeki plakalarla daha küçük artış yok). Nasıl ilerleyelim?</p><div><button class="mini" data-ovm="rep">Aynı kilo, fazla tekrar</button><button class="mini" data-ovm="kg">+${nh(Tg.jp)} kg, ${Tg.rr} tekrar</button></div>`;
+      if(Tg&&!Tg.ask&&S.ovm[nm]&&Tg.jp)tg.firstElementChild.innerHTML+=` <button class="lnk" data-ovm="">değiştir</button>`;
+      const W=cur.kg??Tg?.kg??H[H.length-1]?.kg,wu=row.querySelector('.wup');wu.hidden=!!(e.u||e.g||W==null||W<=0);
+      if(!wu.hidden){const G=kgGrid(nm),w1=kgFloor(nm,W*.5),w2=kgFloor(nm,W*.75),n0=cur.wu||0;wu.innerHTML=`<span class="mono">ISINMA</span>`+[[w1,10],[w2,5]].map(([w,rp],i)=>`<button data-wu="${i}" aria-pressed="${n0>i}">${nh(w)} kg × ${rp}${platesFor(nm,w).replace(' · YANA ',' · yana ')}</button>`).join('')}
+      const FL=flOf(cur),rv=row.querySelector('.rev');rI.forEach((inp,j)=>inp.classList.toggle('flx',!!cur.fl?.[j]));
+      if(FL.length){const [i,t]=FL[0],k0=cur.kg??Tg?.kg,rp=cur.r?.[i]??e.lo;
+        rv.innerHTML=`<b>FAIL ${i+1}. SET · ${U(FLR[t][0])}</b> → `+(t==='agir'?`kalan setler ${k0!=null?nh(kgNear(nm,k0*.9,k0))+' kg':'%10 hafif'}, ${Tg?.r?.[i]??e.lo} tekrar hedef`:t==='kas'?`kalan setler aynı kilo, ${Math.max(1,rp-1)} tekrar hedef, dinlenme +30 sn`:t==='day'?`dinlenmeyi 60 sn uzat, aynı kilo, ${rp} tekrar hedef`:`kalan setler ${k0!=null?nh(kgNear(nm,k0*.85,k0))+' kg':'%15 hafif'}; sonraki hareketler %10 hafif`);
+        rI.forEach((inp,j)=>{if(j>i&&!inp.value)inp.placeholder=t==='kas'?Math.max(1,rp-1):t==='day'?rp:inp.placeholder});if(t==='sin')cnsAt=Math.min(cnsAt<0?1e9:cnsAt,rowIx)}
+      else rv.textContent='';
+      rowIx++;
       const fin=(cur.r||[]).slice(0,e.s).filter(v=>v!=null).length>=e.s,fc=fin&&!EXR.has(nm);row.classList.toggle('fin',fc);row.querySelector('.exh .mono').textContent=fc?`${fmtEx(cur)} ✓`:rng(e);
     });
   }
@@ -2304,12 +2349,26 @@ const markW=(k,l)=>{const T=plan(monOf(k)).filter(t=>t.k==='w'&&t.day===k&&t.l==
 const saveRow=row=>{
   const nm=row.dataset.n,l=row.dataset.l,kgI=row.querySelector('[data-f=kg]'),kg=kgI?num(dec(kgI.value),0,500):undefined;
   const r=[...row.querySelectorAll('[data-f=r]')].map(i=>{const v=num(dec(i.value),0,600);return v===undefined?null:Math.round(v)});
-  const t={...(D[sel]?.tr||{})},o={};if(kg!==undefined)o.kg=kg;if(r.some(v=>v!=null))o.r=r;
+  const t={...(D[sel]?.tr||{})},o={},pv=t[nm]||{};if(kg!==undefined)o.kg=kg;if(r.some(v=>v!=null))o.r=r;if(pv.fl)o.fl=pv.fl;if(pv.wu)o.wu=pv.wu;
   if(Object.keys(o).length)t[nm]=o;else delete t[nm];
   const k=sel,mon=monOf(k),all=EX[l].every(x=>{const n2=x.n===row.dataset.s?nm:vOf(x,k);return t[n2]?.r&&t[n2].r.slice(0,x.s).every(v=>v!=null)});
   change(week(mon),()=>{const d={...(D[k]||{}),tr:Object.keys(t).length?t:undefined};if(!d.tr)delete d.tr;if(Object.keys(d).length)D[k]=d;else delete D[k];if(all){ensure(mon);if(markW(k,l))toast(`Antrenman ${l} tamam, pul onaylandı`)}},true);
 };
-$('ex').addEventListener('change',e=>{const row=e.target.closest('.exr');if(!row)return;saveRow(row);if(e.target.dataset.f==='r'&&e.target.value.trim()&&sel===today())startRest(REST[row.dataset.s]||120)});
+const trSet=(nm,fn)=>{const k=sel;change(week(monOf(k)),()=>{const d={...(D[k]||{})},t={...(d.tr||{})},o={...(t[nm]||{})};fn(o);if(o.fl&&!o.fl.some(Boolean))delete o.fl;if(!o.wu)delete o.wu;if(Object.keys(o).length)t[nm]=o;else delete t[nm];if(Object.keys(t).length)d.tr=t;else delete d.tr;if(Object.keys(d).length)D[k]=d;else delete D[k]},true)};
+let FLS=null;
+function flOpen(row){const nm=row.dataset.n,e=slotDef(row.dataset.s),cur=D[sel]?.tr?.[nm]||{},n=e.s+((ghosts().x[e.n])||0),last=(cur.r||[]).reduce((a,v,i)=>v!=null?i:a,0);FLS={nm,n,set:last};flDraw();$('fls').hidden=false}
+function flDraw(){const cur=D[sel]?.tr?.[FLS.nm]||{},f=cur.fl?.[FLS.set];$('fl-t').textContent=`Fail · ${FLS.nm}`;
+  $('fl-s').innerHTML=Array.from({length:FLS.n},(_,i)=>`<button data-fs="${i}" aria-pressed="${i===FLS.set}">${i+1}. set${cur.r?.[i]!=null?` · ${cur.r[i]}`:''}${cur.fl?.[i]?' ✕':''}</button>`).join('');
+  $('fl-r').innerHTML=Object.entries(FLR).map(([k,[a,b]])=>`<button data-flr="${k}" aria-pressed="${f===k}"><b>${a}</b><span>${b}</span></button>`).join('');$('fl-del').hidden=!f}
+const flClose=()=>{$('fls').hidden=true;FLS=null};
+$('fl-x').onclick=flClose;$('fl-bg').onclick=flClose;
+$('fl-s').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(b){FLS.set=+b.dataset.fs;flDraw()}});
+$('fl-r').addEventListener('click',e=>{const b=e.target.closest('[data-flr]');if(!b)return;const {nm,set}=FLS,v=b.dataset.flr;trSet(nm,o=>{const a=(o.fl||[]).slice();while(a.length<=set)a.push(null);a[set]=v;o.fl=a});flClose();toast(`${set+1}. set fail: ${FLR[v][0]}`)});
+$('fl-del').onclick=()=>{const {nm,set}=FLS;trSet(nm,o=>{if(o.fl){o.fl=o.fl.slice();o.fl[set]=null}});flClose()};
+$('ex').addEventListener('click',e=>{const fb=e.target.closest('[data-fail]');if(fb){flOpen(fb.closest('.exr'));return}
+  const w=e.target.closest('[data-wu]');if(w){const row=w.closest('.exr'),i=+w.dataset.wu;trSet(row.dataset.n,o=>{const n0=o.wu||0;o.wu=n0>i?i:i+1});return}
+  const q=e.target.closest('[data-ovm]');if(q){const nm=q.closest('.exr').dataset.n,v=q.dataset.ovm;if(v)S.ovm[nm]=v;else delete S.ovm[nm];persist();wKey='';render();if(v)toast(v==='rep'?'Bu harekette önce tekrar artacak':'Bu harekette ağırlık artacak, tekrar düşecek')}});
+$('ex').addEventListener('change',e=>{const row=e.target.closest('.exr');if(!row)return;saveRow(row);if(e.target.dataset.f==='r'&&e.target.value.trim()&&sel===today()){const ff=flOf(D[sel]?.tr?.[row.dataset.n])[0]?.[1];startRest((REST[row.dataset.s]||120)+(ff==='kas'?30:ff==='day'?60:0))}});
 $('ex').addEventListener('click',e=>{const fr=e.target.closest('.exr.fin');if(fr){e.stopPropagation();EXR.add(fr.dataset.n);wKey='';drawDay();return}},true);
 $('ex').addEventListener('click',e=>{
   const ab=e.target.closest('[data-alt]');if(ab){openAlt=openAlt===ab.dataset.alt?null:ab.dataset.alt;wKey='';drawDay();return}
@@ -2419,7 +2478,7 @@ $('s-days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=
 $('s-cdays').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;cdD=cdD.includes(d)?cdD.filter(x=>x!==d):[...cdD,d];drawDays()};
 $('s-save').onclick=()=>{
   const n=id=>{const v=$(id).value.trim();return v===''?undefined:Number(dec(v).replace(/[^\d.]/g,''))};
-  const nx=cleanS({start:$('s-start').value,weeks:n('s-wk'),w0:n('s-w0'),wT:n('s-wT'),boy:n('s-boy'),yas:n('s-yas'),sleep:n('s-sl'),waterL:n('s-wa'),steps:n('s-st'),runSt:$('s-rst').getAttribute('aria-checked')==='true',kc:n('s-kc'),pr:n('s-pr'),ft:n('s-ft'),cb:n('s-cb'),bf:{kis:n('s-bfkis'),ilk:n('s-bfilk'),yaz:n('s-bfyaz'),son:n('s-bfson')},nAuto:$('s-auto').getAttribute('aria-checked')==='true',def:n('s-def'),scr:n('s-scr'),sup:$('s-sup').value.split(',').map(x=>x.trim()).filter(Boolean),eq:{bar:n('s-bar'),db:n('s-db'),mc:n('s-mc'),cbl:n('s-cbl'),pl:plD},train:trD,cardio:cdD,lastSave:S.lastSave,base:S.base,alt:S.alt});
+  const nx=cleanS({start:$('s-start').value,weeks:n('s-wk'),w0:n('s-w0'),wT:n('s-wT'),boy:n('s-boy'),yas:n('s-yas'),sleep:n('s-sl'),waterL:n('s-wa'),steps:n('s-st'),runSt:$('s-rst').getAttribute('aria-checked')==='true',kc:n('s-kc'),pr:n('s-pr'),ft:n('s-ft'),cb:n('s-cb'),bf:{kis:n('s-bfkis'),ilk:n('s-bfilk'),yaz:n('s-bfyaz'),son:n('s-bfson')},nAuto:$('s-auto').getAttribute('aria-checked')==='true',def:n('s-def'),scr:n('s-scr'),sup:$('s-sup').value.split(',').map(x=>x.trim()).filter(Boolean),eq:{bar:n('s-bar'),db:n('s-db'),mc:n('s-mc'),cbl:n('s-cbl'),pl:plD},train:trD,cardio:cdD,lastSave:S.lastSave,base:S.base,alt:S.alt,ovm:S.ovm});
   if(nx.wT>=nx.w0){toast('Hedef kilo başlangıçtan düşük olmalı');return}
   S=nx;wKey='';rKey='';persist();if(sel<startKey())sel=startKey()>today()?today():startKey();render();toast('Ayarlar kaydedildi');
 };
@@ -2450,7 +2509,7 @@ $('xlbtn').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 };
 
-const APP_VER='23';
+const APP_VER='24';
 async function chkVer(auto){if(TEMP||location.protocol!=='https:')return;
   try{const u=location.href.split('#')[0],t=await fetch(u,{cache:'reload'}).then(r=>r.ok?r.text():''),m=t.match(/name="app-ver" content="([^"]+)"/);
     if(!m||m[1]===APP_VER)return;
