@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Kişisel gelişim takip uygulaması: çizgisel siyah bir ağaç çürük yapraklarla başlar; uyku, su, tartı, adım, antrenman pulları ve beslenme hedefleri tutturuldukça yapraklar yeşerir, alkol ya da fazla kalori gibi cezalar yaprak soldurur. Haftalık pul planlayıcı, öğün makro takibi, antrenman günü harcaması ve uyarlanabilir metabolizma hesabı, egzersiz alternatifleri, koşu verileri, mevsimlik yağ oranı hedefi, tablo ve yedekleme içerir.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-ver" content="26">
+<meta name="app-ver" content="27">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ağacım">
@@ -129,6 +129,10 @@ h2.hi{display:flex;align-items:center;gap:10px}h2.hi .ico{width:28px;height:28px
 .inv .bar>i{background:color-mix(in srgb,var(--invink) 16%,var(--inv))}
 .bar>i>b{display:block;height:100%;background:var(--ink);border-radius:99px}
 .bar>i{position:relative}.bar>i>u{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);z-index:1}.bar>i>b.over{background:var(--acc)!important}.bar s{opacity:.6;margin-right:4px}
+.dfb{border:0;border-radius:99px;background:var(--acc);color:#fff;font:800 10.5px var(--mono);letter-spacing:.06em;padding:4px 9px;margin-left:6px;vertical-align:2px;cursor:pointer}
+.dfv{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0 4px}.dfv>div{text-align:center}.dfv b{display:block;font:800 52px/1 var(--sans);letter-spacing:-.02em}.dfv small{font:600 11px var(--mono);letter-spacing:.08em;color:var(--mute)}
+.dfpm{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 28px/1 var(--sans);cursor:pointer}
+.dfs{text-align:center;margin:6px 0 12px;font-size:14px;line-height:1.45}.dfc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.dfc button{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:8px 13px;font:700 13.5px var(--mono);cursor:pointer}.dfc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .kl{margin:14px 0 2px;font:600 11px var(--mono);letter-spacing:.08em;color:var(--invmute)}
 .clc{list-style:none;margin:16px 0 0;padding:12px 0 0;border-top:1px solid color-mix(in srgb,var(--invink) 18%,var(--inv));display:grid;gap:7px}
 .clc li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px}
@@ -993,6 +997,16 @@ ol.gh li .neg{color:var(--acc)}
     <p class="mono flh">HANGİ SET?</p><div class="fls2" id="fl-s"></div>
     <p class="mono flh">NE OLDU?</p><div class="flr" id="fl-r"></div>
     <button class="btn alt" id="fl-del" hidden style="margin-top:12px">Fail işaretini kaldır</button>
+  </div>
+</div>
+<div class="sheet" id="df" hidden>
+  <div class="shb" id="df-bg"></div>
+  <div class="shc" role="dialog" aria-modal="true" aria-labelledby="df-t">
+    <div class="lbl"><span class="lt"><i class="ico" data-i="flame"></i><span id="df-t">Kalori açığı</span></span><button class="cb sx" id="df-x" aria-label="Kapat">×</button></div>
+    <div class="dfv"><button class="dfpm" data-dd="-50" aria-label="50 kcal azalt">−</button><div><b id="df-v"></b><small>KCAL / GÜN</small></div><button class="dfpm" data-dd="50" aria-label="50 kcal artır">+</button></div>
+    <p class="dfs" id="df-s"></p>
+    <div class="dfc" id="df-c"></div>
+    <p class="adv" id="df-n" style="margin-top:12px;font-size:13.5px"></p>
   </div>
 </div>
 <div class="sheet" id="ml" hidden>
@@ -2215,6 +2229,16 @@ $('ml-b').addEventListener('click',e=>{const M=MLS?.M;if(!M)return;const r=e.tar
   if(e.target.closest('[data-mreset]')){delete MSW[MLS.id];mswSave();drawML();drawReco();return}
   if(e.target.closest('[data-madd]')){mlAdd(M);mlClose();return}
   if(e.target.closest('[data-mshop]')){shopAdd(mktOf(M.L));toast('Market listesine eklendi · Mutfak sayfasının altında')}});
+function drawDf(){const k=sel,N=nut(k),T=dayTarget(k),d=S.def??N.autoDef,w=trendW(k);
+  $('df-v').textContent=ni(d);$('df-s').innerHTML=`${S.def==null?'<b>Otomatik</b> · yağ oranına göre':'<b>Senin ayarın</b>'} · haftada ≈ <b>${nf(d*7/7700,2)} kg</b> · vücut ağırlığına göre haftalık %${nf(d*7/7700/w*100,1)}`;
+  $('df-c').innerHTML=`<button data-dv="auto" aria-pressed="${S.def==null}">Otomatik · ${ni(N.autoDef)}</button>`+[300,400,500,600,700,800,900,1000].map(v=>`<button data-dv="${v}" aria-pressed="${S.def===v}">${v}</button>`).join('');
+  const mx=Math.max(0,T.burn-T.bz),pc=d*7/7700/w*100;
+  $('df-n').innerHTML=`Bugün bazalın altına inmeden verebileceğin en büyük açık <b>${ni(mx)} kcal</b> (hareket + antrenman kadar).`+(d>mx?` Bu yüzden bugün ${ni(mx)}'e kısılıyor; fazlası için daha çok hareket gerekir.`:'')+(pc>1.2?' <b style="color:var(--acc)">Haftalık %1,2\'nin üstü kas kaybı riskini artırır.</b>':'')+(N.reached?' Mevsim yağ hedefine ulaştığın için şu an açık uygulanmıyor (koruma).':'')}
+const dfOpen=()=>{drawDf();$('df').hidden=false},dfClose=()=>{$('df').hidden=true};
+$('df-x').onclick=dfClose;$('df-bg').onclick=dfClose;
+const dfSet=v=>{S.def=v==null?null:Math.max(0,Math.min(1500,Math.round(v/10)*10));if(S.def==null)delete S.def;persist();try{$('s-def').value=S.def??''}catch(e){}render();drawDf()};
+$('df').addEventListener('click',e=>{const c=e.target.closest('[data-dv]');if(c){dfSet(c.dataset.dv==='auto'?null:+c.dataset.dv);return}const pm=e.target.closest('[data-dd]');if(pm){const N=nut(sel);dfSet((S.def??N.autoDef)+ +pm.dataset.dd)}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-defset]'))dfOpen()});
 function drawReco(){if(rsDay!==sel){RSEL.clear();rsDay=sel}const k=sel,O=recos(k),R=O.R,isT=k===today(),hr=new Date().getHours();
   $('rc-l').textContent=R.kc>0?`KALAN ${ni(R.kc)} KCAL`:`${ni(-R.kc)} KCAL FAZLA`;
   const key=o=>`${o.x.i}:${o.g}`,all=[...O.list],SL=[];const seen=new Set();all.forEach(o=>{const kk=key(o);if(RSEL.has(kk)&&!seen.has(kk)){seen.add(kk);SL.push(o)}});
@@ -2247,7 +2271,7 @@ function drawFood(){
   // nasıl hesaplandı
   {const row=(t,sub,v,cl='')=>`<li class="${cl}"><span>${t}${sub?`<small>${sub}</small>`:''}</span><b>${v}</b></li>`;
     $('f-calc').innerHTML=row('Bazal metabolizma','alt sınır · bunun altında yeme',ni(T.bz))+row('+ Günlük hareket',`${ni(T.stN)} adım${T.est?' · henüz girilmedi, hedef adım':''}`,ni(T.hv))+(T.wt?row('+ Antrenman','',ni(T.wt)):'')+(T.rn?row('+ Kardiyo','',ni(T.rn)):'')+
-      row('= Bugün yaktığın','',ni(T.burn),'sum')+(N.man?row('Ayarlardaki sabit hedef','',ni(T.kc),'sum fin'):row('− İstediğin açık',T.floor?`${ni(T.goal)} isterdin; bazalın altına inmemek için kısıldı`:'',ni(T.def))+row('= Bugün yiyebileceğin','',ni(T.kc),'sum fin'));
+      row('= Bugün yaktığın','',ni(T.burn),'sum')+(N.man?row('Ayarlardaki sabit hedef','',ni(T.kc),'sum fin'):row('− İstediğin açık <button class="dfb" data-defset>AYARLA</button>',(T.floor?`${ni(T.goal)} isterdin; bazalın altına inmemek için kısıldı`:S.def==null?'otomatik · yağ oranına göre':'senin ayarın')+` · haftada ≈${nf(T.goal*7/7700,2)} kg`,ni(T.def))+row('= Bugün yiyebileceğin','',ni(T.kc),'sum fin'));
     $('f-cn').innerHTML=(N.man?`<b>Ayarlarda sabit kalori açık.</b> <button class="lnk" data-auto>Otomatiğe al</button> `:'')+(Math.abs(T.fc-1)>.005?`Bazal ve hareket, tartıdaki gidişata göre <b>×${nf(T.fc,2)}</b> düzeltildi (formül bazalı ${ni(T.bz0)}). `:'')+(T.est?'Adım girince hareket ve yiyebileceğin güncellenir.':'')}
   // öğünler
   const eaten=MEALS.filter(m=>f.m?.[m.id]).length;$('f-ml').textContent=`${eaten}/${MEALS.length}`;
@@ -2786,7 +2810,7 @@ $('xlbtn').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 };
 
-const APP_VER='26';
+const APP_VER='27';
 async function chkVer(auto){if(TEMP||location.protocol!=='https:')return;
   try{const u=location.href.split('#')[0],t=await fetch(u,{cache:'reload'}).then(r=>r.ok?r.text():''),m=t.match(/name="app-ver" content="([^"]+)"/);
     if(!m||m[1]===APP_VER)return;
