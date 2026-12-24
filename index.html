@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Kişisel gelişim takip uygulaması: çizgisel siyah bir ağaç çürük yapraklarla başlar; uyku, su, tartı, adım, antrenman pulları ve beslenme hedefleri tutturuldukça yapraklar yeşerir, alkol ya da fazla kalori gibi cezalar yaprak soldurur. Haftalık pul planlayıcı, öğün makro takibi, antrenman günü harcaması ve uyarlanabilir metabolizma hesabı, egzersiz alternatifleri, koşu verileri, mevsimlik yağ oranı hedefi, tablo ve yedekleme içerir.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="app-ver" content="25">
+<meta name="app-ver" content="26">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ağacım">
@@ -139,7 +139,7 @@ h2.hi{display:flex;align-items:center;gap:10px}h2.hi .ico{width:28px;height:28px
 .rcb{display:grid;gap:10px;margin-top:6px}.rcbr>div{display:flex;justify-content:space-between;gap:8px;font-size:14px}.rcbr>div span{font:500 12.5px var(--mono);color:var(--mute)}.rcbr>div span b{color:var(--ink)}.rcbr .w{color:var(--acc)!important}
 .rcbr>i{position:relative;display:flex;height:9px;border-radius:99px;background:var(--pill);overflow:hidden;margin-top:5px}.rcbr>i>b{background:var(--ink)}.rcbr>i>s{background:repeating-linear-gradient(-45deg,var(--ink) 0 3px,transparent 3px 6px);opacity:.55}.rcbr>i>em{background:var(--acc)}.rcbr>i>u{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);z-index:1}
 #rc-m{font-size:14px;line-height:1.5;margin-top:8px}#rc-m:empty,.rch:empty{display:none}
-.rgs{display:grid;grid-template-columns:1fr 1fr;gap:4px 2px;margin-top:auto;padding-top:6px;justify-items:center}.rgm{display:flex;flex-direction:column;align-items:center;gap:1px}.rgm svg{width:32px;height:32px}.rgm .t{fill:none;stroke:var(--pill);stroke-width:4}.rgm .f{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}.rgm text{font:700 10.5px var(--mono);text-anchor:middle;fill:var(--ink)}
+.rgs{display:grid;grid-template-columns:1fr 1fr;gap:4px 2px;margin-top:auto;padding-top:6px;justify-items:center}.rgm{display:flex;flex-direction:column;align-items:center;gap:1px}.rgm svg{width:32px;height:32px}.rgm .t{fill:none;stroke:var(--pill);stroke-width:4}.rgm .f{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}.rgm text{font:700 9.5px var(--mono);letter-spacing:-.3px;text-anchor:middle;fill:var(--ink)}
 .rgm i{font:600 9.5px var(--mono);font-style:normal;color:var(--mute);letter-spacing:.04em}.rgm.ov .f{stroke:var(--acc)}.rgm.ov text{fill:var(--acc)}.rgm.na{opacity:.35}
 .rcl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
 .rcl li:not(.rch2){position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:9px 8px 8px!important;border:1.5px solid var(--line)!important;border-radius:14px;box-shadow:none!important}
@@ -149,6 +149,17 @@ h2.hi{display:flex;align-items:center;gap:10px}h2.hi .ico{width:28px;height:28px
 .rcl li .pl{position:absolute;top:6px;right:6px;width:26px;height:26px;padding:0!important;border-radius:50%;font:700 17px/26px var(--sans)!important;display:grid;place-items:center}
 .rcl li .fi .ico{width:22px;height:22px;margin-bottom:4px}.rcl li .nm span .ico{width:13px;height:13px;vertical-align:-2px;margin-right:3px;opacity:.7}.rcl li.dsh .nm{font-size:12.5px}
 .rcl li.rch2{grid-column:1/-1;display:block;cursor:default;border-top:0;padding:10px 0 0;font:700 10.5px var(--mono);letter-spacing:.08em;color:var(--mute)}.rcl li.cmb b{font-size:15.5px}
+#ml .shc{max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mlh{font-size:24px;margin:4px 0 2px;line-height:1.05}.mls{margin:0 0 6px;font-size:11.5px;color:var(--mute)}
+.mll{list-style:none;margin:6px 0 0;padding:0}.mll li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.mll li .ri .ico{width:24px;height:24px}
+.mll li>div{flex:1;min-width:0}.mll em{display:block;font:700 10px var(--mono);font-style:normal;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}.mll b{display:block;font-size:15px}.mll b i{font-style:normal;font-family:var(--mono)}.mll small{display:block;font:500 11.5px var(--mono);color:var(--mute);margin-top:2px}
+.mll li.opt{flex-wrap:wrap;gap:6px;border-top:0;padding-top:0}.mll li.opt button{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 10px;font:600 12.5px var(--sans);cursor:pointer}.mll li.opt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mlbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mlr{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.45}
+.mlm,.shl{list-style:none;margin:0;padding:0}.mlm li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.mlm li b,.shl li b{font:700 13px var(--mono);white-space:nowrap}
+.shl li label{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;cursor:pointer}.shl li label span{flex:1}.shl li input{width:20px;height:20px;accent-color:var(--ink)}.shl li.dn span,.shl li.dn b{text-decoration:line-through;opacity:.45}
+.shbt{display:flex;gap:8px;margin-top:10px}
+.rgl{margin:10px 0 0;font:600 10.5px/1.5 var(--mono);letter-spacing:.04em;color:var(--mute)}.rgl b{color:var(--acc)}
 .rch{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute)}.rch b{color:var(--ink)}
 .rcl li{cursor:pointer;border-radius:12px;transition:background .15s}.rcl li.on{background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:inset 3px 0 0 var(--acc);padding-left:10px}.rcl li small.cv{color:var(--ink)}
 .rcr{margin:4px 0 0;font:600 12.5px/1.6 var(--mono);color:var(--mute)}.rcr b{color:var(--ink)}
@@ -578,7 +589,7 @@ ol.gh li .neg{color:var(--acc)}
 .gcal i.t{box-shadow:0 0 0 2px var(--inv),0 0 0 3.5px var(--acc)}
 </style>
 <main id="pg-yemek" hidden>
-  <div class="phr"><h1 class="ph1">Yemek</h1><button class="qb lg" data-q="yemek" aria-label="Yemek rehberi">?</button></div>
+  <div class="phr"><h1 class="ph1">Mutfak</h1><button class="qb lg" data-q="yemek" aria-label="Mutfak rehberi">?</button></div>
 <div id="q-yemek" hidden><h4>İhtiyaç listesi</h4>      <div class="kv" id="needs"></div>
     <h4>Değişimler · aynı gramaj</h4>      <ul class="pl">
         <li><div>Tavuk göğsü<span class="mono">↔</span></div><small>hindi · ton balığı · yağsız dana</small></li>
@@ -611,11 +622,17 @@ ol.gh li .neg{color:var(--acc)}
     <article class="card wide" id="rc-c">
       <div class="lbl"><span class="lt"><i class="ico" data-i="fork"></i>Ne yesem?</span><span class="mono" id="rc-l"></span></div>
       <div class="rcb" id="rc-b"></div>
+      <p class="rgl">HALKALAR: KALAN BOŞLUĞUNUN YÜZDE KAÇINI DOLDURUR · ✓ TAMAMLAR · <b>!</b> AŞAR</p>
       <p class="rch" id="rc-h"></p>
       <p class="adv" id="rc-m"></p>
       <ul class="rcl" id="rc-ls"></ul>
       <button class="btn" id="rc-add" hidden style="margin-top:12px"></button>
-      <p class="rsub" style="margin-top:10px">DEĞERLER YAKLAŞIK · 100 G BAŞINA KÜTÜPHANEDEN</p>
+      <p class="rsub" style="margin-top:10px">DEĞERLER YAKLAŞIK · PİŞİRME YAĞI VE SOS DAHİL</p>
+    </article>
+    <article class="card wide" id="shop-c" hidden>
+      <div class="lbl"><span class="lt"><i class="ico" data-i="bag"></i>Market listesi</span><span class="mono" id="shop-l"></span></div>
+      <ul class="shl" id="shop-ls"></ul>
+      <div class="shbt"><button class="mini" id="shop-cl">Alınanları sil</button><button class="mini" id="shop-all">Hepsini sil</button></div>
     </article>
     <article class="card wide">
       <div class="lbl"><span class="lt"><i class="ico" data-i="plate"></i>Öğünler</span><span class="mono" id="f-ml"></span></div>
@@ -869,7 +886,7 @@ ol.gh li .neg{color:var(--acc)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 <main id="pg-gorsel" hidden>
-  <button class="bk" id="gs-back">‹ Yemek</button>
+  <button class="bk" id="gs-back">‹ Mutfak</button>
   <div class="phr"><h1 class="ph1" style="margin-top:12px;font-size:clamp(40px,12.5vw,70px)">Görsel<br>bağımlılık</h1><button class="qb lg" data-q="gs" aria-label="Kurallar">?</button></div>
 <div id="q-gs" hidden>      <ul class="pl">
         <li><div>Telefon yatak odası dışında</div><small>Şarjı başka odada yap, alarm için ucuz bir saat kullan.</small></li>
@@ -978,6 +995,13 @@ ol.gh li .neg{color:var(--acc)}
     <button class="btn alt" id="fl-del" hidden style="margin-top:12px">Fail işaretini kaldır</button>
   </div>
 </div>
+<div class="sheet" id="ml" hidden>
+  <div class="shb" id="ml-bg"></div>
+  <div class="shc" role="dialog" aria-modal="true" aria-labelledby="ml-t">
+    <div class="lbl"><span class="lt"><i class="ico" data-i="dish"></i><span id="ml-k">Öğün</span></span><button class="cb sx" id="ml-x" aria-label="Kapat">×</button></div>
+    <div id="ml-b"></div>
+  </div>
+</div>
 <div class="sheet" id="as" hidden>
   <div class="shb" id="as-bg"></div>
   <div class="shc" role="dialog" aria-modal="true" aria-labelledby="as-t">
@@ -1019,7 +1043,7 @@ ol.gh li .neg{color:var(--acc)}
 <nav class="dock" aria-label="Menü">
   <div class="dbar">
     <button data-pg="takip" aria-label="Takip" aria-current="page"><i class="ico" data-i="leaf"></i></button>
-    <button data-pg="yemek" aria-label="Yemek"><i class="ico" data-i="fork"></i></button>
+    <button data-pg="yemek" aria-label="Mutfak"><i class="ico" data-i="fork"></i></button>
     <button data-pg="prog" aria-label="Program"><i class="ico" data-i="dumbbell"></i></button>
     <button data-pg="veri" aria-label="Veriler"><i class="ico" data-i="trend"></i></button>
   </div>
@@ -1050,6 +1074,7 @@ cake:'M4 20.5h16v-8H4ZM4 15c2 1.3 4 1.3 4 0s4 1.3 4 0 4 1.3 4 0 4 1.3 4 0M12 12.
 bean:'M9 4.5c3.5-2 7.5.5 7 4-.3 2.3-2.3 3.2-2.8 5.6-.6 3-2.7 6.2-6.2 5.4S3 15 4.3 11c.9-2.8 2.7-5.3 4.7-6.5Z',
 dish:'M3 15h18M5 15a7 7 0 0 1 14 0M12 6V4.5M10 4.5h4M3 18.5h18',
 warn:'M12 3.5 22 20.5H2ZM12 10v5M12 17.5h.01',
+bag:'M5 8.5h14l-1.2 12H6.2ZM9 8.5V7a3 3 0 0 1 6 0v1.5',
 assist:'M4 4.5h16v11.5H10l-5 4.5v-4.5H4ZM12 7l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9Z',
 scale:'M4 5h16v15H4zM8 10a4 4 0 0 1 8 0M12 10l2-2.5',
 steps:'M8 3c1.7 0 2.5 2 2.5 4.5S9.7 12 8 12 5.5 9.9 5.5 7.5 6.3 3 8 3ZM6 14.5h4M16 9c1.7 0 2.5 2 2.5 4.5S17.7 18 16 18s-2.5-2.1-2.5-4.5S14.3 9 16 9ZM14 20.5h4',
@@ -1212,7 +1237,7 @@ const cleanS=s=>{s=s&&typeof s==='object'?s:{};const ow=num(s.water,1,30),base={
   if(s.base&&typeof s.base==='object')for(const n in s.base){const v=num(s.base[n],0,500);if(EXN.has(n)&&v!==undefined)base[n]=v}
   if(s.alt&&typeof s.alt==='object')SLOTS.forEach(e=>{const v=s.alt[e.n];if(typeof v==='string'&&VAR(e).some(x=>x[0]===v)&&v!==e.n)alt[e.n]=v});
   if(s.bf&&typeof s.bf==='object')for(const k in bf){const v=num(s.bf[k],4,40);if(v!==undefined)bf[k]=v}
-  return{ovm:(()=>{const o={},q=s.ovm&&typeof s.ovm==='object'?s.ovm:{};for(const k in q)if(EXN.has(k)&&(q[k]==='rep'||q[k]==='kg'))o[k]=q[k];return o})(),start:isKey(s.start)?s.start:'',w0:num(s.w0,20,400)??90,wT:num(s.wT,20,400)??78,bf,sleep:num(s.sleep,3,14)??7,
+  return{shop:(Array.isArray(s.shop)?s.shop:[]).slice(0,120).map(x=>({n:typeof x?.n==='string'?x.n.slice(0,60):'',g:num(x?.g,0,20000)||0,d:!!x?.d})).filter(x=>x.n),ovm:(()=>{const o={},q=s.ovm&&typeof s.ovm==='object'?s.ovm:{};for(const k in q)if(EXN.has(k)&&(q[k]==='rep'||q[k]==='kg'))o[k]=q[k];return o})(),start:isKey(s.start)?s.start:'',w0:num(s.w0,20,400)??90,wT:num(s.wT,20,400)??78,bf,sleep:num(s.sleep,3,14)??7,
   waterL:num(s.waterL,.5,8)??(ow!=null?Math.round(ow*25)/100:3),steps:Math.round(num(s.steps,1000,60000)??10000),runSt:s.runSt!==false,train:days7(s.train)??[1,3,5],cardio:days7(s.cardio)??[2,4,6],
   boy:num(s.boy,120,230)??178,yas:Math.round(num(s.yas,10,90)??23),weeks:Math.round(num(s.weeks,1,52)??13),lastSave:isKey(s.lastSave)?s.lastSave:'',base,alt,
   kc:Math.round(num(s.kc,1000,5000)??2000),pr:Math.round(num(s.pr,30,400)??160),ft:Math.round(num(s.ft,10,300)??60),cb:Math.round(num(s.cb,20,700)??200),
@@ -1770,6 +1795,7 @@ REC.forEach(([n,al,cu,L])=>{let g=0,k=0,p=0,c=0,f=0;L.forEach(([m,w])=>{const v=
   // çiğ malzemeler pişince su kaybeder; tabak ağırlığı ~%85 kabul edilir
   const W=Math.round(g*.85/5)*5,q=100/W;FDB.push([n,al,Math.round(k*q),Math.round(p*q*10)/10,Math.round(c*q*10)/10,Math.round(f*q*10)/10,'R',W,'1 tabak',L.filter(([m])=>m!=='su').map(([m,w])=>`${w} g ${m.replace(/ \(.*\)/,'')}`).join(', '),cu])});
 SOS.forEach(r=>FDB.push([r[0],r[1],r[2],r[3],r[4],r[5],'Z',r[6],r[7]]));
+FDB.push(['Kinoa (pişmiş)','kinoa',120,4.4,21,1.9,'C',150,'1 porsiyon'],['Kuşkonmaz','',20,2.2,3.9,.1,'V',120,'1 demet']);
 
 const trN=s=>String(s).toLocaleLowerCase('tr').replace(/[çğıöşü]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'})[c]).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const FIX=FDB.map((r,i)=>({i,n:r[0],k:trN(r[0]+' '+r[1].replace(/\|/g,' ')),kc:r[2],p:r[3],c:r[4],f:r[5],t:r[6],g:r[7],gl:r[8],ing:r[9]||null,cu:r[10]||null}));
@@ -1777,7 +1803,7 @@ const foodIc=x=>{const n=trN(x.n);if(x.t==='Z')return'bottle';if(x.t==='R')retur
 const lev=(a,b)=>{const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]};
 const fSearch=q=>{q=trN(q);if(q.length<2)return[];const qt=q.split(' ');return FIX.map(x=>{const ws=x.k.split(' ');let sc=0;for(const t of qt){let b=0;for(const w of ws){if(w.startsWith(t))b=Math.max(b,3);else if(t.length>=3&&w.includes(t))b=Math.max(b,2);else if(t.length>=4&&w.length>=4&&lev(t,w.slice(0,t.length))<=1)b=Math.max(b,1)}if(!b)return null;sc+=b}return[sc+(trN(x.n).startsWith(q)?2:0)-x.i/400,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1])};
 const rd1=v=>Math.round(v*10)/10,fMac=(x,g)=>({kc:Math.round(x.kc*g/100),p:rd1(x.p*g/100),c:rd1(x.c*g/100),f:rd1(x.f*g/100)});
-let XSEL=null,RCUR=[];const RSEL=new Set();let rsDay='';
+let XSEL=null,RCUR=[],RCO=null,MLS=null;const RSEL=new Set();let rsDay='';
 const PK={
   bel:{t:'Bel',u:'cm',min:50,max:160,step:.5,mj:10,px:10,def:()=>lastOf('bel')??95},
   boyun:{t:'Boyun',u:'cm',min:25,max:60,step:.5,mj:10,px:12,def:()=>lastOf('boyun')??40},
@@ -1819,7 +1845,7 @@ const PK={
   at_dh:{u:'sn',min:0,max:300,step:5,mj:6,px:12,def:45,fmt:mmss,lab:mmss,wr:mmss,rd:x=>{const m=String(x??'').trim().match(/^(\d+):(\d{2})$/);return m?+m[1]*60+ +m[2]:rdN(x)}},at_pk:{u:'sn',min:0,max:600,step:5,mj:12,px:8,def:90,fmt:mmss,lab:mmss,wr:mmss,rd:x=>{const m=String(x??'').trim().match(/^(\d+):(\d{2})$/);return m?+m[1]*60+ +m[2]:rdN(x)}},
   at_bj:{u:'cm',min:100,max:330,step:1,mj:10,px:8,def:200},at_km:{u:'dk:sn',min:150,max:900,step:5,mj:12,px:8,def:330,fmt:mmss,lab:mmss,wr:mmss,rd:x=>{const m=String(x??'').trim().match(/^(\d+):(\d{2})$/);return m?+m[1]*60+ +m[2]:rdN(x)}},
   s_scr:{u:'dk',min:5,max:300,step:5,mj:6,px:12,def:60}};
-const INFO={yemek:'Yemek rehberi',prog:'Program kuralları',rg:'Bölge puanlaması',pr:'Oranlar',at:'Atletik puanlama',pc:'Koşu evreleri',mt:'Metabolizma düzeltmesi',gs:'Kurallar'};
+const INFO={yemek:'Mutfak rehberi',prog:'Program kuralları',rg:'Bölge puanlaması',pr:'Oranlar',at:'Atletik puanlama',pc:'Koşu evreleri',mt:'Metabolizma düzeltmesi',gs:'Kurallar'};
 const openInfo=q=>{const src=$('q-'+q);if(!src)return;$('info-t').textContent=INFO[q]||'';$('info-b').innerHTML=src.innerHTML;$('info').hidden=false};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;e.preventDefault();e.stopPropagation();openInfo(b.dataset.q)},true);
 $('info-x').onclick=()=>$('info').hidden=true;$('info-bg').onclick=$('info-x').onclick;
@@ -2039,58 +2065,97 @@ function drawMetab(){
 }
 const PREF={P:['Tavuk göğsü (ızgara/haşlama)','Ton balığı (suda)','Süzme yoğurt (light)','Yumurta','Hindi göğsü (pişmiş)','Lor peyniri','Dana bonfile (ızgara)','Levrek / çupra (ızgara)','Tavuk şiş','Cottage peynir','Somon (pişmiş)','Dana kıyma %10 (pişmiş)'],C:['Bulgur pilavı','Pirinç pilavı','Makarna (haşlanmış)','Patates (haşlanmış)','Tam buğday ekmeği','Yulaf ezmesi','Tam buğday makarna','Fırın patates','Nohut (haşlanmış)','Mercimek (haşlanmış)','Lavaş','Tatlı patates (fırın)']};
 const pr=(t,n)=>{const i=PREF[t].indexOf(n);return i<0?99:i};
-const COMBOS=[
- ['Tavuk göğsü (ızgara/haşlama)','Bulgur pilavı','Yeşil salata (yağsız)','a','Sarımsaklı yoğurt sos'],
- ['Tavuk göğsü (ızgara/haşlama)','Pirinç pilavı','Yeşil salata (yağsız)','a','Teriyaki sos'],
- ['Tavuk göğsü (ızgara/haşlama)','Makarna (haşlanmış)','Brokoli (haşlanmış)','a','Pesto'],
- ['Tavuk göğsü (ızgara/haşlama)','Nohut (haşlanmış)','Yeşil salata (yağsız)','a','Tahin sos'],
- ['Tavuk şiş','Lavaş','Çoban salatası (yağlı)','a','Sarımsaklı yoğurt sos'],
- ['Köfte (ızgara)','Bulgur pilavı','Yeşil salata (yağsız)','a'],
- ['Dana bonfile (ızgara)','Fırın patates','Yeşil salata (yağsız)','a','Chimichurri'],
- ['Dana kıyma %10 (pişmiş)','Makarna (haşlanmış)','Yeşil salata (yağsız)','a','Domates sos (marinara)'],
- ['Somon (pişmiş)','Patates (haşlanmış)','Brokoli (haşlanmış)','a','Limonlu tereyağı sos'],
- ['Levrek / çupra (ızgara)','Beyaz ekmek','Yeşil salata (yağsız)','a','Zeytinyağı-limon sos'],
- ['Ton balığı (suda)','Makarna (haşlanmış)','Domates','x','Zeytinyağı-limon sos'],
- ['Ton balığı (suda)','Tam buğday ekmeği','Salatalık','x','Hardal'],
- ['Ton balığı (suda)','Nohut (haşlanmış)','Yeşil salata (yağsız)','x','Nar ekşili sos'],
- ['Hindi göğsü (pişmiş)','Lavaş','Domates','x','Hardal'],
- ['Yoğurt (light)','Bulgur pilavı','Mercimek çorbası','a'],
- ['Yoğurt (light)','Mercimek köftesi','Yeşil salata (yağsız)','x','Nar ekşili sos'],
- ['Süzme yoğurt (light)','Yulaf ezmesi','Muz','x'],
- ['Süzme yoğurt (light)','Yulaf ezmesi','Çilek','x'],
- ['Whey protein tozu','Yulaf ezmesi','Muz','x'],
- ['Yumurta','Tam buğday ekmeği','Domates','k'],
- ['Lor peyniri','Tam buğday ekmeği','Salatalık','k'],
- ['Cottage peynir','Tam buğday ekmeği','Domates','k'],
-].map(r=>r.slice(0,3).map(n=>FIX.find(x=>x.n===n)).concat(r[3],FIX.find(x=>x.n===r[4])||null)).filter(r=>r[0]&&r[1]&&r[2]);
+const FX=Object.fromEntries(FIX.map(x=>[x.n,x]));
+const OGN=[
+ ['tb','TR','a',{p:'Tavuk göğsü (ızgara/haşlama)',c:'Bulgur pilavı',v:'Yeşil salata (yağsız)',z:'Sarımsaklı yoğurt sos'},5],
+ ['tp','TR','a',{p:'Tavuk göğsü (ızgara/haşlama)',c:'Pirinç pilavı',v:'Çoban salatası (yağlı)'},5],
+ ['ts','TR','a',{p:'Tavuk şiş',c:'Lavaş',v:'Çoban salatası (yağlı)',z:'Sarımsaklı yoğurt sos'},0],
+ ['kb','TR','a',{p:'Köfte (ızgara)',c:'Bulgur pilavı',v:'Yeşil salata (yağsız)'},0],
+ ['km','TR','a',{p:'Dana kıyma %10 (pişmiş)',c:'Bulgur pilavı',v:'Yeşil salata (yağsız)'},5],
+ ['kf','TR','a',{m:'Kuru fasulye',c:'Pirinç pilavı',v:'Çoban salatası (yağlı)'},0],
+ ['nh','TR','a',{m:'Nohut yemeği',c:'Pirinç pilavı',v:'Yeşil salata (yağsız)'},0],
+ ['mn','TR','a',{m:'Mantı (yoğurtlu)',v:'Yeşil salata (yağsız)'},0],
+ ['sm','MOD','a',{p:'Somon (pişmiş)',c:'Patates (haşlanmış)',v:'Kuşkonmaz',z:'Limonlu tereyağı sos'},5],
+ ['lv','TR','a',{p:'Levrek / çupra (ızgara)',c:'Tam buğday ekmeği',v:'Yeşil salata (yağsız)',z:'Zeytinyağı-limon sos'},0],
+ ['ty','MOD','a',{p:'Tavuk göğsü (ızgara/haşlama)',c:'Pirinç (sade haşlama)',v:'Brokoli (haşlanmış)',z:'Teriyaki sos'},5],
+ ['st','MOD','a',{p:'Dana bonfile (ızgara)',c:'Fırın patates',v:'Yeşil salata (yağsız)',z:'Chimichurri'},5],
+ ['pk','MOD','x',{p:'Somon (pişmiş)',c:'Pirinç (sade haşlama)',v:'Salatalık',z:'Soya sosu',f:'Avokado'},0],
+ ['bb','MOD','x',{p:'Tavuk göğsü (ızgara/haşlama)',c:'Kinoa (pişmiş)',v:'Yeşil salata (yağsız)',z:'Tahin sos'},0],
+ ['sz','MOD','a',{p:'Tavuk göğsü (ızgara/haşlama)',c:'Tam buğday ekmeği',v:'Yeşil salata (yağsız)',z:'Sezar sos'},0],
+ ['pm','MOD','a',{p:'Tavuk göğsü (ızgara/haşlama)',c:'Makarna (haşlanmış)',v:'Domates',z:'Pesto'},0],
+ ['bl','MOD','a',{p:'Dana kıyma %10 (pişmiş)',c:'Makarna (haşlanmış)',v:'Yeşil salata (yağsız)',z:'Domates sos (marinara)'},5],
+ ['tk','MOD','a',{p:'Tavuk göğsü (ızgara/haşlama)',c:'Pirinç (sade haşlama)',v:'Yeşil salata (yağsız)',z:'Tikka masala sos'},0],
+ ['tc','MOD','x',{p:'Tavuk göğsü (ızgara/haşlama)',c:'Lavaş',v:'Domates',z:'Salsa',f:'Avokado'},5],
+ ['ln','MOD','a',{p:'Karides',c:'Makarna (haşlanmış)',v:'Yeşil salata (yağsız)'},10],
+ ['tm','MOD','x',{p:'Ton balığı (suda)',c:'Makarna (haşlanmış)',v:'Domates',z:'Zeytinyağı-limon sos'},0],
+ ['tn','MOD','x',{p:'Ton balığı (suda)',c:'Nohut (haşlanmış)',v:'Yeşil salata (yağsız)',z:'Nar ekşili sos'},0],
+ ['hd','MOD','x',{p:'Hindi göğsü (pişmiş)',c:'Lavaş',v:'Domates',z:'Hardal'},0],
+ ['ym','TR','x',{p:'Yoğurt (light)',c:'Mercimek köftesi',v:'Yeşil salata (yağsız)',z:'Nar ekşili sos'},0],
+ ['yg','MOD','k',{p:'Süzme yoğurt (light)',c:'Yulaf ezmesi',v:'Muz',z:'Bal'},0],
+ ['gr','MOD','k',{p:'Süzme yoğurt (light)',c:'Granola',v:'Çilek'},0],
+ ['wh','MOD','x',{p:'Whey protein tozu',c:'Yulaf ezmesi',v:'Muz'},0],
+ ['ye','TR','k',{p:'Yumurta',c:'Tam buğday ekmeği',v:'Domates',f:'Zeytin'},5],
+ ['lr','TR','k',{p:'Lor peyniri',c:'Tam buğday ekmeği',v:'Salatalık',f:'Zeytin'},0],
+ ['av','MOD','k',{p:'Yumurta',c:'Tam buğday ekmeği',v:'Domates',f:'Avokado'},0],
+ ['ms','TR','k',{m:'Menemen',c:'Tam buğday ekmeği',v:'Salatalık'},0],
+].map(([id,cu,t,r,y])=>({id,cu,t,r,y}));
+const OPT={p:['Tavuk göğsü (ızgara/haşlama)','Tavuk but (derisiz, pişmiş)','Tavuk şiş','Hindi göğsü (pişmiş)','Dana bonfile (ızgara)','Köfte (ızgara)','Dana kıyma %10 (pişmiş)','Somon (pişmiş)','Levrek / çupra (ızgara)','Ton balığı (suda)','Karides','Yumurta','Tofu','Süzme yoğurt (light)','Yoğurt (light)','Lor peyniri','Cottage peynir','Whey protein tozu'],
+  c:['Bulgur pilavı','Pirinç pilavı','Pirinç (sade haşlama)','Makarna (haşlanmış)','Tam buğday makarna','Kinoa (pişmiş)','Kuskus','Patates (haşlanmış)','Fırın patates','Tatlı patates (fırın)','Nohut (haşlanmış)','Mercimek (haşlanmış)','Mercimek köftesi','Tam buğday ekmeği','Beyaz ekmek','Lavaş','Yulaf ezmesi','Granola'],
+  v:FIX.filter(x=>x.t==='V'||x.t==='Y').map(x=>x.n),z:['-',...FIX.filter(x=>x.t==='Z').map(x=>x.n),'Bal'],f:['-','Avokado','Zeytin','Fındık','Ceviz','Badem','Fıstık ezmesi','Beyaz peynir (yarım yağlı)'],m:FIX.filter(x=>x.t==='M').map(x=>x.n)};
+const ROLE={p:'Protein',c:'Karbonhidrat',v:'Sebze / meyve',z:'Sos',f:'Yağ / eşlik',m:'Ana yemek',y:'Pişirme yağı'};
+let MSW={};try{MSW=JSON.parse(localStorage.getItem('agac-msw')||'{}')||{}}catch(e){MSW={}}
+const mswSave=()=>{try{localStorage.setItem('agac-msw',JSON.stringify(MSW))}catch(e){}};
 const PMAX={'Yumurta':4,'Yumurta beyazı':6,'Whey protein tozu':2};
+const mTot=L=>L.reduce((s,o)=>{const m=fMac(o.x,o.g);return{kc:s.kc+m.kc,p:s.p+m.p,c:s.c+m.c,f:s.f+m.f}},{kc:0,p:0,c:0,f:0});
+function fitMeal(tp,R,pT){const rl={...tp.r,...(MSW[tp.id]||{})},L=[],ad=(role,n,g)=>{const x=FX[n];if(x&&g>0)L.push({role,x,g})};
+  if(rl.m)ad('m',rl.m,FX[rl.m]?.g);
+  if(rl.p){const x=FX[rl.p];if(x)ad('p',rl.p,Math.max(x.g*.4,Math.min((PMAX[x.n]||2.2)*x.g,Math.max(10,pT)/Math.max(x.p,1)*100)))}
+  if(rl.v)ad('v',rl.v,FX[rl.v]?.g);if(rl.z&&rl.z!=='-')ad('z',rl.z,FX[rl.z]?.g);if(rl.f&&rl.f!=='-')ad('f',rl.f,FX[rl.f]?.g);
+  if(tp.y)ad('y','Zeytinyağı',tp.y);
+  if(rl.c){const x=FX[rl.c];if(x){const t0=mTot(L),kL=R.kc-t0.kc,cL=R.c-t0.c;ad('c',rl.c,Math.max(0,Math.min(x.g*2,kL*.95/x.kc*100,cL>0?cL/Math.max(x.c,1)*100:0)))}}
+  const MIN={p:.4,c:0,v:.5,z:0,y:0,f:0,m:.6},PRI={z:6,y:5,f:4,c:3,m:2,v:1,p:0},TOL={kc:25,c:4,f:2};
+  for(let it=0;it<30;it++){const t=mTot(L);let done=false;
+    for(const m of ['f','c','kc']){const over=t[m]-Math.max(0,R[m])-TOL[m];if(over<=0)continue;
+      const o=L.filter(o=>o.x[m]*o.g/100>=Math.max(m==='kc'?20:1,t[m]*.15)&&o.g>o.x.g*MIN[o.role]+.5).sort((a,b)=>PRI[b.role]-PRI[a.role]||b.x[m]*b.g-a.x[m]*a.g)[0];if(!o)continue;
+      o.g-=Math.min(o.g-o.x.g*MIN[o.role],over/(o.x[m]/100)+.5);done=true;break}
+    if(!done)break}
+  const RO={m:0,p:1,c:2,v:3,f:4,z:5,y:6},LL=L.map(o=>({...o,g:o.role==='y'?Math.floor(o.g):['c','z','f'].includes(o.role)?Math.floor(o.g/5)*5:Math.round(o.g/5)*5})).filter(o=>o.g>=(o.role==='y'?2:5)).sort((a,b)=>RO[a.role]-RO[b.role]).map(o=>({...o,m:fMac(o.x,o.g)}));
+  const t=mTot(LL),a={kc:R.kc-t.kc,p:R.p-t.p,c:R.c-t.c,f:R.f-t.f};
+  const sn=x=>x.n.replace(/ \(.*\)/,'').replace(/ \/ .*/,'');
+  return{tp,L:LL,t,a,name:LL.filter(o=>o.role!=='y').map(o=>sn(o.x)).join(' + '),rl}}
 function recos(k){const T=dayTarget(k),F=food(k),A=mAdj(k),pm=T.pm+(A.pr||0),cT=T.c-(A.c||0),fT=T.f-(A.f||0),hr=k===today()?new Date().getHours():19;
   const R={kc:T.kc-F.kc,p:Math.round(pm-F.p),pI:Math.round(T.p-F.p),c:Math.round(cT-F.c),f:Math.round(fT-F.f)};
   const mk=(x,g,cat)=>{g=Math.max(5,Math.round(g/5)*5);const m=fMac(x,g);return{x,g,m,cat,a:{kc:R.kc-m.kc,f:R.f-m.f,c:R.c-m.c,p:R.p-m.p}}};
-  const top=(arr,n,sc)=>arr.sort((a,b)=>sc(a)-sc(b)).slice(0,n),sum=L=>L.reduce((s,o)=>({kc:s.kc+o.m.kc,p:s.p+o.m.p,c:s.c+o.m.c,f:s.f+o.m.f}),{kc:0,p:0,c:0,f:0});
-  const P=[],C=[],Fa=[],CB=[];
+  const top=(arr,n,sc)=>arr.sort((a,b)=>sc(a)-sc(b)).slice(0,n);
+  const P=[],C=[],Fa=[];
   if(R.p>5){const pn=Math.min(R.p,70);P.push(...top(FIX.filter(x=>pr('P',x.n)<99).map(x=>mk(x,Math.min(x.g*2.5,pn/x.p*100),'PROTEİN')),3,o=>o.m.kc*.3+30*Math.max(0,-o.a.f)+(o.a.kc<0?400:0)+pr('P',o.x.n)*12))}
   const kcL=R.kc-(P[0]?.m.kc||0),cL=R.c-(P[0]?.m.c||0),fL=R.f-(P[0]?.m.f||0);
   if(cL>25&&kcL>150)C.push(...top(FIX.filter(x=>pr('C',x.n)<99).map(x=>{const g=Math.min(cL/x.c*100,kcL*.85/x.kc*100,x.g*2);return mk(x,g,'KARBONHİDRAT')}).filter(o=>o.g>=o.x.g*.35),3,o=>Math.abs(o.g-o.x.g)/o.x.g*.5+o.m.f/30+pr('C',o.x.n)*.3));
   if(fL>12&&kcL>120)Fa.push(...top(FIX.filter(x=>x.t==='F'&&['Zeytinyağı','Fındık','Ceviz','Badem','Avokado','Zeytin','Fıstık ezmesi'].includes(x.n)).map(x=>mk(x,Math.min(fL/x.f*100,kcL*.5/x.kc*100,x.g*1.5),'YAĞ')).filter(o=>o.g>=o.x.g*.4),2,o=>-o.x.p));
-  // birlikte yenecek öğünler
-  if(R.kc>250){const pT=R.p>0?R.p+Math.min(15,Math.max(0,R.pI-R.p)):Math.max(15,Math.min(R.pI,30));
-    COMBOS.filter(c=>c[3]==='x'||(c[3]==='k'?hr<12:hr>=11)).forEach(([xp,xc,xs,,xz])=>{const sd=mk(xs,xs.g,''),mx=(PMAX[xp.n]||2.2)*xp.g,pg=Math.max(xp.g*.5,Math.min(mx,(pT-xs.p*xs.g/100)/xp.p*100)),po=mk(xp,pg,'');
-      let kL=R.kc-po.m.kc-sd.m.kc,cR=R.c-po.m.c-sd.m.c,zo=null;if(kL<60)return;
-      if(xz){const fR=R.f-po.m.f-sd.m.f,zg=Math.min(xz.g,xz.f>1?Math.max(0,fR)/xz.f*100:xz.g,kL*.35/xz.kc*100);if(zg>=xz.g*.5){zo=mk(xz,zg,'');kL-=zo.m.kc;cR-=zo.m.c}}
-      const cg=Math.max(xc.g*.4,Math.min(xc.g*2,cR>10?cR/xc.c*100:xc.g*.5,kL*.95/xc.kc*100)),co=mk(xc,cg,'');
-      const L=[po,co,sd,...(zo?[zo]:[])],t=sum(L),a={kc:R.kc-t.kc,p:R.p-t.p,c:R.c-t.c,f:R.f-t.f};
-      const sc=Math.abs(a.kc)*(a.kc<0?2.5:1)+Math.max(0,a.p)*8+Math.max(0,-a.f)*12+Math.max(0,-a.c)*3+COMBOS.findIndex(c=>c[0]===xp&&c[1]===xc)*6;
-      CB.push({L,t,a,sc,name:[xp,xc,xs].map(x=>x.n.replace(/ \(.*\)/,'')).join(' + ')})});
-    const used=new Set();CB.sort((a,b)=>a.sc-b.sc);for(let i=0;i<CB.length;i++){const p0=CB[i].L[0].x.n;if(used.has(p0)){CB.splice(i--,1);continue}used.add(p0)}CB.splice(3)}
-  const BK=['Menemen (2 yumurta)','Sucuklu yumurta','Çılbır','Avokado tost + poşe yumurta','Shakshuka + feta','Granola bowl','Protein pancake'],DS=[];
-  if(R.kc>280){const all=[];FIX.filter(x=>x.t==='R'&&(BK.includes(x.n)?hr<13:hr>=11)).forEach(x=>[.75,1,1.25].forEach(q=>{const o=mk(x,x.g*q,x.cu==='MOD'?'MODERN':'TÜRK');o.q=q;const a=o.a;o.sc=Math.abs(a.kc)*(a.kc<0?2.5:1)+Math.max(0,a.p)*6+Math.max(0,-a.f)*10+(q!==1?25:0);all.push(o)}));
-    all.sort((a,b)=>a.sc-b.sc);const seen=new Set();for(const o of all){if(seen.has(o.x.n))continue;seen.add(o.x.n);DS.push(o);if(DS.length>=6)break}
-    const tr=DS.filter(o=>o.x.cu==='TR').slice(0,2),md=DS.filter(o=>o.x.cu==='MOD').slice(0,2);DS.splice(0,DS.length,...md,...tr);DS.splice(3);DS.sort((a,b)=>a.sc-b.sc)}
+  const ML=[],pT=Math.min(60,R.p>0?R.p+Math.min(15,Math.max(0,R.pI-R.p)):Math.max(15,Math.min(R.pI,30)));
+  if(R.kc>200){
+    OGN.filter(tp=>tp.t==='x'||(tp.t==='k'?hr<12:hr>=11)).forEach((tp,i)=>{const M=fitMeal(tp,R,pT),a=M.a;if(M.t.kc<150)return;
+      M.sc=Math.abs(a.kc)*(a.kc<0?2.5:1)+Math.max(0,a.p)*8+Math.max(0,-a.f)*12+Math.max(0,-a.c)*3+i*2+(MSW[tp.id]?-40:0);ML.push(M)});
+    ML.sort((a,b)=>a.sc-b.sc);const pick=[],pc={},cc={TR:0,MOD:0};for(const M of ML){const pn=(M.rl.p||M.rl.m);if((pc[pn]||0)>=2||cc[M.tp.cu]>=3)continue;pc[pn]=(pc[pn]||0)+1;cc[M.tp.cu]++;pick.push(M);if(pick.length>=6)break}
+    for(const M of ML){if(pick.length>=6)break;if(!pick.includes(M))pick.push(M)}ML.splice(0,ML.length,...pick.sort((a,b)=>a.sc-b.sc))}
   const lowP=R.kc<=0&&R.p>5?top(FIX.filter(x=>['Süzme yoğurt (light)','Yumurta beyazı','Ton balığı (suda)','Lor peyniri','Whey protein tozu'].includes(x.n)).map(x=>mk(x,R.p/x.p*100,'PROTEİN')),2,o=>o.m.kc):[];
-  return{T,F,R,pm,list:R.kc<=0?lowP:[...P,...C,...Fa],combos:CB,dishes:DS}}
-const rgMini=(v,lb,ov)=>{const r=13,c=2*Math.PI*r,p=ov?1:v==null?0:Math.max(0,Math.min(1,v/100));return `<span class="rgm${ov?' ov':''}${v==null&&!ov?' na':''}"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="${r}" class="t"/><circle cx="17" cy="17" r="${r}" class="f" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 17 17)"/><text x="17" y="21">${ov?'!':v==null?'–':v>=99?'✓':Math.round(v)}</text></svg><i>${lb}</i></span>`};
-const rgSet=(m,R)=>{const g=(v,gap)=>gap>0?v/gap*100:null,pg=R.p>0?R.p:R.pI;return `<div class="rgs">${rgMini(g(m.kc,R.kc),'kcal',m.kc>Math.max(0,R.kc)+20)}${rgMini(g(m.p,pg),'P',false)}${rgMini(g(m.c,R.c),'KH',m.c>Math.max(0,R.c)+5)}${rgMini(g(m.f,R.f),'Y',m.f>Math.max(0,R.f)+3)}</div>`};
+  return{T,F,R,pm,pT,list:R.kc<=0?lowP:[...P,...C,...Fa],meals:ML}}
+// ---- tarif ve market
+const RAW={'Tavuk göğsü (ızgara/haşlama)':['Tavuk göğsü',1.33],'Tavuk şiş':['Tavuk göğsü (şişlik)',1.33],'Tavuk but (derisiz, pişmiş)':['Derisiz tavuk but',1.35],'Hindi göğsü (pişmiş)':['Hindi göğsü',1.33],'Dana bonfile (ızgara)':['Dana bonfile',1.3],'Köfte (ızgara)':['Köftelik kıyma',1.25],'Dana kıyma %10 (pişmiş)':['Yağsız dana kıyma',1.3],'Somon (pişmiş)':['Somon fileto',1.25],'Levrek / çupra (ızgara)':['Levrek / çupra (bütün)',2],'Karides':['Karides (ayıklanmış)',1.3],'Ton balığı (suda)':['Ton balığı konserve (suda)',1],
+  'Bulgur pilavı':['Pilavlık bulgur',.4],'Pirinç pilavı':['Baldo pirinç',.38],'Pirinç (sade haşlama)':['Basmati / jasmin pirinç',.38],'Makarna (haşlanmış)':['Makarna',.45],'Tam buğday makarna':['Tam buğday makarna',.45],'Kinoa (pişmiş)':['Kinoa',.35],'Kuskus':['Kuskus',.4],'Fırın patates':['Patates',1.15],'Patates (haşlanmış)':['Patates',1],'Tatlı patates (fırın)':['Tatlı patates',1.15],'Nohut (haşlanmış)':['Haşlanmış nohut (kavanoz)',1],'Mercimek (haşlanmış)':['Yeşil mercimek',.4],
+  'Yeşil salata (yağsız)':['Marul, roka, maydanoz',1],'Çoban salatası (yağlı)':['Domates, salatalık, soğan, biber',1],'Brokoli (haşlanmış)':['Brokoli',1],'Ispanak (zeytinyağlı)':['Ispanak',1.3]};
+const SR={'Sarımsaklı yoğurt sos':'Yoğurda yarım diş rendelenmiş sarımsak ve tuz ekleyip karıştır.','Tahin sos':'1 yemek kaşığı tahini yarım limonun suyu ve 2 yemek kaşığı suyla akışkan olana kadar çırp.','Chimichurri':'Bir avuç maydanoz, 1 diş sarımsak, pul biber, 1 tatlı kaşığı sirke ve zeytinyağını ince kıyıp karıştır.','Teriyaki sos':'Soya sosu, 1 tatlı kaşığı bal ve rendelenmiş zencefili tavada 2 dk koyulaştır; tavuğun üstüne sür.','Pesto':'Fesleğen, parmesan, çam fıstığı, sarımsak ve zeytinyağını rondoda çek (ya da hazır al).','Limonlu tereyağı sos':'Tereyağını kısık ateşte erit, yarım limonun suyunu ve kabuğunu ekle.','Zeytinyağı-limon sos':'Zeytinyağı, limon suyu, tuz ve karabiberi çırp.','Nar ekşili sos':'Nar ekşisi, zeytinyağı, tuz ve pul biberi çırp.','Domates sos (marinara)':'Sarımsağı zeytinyağında 30 sn çevir, rendelenmiş domates/passata ve fesleğenle 10 dk pişir.','Sezar sos':'Yoğurt, hardal, limon, rendelenmiş parmesan ve 1 tatlı kaşığı mayonezi çırp (ya da hazır al).','Salsa':'Domates, kırmızı soğan, kişniş/maydanoz, limon ve tuzu küçük küp doğrayıp karıştır.','Tikka masala sos':'Soğan-sarımsak-zencefili kavur, garam masala ve salça ekle, domates ve 2 yk krema/yoğurtla 10 dk pişir.','Soya sosu':'Soya sosuna rendelenmiş zencefil ve birkaç damla limon ekle.','Hardal':'Hazır hardalı lavaşa ince sür.'};
+function mealSteps(L){const S1=[],g=r=>L.find(o=>o.role===r),y=g('y'),p=g('p'),c=g('c'),v=g('v'),z=g('z'),f=g('f'),m=g('m'),ic=o=>foodIc(o.x),nm=o=>o.x.n.replace(/ \(.*\)/,'').toLocaleLowerCase('tr'),yy=y?` ${y.g} g zeytinyağıyla`:'';
+  if(c){const n=trN(c.x.n);S1.push(/bulgur/.test(n)?`Bulguru${yy||' 1 tatlı kaşığı yağla'} 1 dk kavur, 2 katı sıcak su ve tuz ekle; kısık ateşte 12 dk pişir, 10 dk demlendir.`:/pirinc pilav/.test(n)?'Pirinci 3 kez yıka, tereyağında 2 dk kavur, 1,5 katı sıcak suyla kısık ateşte 15 dk pişir, demlendir.':/pirinc/.test(n)?'Pirinci yıka, 1,5 katı suyla kapağı kapalı 12 dk pişir, 10 dk dinlendir.':/makarna/.test(n)?'Makarnayı bol tuzlu suda paket süresinden 1 dk az haşla; bir kepçe suyunu ayır.':/kinoa/.test(n)?'Kinoayı yıka, 2 katı suyla 15 dk pişir, çatalla kabart.':/kuskus/.test(n)?'Kuskusu eşit miktar kaynar su ve tuzla kapatıp 5 dk beklet, çatalla kabart.':/firin patates|tatli patates/.test(n)?'Patatesi elma dilim kes, az yağ, tuz, kırmızı biber ve kekikle karıştır; 220 °C fırında çevirerek 30–35 dk pişir.':/patates/.test(n)?'Patatesi tuzlu suda 15–18 dk haşla.':/nohut/.test(n)?'Nohudu süzüp yıka; kimyon ve pul biberle tavada 3 dk ısıt.':/mercimek kofte/.test(n)?'Mercimek köftesini marula sarılı servis et.':/mercimek/.test(n)?'Mercimeği 20 dk haşla, süz.':/yulaf/.test(n)?'Yulafı süt ya da suyla 3 dk pişir (ya da akşamdan buzdolabında beklet).':/ekmek|lavas/.test(n)?`${c.x.n.replace(/ \(.*\)/,'')} tavada 1 dk ısıt.`:`${c.x.n} hazırla.`)}
+  if(m)S1.push(`${m.x.n} — porsiyonu ${m.g} g olacak şekilde tabağa al.`);
+  if(p){const n=trN(p.x.n),k=ic(p);S1.push(k==='chick'?`Tavuğu 1 cm kalınlığa döv; tuz, karabiber, kekik ve${yy||' biraz yağla'} ovala. Kızgın tavada her yüzünü 5–6 dk mühürle, 5 dk dinlendirip dilimle.`:/bonfile/.test(n)?`Eti 20 dk önceden dolaptan çıkar, tuzla. Çok sıcak tavada${yy} her yüzü 3–4 dk pişir (orta), son dakikada tereyağı-sarımsakla arrose et; 5 dk dinlendir.`:/kofte/.test(n)?'Kıymayı rendelenmiş soğan, tuz, kimyon ve karabiberle yoğur; köfteleri şekillendirip ızgarada her yüzünü 4 dk pişir.':/kiyma/.test(n)?`Kıymayı${yy||' yağsız tavada'} suyunu çekip kızarana kadar kavur; tuz, karabiber, pul biber ekle.`:/ton/.test(n)?'Ton balığını süzüp çatalla ayıkla.':/karides/.test(n)?`Karidesi${yy} 1 diş sarımsak ve pul biberle 2–3 dk sotele (pembeleşince al).`:k==='fish'?`Balığı kurula, tuz ve limon kabuğuyla tatlandır. Derili tarafını${yy||' yağlı'} kızgın tavaya koy, 4 dk bastırarak pişir, çevirip 1–2 dk daha.`:k==='egg'?`Yumurtaları${yy?yy+' tavada':''} pişir ya da kaynar suda 7 dk haşla.`:/whey/.test(n)?'Whey tozunu yulafın içine karıştır ya da sütle shake yap.':`${p.x.n.replace(/ \(.*\)/,'')} kaseye/tabağa al.`)}
+  if(v){const n=trN(v.x.n);S1.push(/salata/.test(n)&&/coban/.test(n)?'Domates, salatalık, soğan ve biberi küp doğra; zeytinyağı, limon ve tuzla karıştır.':/salata/.test(n)?'Yeşillikleri yıka, kurula; limonla tatlandır.':/brokoli|karnabahar/.test(n)?'Brokoliyi 3–4 dk buharda ya da kaynar suda pişir, buzlu suya al.':/kuskonmaz/.test(n)?'Kuşkonmazın sert uçlarını kır, tavada 3 dk sotele.':v.x.t==='Y'?`${v.x.n} dilimle.`:`${v.x.n.replace(/ \(.*\)/,'')} doğra.`)}
+  if(f)S1.push(`${f.g} g ${nm(f)} ekle.`);
+  if(z)S1.push(`Sos (${z.g} g): ${SR[z.x.n]||`${z.x.n} — hazır ya da ev yapımı.`}`);
+  S1.push('Karbonhidratı tabağa yay, proteini dilimleyip üstüne koy, sebzeyi yanına al, sosu en son gezdir.');return S1}
+const mktOf=L=>{const o={};L.forEach(c=>{const [n,f]=RAW[c.x.n]||[c.x.n.replace(/ \(.*\)/,''),1];o[n]=(o[n]||0)+c.g*f});return Object.entries(o).map(([n,g])=>({n,g:Math.round(g/5)*5}))};
+const rgMini=(v,lb,ov)=>{const r=13,c=2*Math.PI*r,p=ov?1:v==null?0:Math.max(0,Math.min(1,v/100));return `<span class="rgm${ov?' ov':''}${v==null&&!ov?' na':''}"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="${r}" class="t"/><circle cx="17" cy="17" r="${r}" class="f" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 17 17)"/><text x="17" y="20.5">${ov?'!':v==null?'–':v>=99?'✓':'%'+Math.round(v)}</text></svg><i>${lb}</i></span>`};
+const rgSet=(m,R)=>{const g=(v,gap)=>gap>0?v/gap*100:null,pg=R.p>0?R.p:R.pI;return `<div class="rgs">${rgMini(g(m.kc,R.kc),'kcal',m.kc>Math.max(0,R.kc)+25)}${rgMini(g(m.p,pg),'prot',false)}${rgMini(g(m.c,R.c),'karb',m.c>Math.max(0,R.c)+4)}${rgMini(g(m.f,R.f),'yağ',m.f>Math.max(0,R.f)+2)}</div>`};
 // ---- durum asistanı
 const HPG={ka:['yemek','f-kc'],pr:['yemek','rc-c'],an:['takip','c-w'],kd:['takip','c-st'],sl:['takip','c-sl'],su:['takip','c-wa'],sp:['takip','c-sp']};
 function asItems(){const k=today(),d=D[k]||{},hr=new Date().getHours(),p=prog(k),T=dayTarget(k),F=food(k),I=[],add=(s,ic,t,sub,go)=>I.push({s,ic,t,sub,go});
@@ -2121,24 +2186,51 @@ $('asb').onclick=()=>{MEMO.clear();drawAs();$('as').hidden=false};
 const asClose=()=>{$('as').hidden=true};$('as-x').onclick=asClose;$('as-bg').onclick=asClose;
 $('as-l').addEventListener('click',e=>{const b=e.target.closest('[data-asgo]');if(!b)return;const [pg,id]=b.dataset.asgo.split(':');asClose();if(sel!==today())goDay(today());go(pg);
   setTimeout(()=>{const el=$(id);if(!el)return;const c=el.closest('.card,article')||el;if(c.classList.contains('cmp')&&c.querySelector('.tgl'))c.querySelector('.tgl').click();c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')},120)});
+function barsHTML(k,ad,pm){const F=food(k),T=dayTarget(k),A=mAdj(k),tg={kc:T.kc,p:T.p,c:T.c-(A.c||0),f:T.f-(A.f||0)};
+  const row=(lb,key2,u,tick)=>{const b=F[key2],a=ad[key2],t=tg[key2],w0=Math.min(b,t),w1=Math.max(0,Math.min(b+a,t)-w0),ov=Math.max(0,b+a-t),W=Math.max(t,b+a),p0=Math.round(b/t*100),p1=Math.round((b+a)/t*100);
+    return `<div class="rcbr"><div><b>${lb}</b><span>%${p0} → <b class="${b+a>t*1.03?'w':''}">%${p1}</b></span></div><i>${tick?`<u style="left:${pct(tick/W)}%"></u>`:''}<b style="width:${pct(w0/W)}%"></b><s style="width:${pct(w1/W)}%"></s><em style="width:${pct(ov/W)}%"></em></i></div>`};
+  return row('Kalori','kc','kcal')+row('Protein','p','g',pm)+row('Karbonhidrat','c','g')+row('Yağ','f','g')}
+function drawML(){const O=RCO,tp=OGN.find(t=>t.id===MLS.id);if(!O||!tp){$('ml').hidden=true;return}const M=fitMeal(tp,O.R,O.pT);MLS.M=M;
+  const roles=(M.rl.m?['m']:['p']).concat(['c','v','z','f']),sh=n=>esc(n.replace(/ \(.*\)/,''));
+  $('ml-k').textContent=`${tp.cu==='MOD'?'Modern':'Türk'} öğün`;
+  const rows=roles.map(r=>{const o=M.L.find(x=>x.role===r),cur=M.rl[r]??'-';return `<li><span class="ri">${o?ico(foodIc(o.x)):ico('fork')}</span><div><em>${ROLE[r]}</em><b>${o?`<i>${o.g} g</i> `:''}${cur==='-'?'Yok':sh(cur)}</b><small>${o?`${ni(o.m.kc)} kcal · P ${ni(o.m.p)} · K ${ni(o.m.c)} · Y ${ni(o.m.f)}`:cur!=='-'?'hakkın kalmadığı için çıkarıldı':''}</small></div><button class="mini" data-mr="${r}">${MLS.open===r?'Kapat':'Değiştir'}</button></li>`+(MLS.open===r?`<li class="opt">${OPT[r].filter(n=>n==='-'||FX[n]).map(n=>`<button data-mo="${esc(n)}" aria-pressed="${n===cur}">${n==='-'?'Yok':sh(n)}</button>`).join('')}</li>`:'')}).join('');
+  const y=M.L.find(o=>o.role==='y'),mk=mktOf(M.L);
+  $('ml-b').innerHTML=`<h3 class="mlh">${esc(M.name)}</h3><p class="mono mls">${ni(M.t.kc)} KCAL · P ${ni(M.t.p)} · K ${ni(M.t.c)} · Y ${ni(M.t.f)}${MSW[tp.id]?' · <button class="lnk" data-mreset>varsayılana dön</button>':''}</p>
+    <ul class="mll">${rows}${y?`<li><span class="ri">${ico('bottle')}</span><div><em>${ROLE.y}</em><b><i>${y.g} g</i> Zeytinyağı</b><small>${ni(y.m.kc)} kcal · Y ${ni(y.m.f)}</small></div></li>`:''}</ul>
+    <p class="flh">ÖĞÜNÜ YERSEN</p><div class="rcb">${barsHTML(sel,M.t,O.pm)}</div>
+    <div class="mlbt"><button class="btn" data-madd>Öğüne ekle</button><button class="btn alt" data-mshop>Market listesine ekle</button></div>
+    <p class="flh">TARİF</p><ol class="mlr">${mealSteps(M.L).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+    <p class="flh">MARKETTEN ALINACAKLAR (ÇİĞ)</p><ul class="mlm">${mk.map(x=>`<li><span>${esc(x.n)}</span><b>${x.g>=1000?nf(x.g/1000)+' kg':ni(x.g)+' g'}</b></li>`).join('')}<li><span>Tuz, karabiber, pul biber, kekik</span><b>—</b></li></ul>`}
+const mlOpen=id=>{MLS={id,open:null};drawML();$('ml').hidden=false};
+const mlClose=()=>{$('ml').hidden=true;MLS=null};$('ml-x').onclick=mlClose;$('ml-bg').onclick=mlClose;
+const mlAdd=M=>{setFood(f=>{f.x=f.x||[];M.L.forEach(o=>f.x.push({n:`${o.x.n} ${o.g} g`,p:o.m.p,c:o.m.c,f:o.m.f,kc:o.m.kc}))});toast(`${M.name} eklendi`)};
+const shopAdd=L=>{const sh=(S.shop||[]).slice();L.forEach(x=>{const o=sh.find(y=>y.n===x.n&&!y.d);if(o)o.g+=x.g;else sh.push({n:x.n,g:x.g,d:false})});S.shop=sh;persist();drawShop()};
+function drawShop(){const L=S.shop||[];$('shop-c').hidden=!L.length;$('shop-l').textContent=`${L.filter(x=>!x.d).length} ÜRÜN`;
+  $('shop-ls').innerHTML=L.map((x,i)=>`<li class="${x.d?'dn':''}"><label><input type="checkbox" data-shi="${i}" ${x.d?'checked':''}><span>${esc(x.n)}</span><b>${x.g?x.g>=1000?nf(x.g/1000)+' kg':ni(x.g)+' g':''}</b></label></li>`).join('')}
+$('shop-ls').addEventListener('change',e=>{const i=e.target.dataset.shi;if(i==null)return;S.shop[+i].d=e.target.checked;persist();drawShop()});
+$('shop-cl').onclick=()=>{S.shop=(S.shop||[]).filter(x=>!x.d);persist();drawShop()};
+$('shop-all').onclick=()=>{S.shop=[];persist();drawShop();toast('Market listesi temizlendi')};
+$('ml-b').addEventListener('click',e=>{const M=MLS?.M;if(!M)return;const r=e.target.closest('[data-mr]');if(r){MLS.open=MLS.open===r.dataset.mr?null:r.dataset.mr;drawML();return}
+  const o=e.target.closest('[data-mo]');if(o){const id=MLS.id,role=MLS.open,tp=OGN.find(t=>t.id===id),v=o.dataset.mo,sw={...(MSW[id]||{})};if((tp.r[role]??'-')===v)delete sw[role];else sw[role]=v;if(Object.keys(sw).length)MSW[id]=sw;else delete MSW[id];mswSave();MLS.open=null;drawML();drawReco();return}
+  if(e.target.closest('[data-mreset]')){delete MSW[MLS.id];mswSave();drawML();drawReco();return}
+  if(e.target.closest('[data-madd]')){mlAdd(M);mlClose();return}
+  if(e.target.closest('[data-mshop]')){shopAdd(mktOf(M.L));toast('Market listesine eklendi · Mutfak sayfasının altında')}});
 function drawReco(){if(rsDay!==sel){RSEL.clear();rsDay=sel}const k=sel,O=recos(k),R=O.R,isT=k===today(),hr=new Date().getHours();
   $('rc-l').textContent=R.kc>0?`KALAN ${ni(R.kc)} KCAL`:`${ni(-R.kc)} KCAL FAZLA`;
-  const key=o=>`${o.x.i}:${o.g}`,all=[...O.list,...O.combos.flatMap(c=>c.L),...O.dishes],SL=[];const seen=new Set();all.forEach(o=>{const kk=key(o);if(RSEL.has(kk)&&!seen.has(kk)){seen.add(kk);SL.push(o)}});
+  const key=o=>`${o.x.i}:${o.g}`,all=[...O.list],SL=[];const seen=new Set();all.forEach(o=>{const kk=key(o);if(RSEL.has(kk)&&!seen.has(kk)){seen.add(kk);SL.push(o)}});
   [...RSEL].forEach(kk=>{if(!seen.has(kk))RSEL.delete(kk)});
   const ad=SL.reduce((s,o)=>({kc:s.kc+o.m.kc,p:s.p+o.m.p,c:s.c+o.m.c,f:s.f+o.m.f}),{kc:0,p:0,c:0,f:0}),F=O.F,T=O.T,A=mAdj(k),tg={kc:T.kc,p:T.p,c:T.c-(A.c||0),f:T.f-(A.f||0)};
   const row=(lb,key2,u,tick)=>{const b=F[key2],a=ad[key2],t=tg[key2],w0=Math.min(b,t),w1=Math.max(0,Math.min(b+a,t)-w0),ov=Math.max(0,b+a-t),W=Math.max(t,b+a),p0=Math.round(b/t*100),p1=Math.round((b+a)/t*100);
     return `<div class="rcbr"><div><b>${lb}</b><span>${a?`%${p0} → <b class="${b+a>t*1.03?'w':''}">%${p1}</b>`:`%${p0} · ${key2==='p'&&tick&&b<tick?`güvenliye ${ni(tick-b)} g`:b<t?`boşluk ${ni(t-b)} ${u}`:b>t*1.03?`<b class="w">${ni(b-t)} ${u} fazla</b>`:'tamam'}`}${a&&key2==='p'&&tick?(b+a>=tick?' · güvenli ✓':` · güvenliye ${ni(tick-b-a)} g`):''}</span></div><i>${tick?`<u style="left:${pct(tick/W)}%"></u>`:''}<b style="width:${pct(w0/W)}%"></b><s style="width:${pct(w1/W)}%"></s><em style="width:${pct(ov/W)}%"></em></i></div>`};
-  $('rc-b').innerHTML=row('Kalori','kc','kcal')+row('Protein','p','g',O.pm)+row('Karbonhidrat','c','g')+row('Yağ','f','g');
+  $('rc-b').innerHTML=row('Kalori','kc','kcal')+row('Protein','p','g',O.pm)+row('Karbonhidrat','c','g')+row('Yağ','f','g');RCO=O;
   $('rc-h').innerHTML=SL.length?`<b>Önizleme:</b> ${SL.map(o=>`${o.g} g ${o.x.n.replace(/ \(.*\)/,'').toLocaleLowerCase('tr')}`).join(' + ')} · ${ni(ad.kc)} kcal`:'';
   $('rc-add').hidden=!SL.length;$('rc-add').textContent=`Seçilenleri ekle (${SL.length})`;RCUR=SL;
-  $('rc-m').innerHTML=R.kc<=0?`Hakkın doldu${R.kc<-50?` (${ni(-R.kc)} kcal fazla, yarına borç)`:''}.`+(R.p>5?' Protein eksiği için en hafif seçenekler:':''):(!O.list.length&&!O.combos.length?(R.kc<150?'Kalan hakkın küçük; meyve ya da yoğurt yeter.':''):'');
+  $('rc-m').innerHTML=R.kc<=0?`Hakkın doldu${R.kc<-50?` (${ni(-R.kc)} kcal fazla, yarına borç)`:''}.`+(R.p>5?' Protein eksiği için en hafif seçenekler:':''):(!O.list.length&&!O.meals.length?(R.kc<150?'Kalan hakkın küçük; meyve ya da yoğurt yeter.':''):'');
   const ks=L=>L.map(key).join(','),onA=L=>L.every(o=>RSEL.has(key(o)));
   const sn=x=>esc(x.n.replace(/ \(.*\)/,'').replace(/ \/ .*/,''));
-  const qn={.75:'¾ tabak',1:'1 tabak',1.25:'1¼ tabak'};
-  const ds=O.dishes.map(o=>`<li class="dsh${RSEL.has(key(o))?' on':''}" data-rs="${key(o)}"><button class="pl" data-rc="${key(o)}" aria-label="Tabağı ekle">+</button><span class="fi">${ico(foodIc(o.x))}</span><div class="nm"><span>${esc(o.x.n.replace(/ \(.*\)/,''))}</span></div><small>${o.cat} · ${qn[o.q]} · ${ni(o.m.kc)} KCAL</small>${rgSet(o.m,R)}</li>`).join('');
-  const cb=O.combos.map(c=>`<li class="cmb${onA(c.L)?' on':''}" data-rs="${ks(c.L)}"><button class="pl" data-rc="${ks(c.L)}" aria-label="Öğünü ekle">+</button><div class="nm">${c.L.map(o=>`<span>${ico(foodIc(o.x))}<b>${o.g}</b> ${sn(o.x)}</span>`).join('')}</div><small>${ni(c.t.kc)} KCAL</small>${rgSet(c.t,R)}</li>`).join('');
+  const cb=O.meals.map(M=>`<li class="cmb" data-ml="${M.tp.id}"><button class="pl" data-mla="${M.tp.id}" aria-label="Öğünü ekle">+</button><div class="nm">${M.L.filter(o=>o.role!=='y').map(o=>`<span>${ico(foodIc(o.x))}<b>${o.g}</b> ${sn(o.x)}</span>`).join('')}</div><small>${M.tp.cu==='MOD'?'MODERN':'TÜRK'} · ${ni(M.t.kc)} KCAL</small>${rgSet(M.t,R)}</li>`).join('');
   const sg=O.list.map(o=>`<li class="${RSEL.has(key(o))?'on':''}" data-rs="${key(o)}"><button class="pl" data-rc="${key(o)}" aria-label="Ekle">+</button><span class="fi">${ico(foodIc(o.x))}</span><div class="nm"><span><b>${o.g}</b> g</span><span>${sn(o.x)}</span></div><small>${ni(o.m.kc)} KCAL</small>${rgSet(o.m,R)}</li>`).join('');
-  $('rc-ls').innerHTML=(ds?`<li class="rch2">HAZIR TABAK · YAĞ VE SOS DAHİL</li>${ds}`:'')+(cb?`<li class="rch2">BİRLİKTE YE · KENDİN KUR</li>${cb}`:'')+(sg?`<li class="rch2">TEK BESİN</li>${sg}`:'');
+  $('rc-ls').innerHTML=(cb?`<li class="rch2">ÖĞÜN · DOKUN: PARÇALARI DEĞİŞTİR, TARİF</li>${cb}`:'')+(sg?`<li class="rch2">TEK BESİN</li>${sg}`:'');
   cmpApply({'rc-c':[isT&&hr<15,()=>R.kc>0?`KALAN ${ni(R.kc)} KCAL`:`${ni(-R.kc)} KCAL FAZLA`,'rc-l']})}
 const F_any=k=>true;
 function drawFood(){
@@ -2161,7 +2253,7 @@ function drawFood(){
   const eaten=MEALS.filter(m=>f.m?.[m.id]).length;$('f-ml').textContent=`${eaten}/${MEALS.length}`;
   $('meals').innerHTML=MEALS.map(m=>{const v=f.m?.[m.id],M2=v&&v!==true?v:m,edited=v&&v!==true,op=openMeal===m.id;
     return `<div class="meal${op?' open':''}" data-mid="${m.id}"><div class="mh"><button class="mx" data-gram="${m.id}" aria-expanded="${op}"><em>${op?'▴':'▾'}</em><b>${m.n}</b><span class="mono${edited?' ed':''}">${ni(kcalOf(M2))} KCAL</span></button><button class="tg" role="switch" data-meal="${m.id}" aria-checked="${!!v}" aria-label="${m.n} yedim"${sel>td?' disabled':''}></button></div><div class="md"><span class="mono${edited?' ed':''}">P ${ni(M2.p)} · K ${ni(M2.c)} · Y ${ni(M2.f)}${edited?' · DÜZENLENDİ':''}</span><small>${m.i}</small><div class="mg">${[['p','Protein'],['c','Karb'],['f','Yağ']].map(([q,l])=>`<label>${l} g<input class="fld" data-mm="${q}" data-pk="gr" readonly value="${nr(M2[q])}" aria-label="${m.n} · ${l}"></label>`).join('')}</div></div></div>`}).join('');
-  drawReco();
+  drawReco();drawShop();
   const xIc=n=>{const x=FIX.find(z=>n.startsWith(z.n));return x?ico(foodIc(x)):''};
   $('xlist').innerHTML=(f.x||[]).map((x,i)=>`<li>${xIc(x.n||'')}${esc(x.n||'Ekstra')}<span class="mono">${ni(x.kc||kcalOf(x))} KCAL · P ${ni(x.p||0)} · K ${ni(x.c||0)} · Y ${ni(x.f||0)}</span><button data-xdel="${i}" aria-label="Sil">×</button></li>`).join('');
   // cezalar
@@ -2592,7 +2684,7 @@ $('meals').addEventListener('change',e=>{const inp=e.target.closest('[data-mm]')
   const v={};let bad=false;box.querySelectorAll('[data-mm]').forEach(i=>{const x=num(dec(i.value||'0'),0,500);if(x===undefined)bad=true;else v[i.dataset.mm]=x});
   if(bad){toast('Gramı 40 gibi yaz');return}
   setFood(f=>{f.m=f.m||{};f.m[id]=v.p===m.p&&v.c===m.c&&v.f===m.f?true:v});toast(`${m.n}: ${ni(kcalOf(v))} kcal`)});
-$('rc-c').addEventListener('click',e=>{
+$('rc-c').addEventListener('click',e=>{const ma=e.target.closest('[data-mla]');if(ma){const M=RCO?.meals.find(x=>x.tp.id===ma.dataset.mla);if(M)mlAdd(M);return}const mo=e.target.closest('[data-ml]');if(mo){mlOpen(mo.dataset.ml);return}
   if(e.target.closest('[data-rc]'))return;const li=e.target.closest('[data-rs]');if(!li)return;const ks=li.dataset.rs.split(','),on=ks.every(x=>RSEL.has(x));ks.forEach(x=>on?RSEL.delete(x):RSEL.add(x));drawReco()});
 $('rc-add').onclick=()=>{const L=RCUR.slice();if(!L.length)return;setFood(f=>{f.x=f.x||[];L.forEach(o=>f.x.push({n:`${o.x.n} ${o.g} g`,p:o.m.p,c:o.m.c,f:o.m.f,kc:o.m.kc}))});RSEL.clear();toast(`${L.length} öneri eklendi`)};
 $('rc-ls').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const L=b.dataset.rc.split(',').map(z=>z.split(':').map(Number));L.forEach(([i,g])=>RSEL.delete(`${i}:${g}`));setFood(f=>{f.x=f.x||[];L.forEach(([i,g])=>{const x=FIX[i],m=fMac(x,g);f.x.push({n:`${x.n} ${g} g`,p:m.p,c:m.c,f:m.f,kc:m.kc})})});toast(L.length>1?`${L.length} besin eklendi`:`${L[0][1]} g ${FIX[L[0][0]].n} eklendi`)});
@@ -2663,7 +2755,7 @@ $('s-days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=
 $('s-cdays').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d;cdD=cdD.includes(d)?cdD.filter(x=>x!==d):[...cdD,d];drawDays()};
 $('s-save').onclick=()=>{
   const n=id=>{const v=$(id).value.trim();return v===''?undefined:Number(dec(v).replace(/[^\d.]/g,''))};
-  const nx=cleanS({start:$('s-start').value,weeks:n('s-wk'),w0:n('s-w0'),wT:n('s-wT'),boy:n('s-boy'),yas:n('s-yas'),sleep:n('s-sl'),waterL:n('s-wa'),steps:n('s-st'),runSt:$('s-rst').getAttribute('aria-checked')==='true',kc:n('s-kc'),pr:n('s-pr'),ft:n('s-ft'),cb:n('s-cb'),bf:{kis:n('s-bfkis'),ilk:n('s-bfilk'),yaz:n('s-bfyaz'),son:n('s-bfson')},nAuto:$('s-auto').getAttribute('aria-checked')==='true',def:n('s-def'),scr:n('s-scr'),sup:$('s-sup').value.split(',').map(x=>x.trim()).filter(Boolean),eq:{bar:n('s-bar'),db:n('s-db'),mc:n('s-mc'),cbl:n('s-cbl'),pl:plD},train:trD,cardio:cdD,lastSave:S.lastSave,base:S.base,alt:S.alt,ovm:S.ovm});
+  const nx=cleanS({start:$('s-start').value,weeks:n('s-wk'),w0:n('s-w0'),wT:n('s-wT'),boy:n('s-boy'),yas:n('s-yas'),sleep:n('s-sl'),waterL:n('s-wa'),steps:n('s-st'),runSt:$('s-rst').getAttribute('aria-checked')==='true',kc:n('s-kc'),pr:n('s-pr'),ft:n('s-ft'),cb:n('s-cb'),bf:{kis:n('s-bfkis'),ilk:n('s-bfilk'),yaz:n('s-bfyaz'),son:n('s-bfson')},nAuto:$('s-auto').getAttribute('aria-checked')==='true',def:n('s-def'),scr:n('s-scr'),sup:$('s-sup').value.split(',').map(x=>x.trim()).filter(Boolean),eq:{bar:n('s-bar'),db:n('s-db'),mc:n('s-mc'),cbl:n('s-cbl'),pl:plD},train:trD,cardio:cdD,lastSave:S.lastSave,base:S.base,alt:S.alt,ovm:S.ovm,shop:S.shop});
   if(nx.wT>=nx.w0){toast('Hedef kilo başlangıçtan düşük olmalı');return}
   S=nx;wKey='';rKey='';persist();if(sel<startKey())sel=startKey()>today()?today():startKey();render();toast('Ayarlar kaydedildi');
 };
@@ -2694,7 +2786,7 @@ $('xlbtn').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
 };
 
-const APP_VER='25';
+const APP_VER='26';
 async function chkVer(auto){if(TEMP||location.protocol!=='https:')return;
   try{const u=location.href.split('#')[0],t=await fetch(u,{cache:'reload'}).then(r=>r.ok?r.text():''),m=t.match(/name="app-ver" content="([^"]+)"/);
     if(!m||m[1]===APP_VER)return;
